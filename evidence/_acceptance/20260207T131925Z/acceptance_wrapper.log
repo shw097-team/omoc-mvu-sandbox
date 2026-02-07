@@ -1,0 +1,4 @@
+bash: scripts/acceptance_local.sh: No such file or directory
+FAIL: acceptance_local.sh failed
+sha256sum: evidence/_acceptance/20260207T131925Z/evidence_bundle.tgz: No such file or directory
+bash: SHA: unbound variable

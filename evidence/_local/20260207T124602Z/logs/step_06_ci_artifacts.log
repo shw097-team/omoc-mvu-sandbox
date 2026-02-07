@@ -1,0 +1,7 @@
+[step_06_ci_artifacts] utc=20260207T124602Z
+[step_06_ci_artifacts] pwd=/workspaces/omoc-mvu-sandbox
+[step_06_ci_artifacts] repo=Spartoi-development-team/omoc-mvu-sandbox
+[step_06_ci_artifacts] gh_version=gh version 2.83.1 (2025-11-13)
+[step_06_ci_artifacts] pr=1 run_id_from_pr_checks=NONE
+[step_06_ci_artifacts] run_id_from_run_list=NONE
+TEMP_CLOSED: no run id found yet (no PR checks + no recent runs).

@@ -1,0 +1,6 @@
+A  evidence/_local/20260207T123542Z/step_01_preflight.log
+A  evidence/_local/20260207T123656Z/step_02_extract.log
+A  evidence/_local/20260207T123709Z/step_02_extract.log
+A  evidence/_local/20260207T124134Z/step_02_extract.log
+A  evidence/_local/20260207T124154Z/step_03_commit.log
+?? evidence/_local/20260207T124154Z/git_status.porcelain.txt

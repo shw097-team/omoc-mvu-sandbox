@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "utc_ts": "20260207T124602Z",
+  "verdict": "TEMP_CLOSED",
+  "reason": "no run id found yet",
+  "next_action": "Trigger workflow (open PR / push) then rerun step_06"
+}

@@ -1,0 +1,15 @@
+[probe] utc=
+[probe] pwd=/workspaces/omoc-mvu-sandbox
+[probe] branch=feat/omoc-mvu-bootstrap
+[probe] sha=bc708bd73935879524e5b0615ce6cebfc4b3016f
+
+[probe] expect scripts/acceptance_local.sh (SSOT Runbook + workflow requires it)
+ls: cannot access 'scripts': No such file or directory
+
+[MISSING] scripts/acceptance_local.sh
+[MISSING] scripts/step_runner.sh
+[MISSING] scripts/step_00_bootstrap.sh
+[MISSING] scripts/step_05_preflight.sh
+
+[probe] templates:
+ls: cannot access 'evidence/_templates': No such file or directory

@@ -1,0 +1,115 @@
+A  evidence/_local/20260207T123542Z/step_01_preflight.log
+A  evidence/_local/20260207T123656Z/step_02_extract.log
+A  evidence/_local/20260207T123709Z/step_02_extract.log
+A  evidence/_local/20260207T124134Z/step_02_extract.log
+A  evidence/_local/20260207T124154Z/step_03_commit.log
+?? evidence/_local/20260207T124154Z/git_status.porcelain.txt
+[main bc708bd] chore(omoc-mvu): scaffold v0.2.0-r1+SC-HMD (SSOT extract)
+ 5 files changed, 32 insertions(+)
+ create mode 100644 evidence/_local/20260207T123542Z/step_01_preflight.log
+ create mode 100644 evidence/_local/20260207T123656Z/step_02_extract.log
+ create mode 100644 evidence/_local/20260207T123709Z/step_02_extract.log
+ create mode 100644 evidence/_local/20260207T124134Z/step_02_extract.log
+ create mode 100644 evidence/_local/20260207T124154Z/step_03_commit.log
+bc708bd chore(omoc-mvu): scaffold v0.2.0-r1+SC-HMD (SSOT extract)
+ .../_local/20260207T123542Z/step_01_preflight.log  | 23 ++++++++++++++++++++++
+ .../_local/20260207T123656Z/step_02_extract.log    |  2 ++
+ .../_local/20260207T123709Z/step_02_extract.log    |  2 ++
+ .../_local/20260207T124134Z/step_02_extract.log    |  5 +++++
+ .../_local/20260207T124154Z/step_03_commit.log     |  0
+ 5 files changed, 32 insertions(+)
+[?2004h[0;32m@shw097 [0m➜ [1;34m/workspaces/omoc-mvu-sandbox [0;36m([1;31mmain[0;36m) [0m$ [7mset -euo pipefail[27m
+[7mUTC="$(date -u +%Y%m%dT%H%M%SZ)"[27m
+[7mEVD="evidence/_local/$UTC"[27m
+[7mmkdir -p "$EVD"[27m
+[7mexec > >(tee "$EVD/step_04_pr.log") 2>&1[27m
+
+[7m# Create branch (avoid main direct push later)[27m
+[7mBR="feat/omoc-mvu-bootstrap"[27m
+[7mgit checkout -B "$BR"[27m
+
+[7m# push (may require auth; if fails -> decision table)[27m
+[7mtimeout 60s git push -u origin "$BR" || echo "TEMP_CLOSED: push failed (see decision table: token/permission)"[27m
+
+[7m# PR via gh if available; otherwise UI:[27m
+[7m# UI path: Repo -> Pull requests -> New pull request -> base: main, compare: feat/...[27m
+[7mtimeout 30s gh pr create --title "OMOC-MVU bootstrap" --body "SSOT extract; enables omoc-mvu quality-gates." --base main --head "$BR" \[27m 
+[7m  | tee "$EVD/gh_pr_create.out.txt" || echo "TEMP_CLOSED: gh pr create failed (use UI path)"[27m
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cset -euo pipefail
+UTC="$(date -u +%Y%m%dT%H%M%SZ)"
+EVD="evidence/_local/$UTC"
+mkdir -p "$EVD"
+exec > >(tee "$EVD/step_04_pr.log") 2>&1
+
+# Create branch (avoid main direct push later)
+BR="feat/omoc-mvu-bootstrap"
+git checkout -B "$BR"
+
+# push (may require auth; if fails -> decision table)
+timeout 60s git push -u origin "$BR" || echo "TEMP_CLOSED: push failed (see decision table: token/permission)"
+
+# PR via gh if available; otherwise UI:
+# UI path: Repo -> Pull requests -> New pull request -> base: main, compare: feat/...
+timeout 30s gh pr create --title "OMOC-MVU bootstrap" --body "SSOT extract; enables omoc-mvu quality-gates." --base main --head "$BR" \ 
+  | tee "$EVD/gh_pr_create.out.txt" || echo "TEMP_CLOSED: gh pr create failed (use UI path)"
+[A
+[?2004lSwitched to a new branch 'feat/omoc-mvu-bootstrap'
+M	evidence/_local/20260207T124154Z/step_03_commit.log
+remote: 
+remote: Create a pull request for 'feat/omoc-mvu-bootstrap' on GitHub by visiting:        
+remote:      https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/new/feat/omoc-mvu-bootstrap        
+remote: 
+To https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+ * [new branch]      feat/omoc-mvu-bootstrap -> feat/omoc-mvu-bootstrap
+branch 'feat/omoc-mvu-bootstrap' set up to track 'origin/feat/omoc-mvu-bootstrap'.
+https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/1
+[?2004h[0;32m@shw097 [0m➜ [1;34m/workspaces/omoc-mvu-sandbox [0;36m([1;31mfeat/omoc-mvu-bootstrap[0;36m) [0m$ [7mset -euo pipefail[27m
+[7mUTC="$(date -u +%Y%m%dT%H%M%SZ)"[27m
+[7mEVD="evidence/_local/$UTC"[27m
+[7mmkdir -p "$EVD"[27m
+[7mexec > >(tee "$EVD/step_05_runs.log") 2>&1[27m
+
+[7mtimeout 30s gh run list --limit 20 | tee "$EVD/gh_run_list.txt" || echo "TEMP_CLOSED: gh run list failed"[27m
+[7mtimeout 30s gh pr list --limit 10 | tee "$EVD/gh_pr_list.txt" || true[27m
+[7mecho "[runs] done"[27m
+[A[A[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cset -euo pipefail
+UTC="$(date -u +%Y%m%dT%H%M%SZ)"
+EVD="evidence/_local/$UTC"
+mkdir -p "$EVD"
+exec > >(tee "$EVD/step_05_runs.log") 2>&1
+
+timeout 30s gh run list --limit 20 | tee "$EVD/gh_run_list.txt" || echo "TEMP_CLOSED: gh run list failed"
+timeout 30s gh pr list --limit 10 | tee "$EVD/gh_pr_list.txt" || true
+echo "[runs] done"
+[A
+[?2004l1	OMOC-MVU bootstrap	feat/omoc-mvu-bootstrap	OPEN	2026-02-07T12:42:12Z
+[runs] done
+[?2004h[0;32m@shw097 [0m➜ [1;34m/workspaces/omoc-mvu-sandbox [0;36m([1;31mfeat/omoc-mvu-bootstrap[0;36m) [0m$ [7mset -euo pipefail[27m
+[7mUTC="$(date -u +%Y%m%dT%H%M%SZ)"[27m
+[7mEVD="evidence/_local/$UTC"[27m
+[7mmkdir -p "$EVD"[27m
+[7mexec > >(tee "$EVD/step_06_artifacts.log") 2>&1[27m
+
+[7mRUN_ID="$(timeout 20s gh run list --limit 1 --json databaseId -q '.[0].databaseId' 2>/dev/null || true)"[27m
+[7mtest -n "${RUN_ID:-}" || { echo "TEMP_CLOSED: no run id found yet"; exit 0; }[27m
+
+[7mmkdir -p "evidence/_ci/$UTC/run_$RUN_ID"[27m
+[7mtimeout 120s gh run download "$RUN_ID" -D "evidence/_ci/$UTC/run_$RUN_ID" || echo "TEMP_CLOSED: download failed"[27m
+[7mfind "evidence/_ci/$UTC/run_$RUN_ID" -maxdepth 3 -type f | head -n 200 | tee "$EVD/ci_files.head200.txt"[27m
+[7mecho "[artifacts] done"[27m
+[A[A[A[A[A[A[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cset -euo pipefail
+UTC="$(date -u +%Y%m%dT%H%M%SZ)"
+EVD="evidence/_local/$UTC"
+mkdir -p "$EVD"
+exec > >(tee "$EVD/step_06_artifacts.log") 2>&1
+
+RUN_ID="$(timeout 20s gh run list --limit 1 --json databaseId -q '.[0].databaseId' 2>/dev/null || true)"
+test -n "${RUN_ID:-}" || { echo "TEMP_CLOSED: no run id found yet"; exit 0; }
+
+mkdir -p "evidence/_ci/$UTC/run_$RUN_ID"
+timeout 120s gh run download "$RUN_ID" -D "evidence/_ci/$UTC/run_$RUN_ID" || echo "TEMP_CLOSED: download failed"
+find "evidence/_ci/$UTC/run_$RUN_ID" -maxdepth 3 -type f | head -n 200 | tee "$EVD/ci_files.head200.txt"
+echo "[artifacts] done"
+[A
+[?2004lTEMP_CLOSED: no run id found yet
+exit
