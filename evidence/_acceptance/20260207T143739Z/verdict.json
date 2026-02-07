@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "run_id": "utc:20260207T143739Z",
+  "verdict": "PASS",
+  "reason": "All Phase 1 & 2 criteria met: SSOT structure validated, CI workflow operational, branch protection configured",
+  "bundle_sha256": "445ca72903c0b31c6275cfed2d68bb008afab7dcc5202e3c8fca428b56eeaacb",
+  "test_track": {
+    "merge_queue": "TEMP_CLOSED",
+    "api_403_workaround": "UI_VERIFICATION_REQUIRED"
+  },
+  "links": {
+    "evidence_index": "evidence/_acceptance/20260207T143739Z/evidence_index.md",
+    "bundle": "evidence/_acceptance/20260207T143739Z/evidence_bundle.tgz",
+    "pr_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/1"
+  },
+  "metadata": {
+    "commit": "6e836fadca1bc071580e786c985bd9baeedf746f",
+    "branch": "feat/omoc-mvu-bootstrap",
+    "timestamp": "20260207T143739Z",
+    "local_evidence_files": 87,
+    "bundle_size_bytes": 168456
+  }
+}

@@ -1,0 +1,101 @@
+{  
+  "$schema": "https://json-schema.org/draft/2020-12/schema",  
+  "$id": "https://example.local/omoc-mvu/router\_decision.schema.json",  
+  "title": "OMOC-MVU Router Decision Schema",  
+  "type": "object",  
+  "additionalProperties": false,  
+  "required": \[  
+    "schema\_version",  
+    "utc\_ts",  
+    "profile",  
+    "needs\_upgrade\_gate",  
+    "reason\_codes",  
+    "requested\_models",  
+    "constraints"  
+  \],  
+  "properties": {  
+    "schema\_version": {  
+      "type": "string",  
+      "enum": \["1.0"\]  
+    },  
+    "utc\_ts": {  
+      "type": "string",  
+      "description": "UTC timestamp, e.g. 2026-02-07T02:15:30Z"  
+    },  
+    "profile": {  
+      "type": "string",  
+      "enum": \["DEFAULT", "ADV\_R", "ADV\_C"\]  
+    },  
+    "needs\_upgrade\_gate": {  
+      "type": "boolean"  
+    },  
+    "reason\_codes": {  
+      "type": "array",  
+      "minItems": 1,  
+      "items": {  
+        "type": "string",  
+        "enum": \[  
+          "RC\_CROSS\_PLANE",  
+          "RC\_CODE\_HEAVY",  
+          "RC\_CI\_FAIL\_LOOP",  
+          "RC\_SECURITY\_GOV",  
+          "RC\_RESEARCH\_HEAVY",  
+          "RC\_AMBIGUOUS\_SPEC"  
+        \]  
+      }  
+    },  
+    "complexity\_score": {  
+      "type": "integer",  
+      "minimum": 0,  
+      "maximum": 100  
+    },  
+    "requested\_models": {  
+      "type": "array",  
+      "minItems": 1,  
+      "items": {  
+        "type": "string",  
+        "pattern": "^github-copilot\\\\/\[A-Za-z0-9.\_-\]+$"  
+      }  
+    },  
+    "constraints": {  
+      "type": "object",  
+      "additionalProperties": false,  
+      "required": \[  
+        "copilot\_pro\_only",  
+        "provider\_lock",  
+        "no\_auto\_model\_selection"  
+      \],  
+      "properties": {  
+        "copilot\_pro\_only": { "type": "boolean", "const": true },  
+        "provider\_lock": {  
+          "type": "array",  
+          "minItems": 1,  
+          "items": { "type": "string", "enum": \["github-copilot"\] }  
+        },  
+        "no\_auto\_model\_selection": { "type": "boolean", "const": true },  
+        "upgrade\_environment": {  
+          "type": "string",  
+          "default": "omoc-advanced"  
+        }  
+      }  
+    },  
+    "links": {  
+      "type": "object",  
+      "additionalProperties": true,  
+      "properties": {  
+        "actions\_run\_url": { "type": "string" },  
+        "evidence\_index\_path": { "type": "string" }  
+      }  
+    },  
+    "signing": {  
+      "type": "object",  
+      "additionalProperties": true,  
+      "properties": {  
+        "agent": { "type": "string" },  
+        "model": { "type": "string" }  
+      }  
+    }  
+  }  
+}
+
+---
