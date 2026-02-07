@@ -1,0 +1,23 @@
+[preflight] UTC=20260207T123542Z
+[preflight] whoami=codespace
+[preflight] pwd=/workspaces/omoc-mvu-sandbox
+[preflight] uname=Linux codespaces-fc6b3f 6.8.0-1030-azure #35~22.04.1-Ubuntu SMP Mon May 26 18:08:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+[preflight] repo_root=/workspaces/omoc-mvu-sandbox
+?? evidence/
+[preflight] tools:
+/usr/bin/bash
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+/usr/local/bin/git
+git version 2.52.0
+/usr/bin/gh
+gh version 2.83.1 (2025-11-13)
+https://github.com/cli/cli/releases/tag/v2.83.1
+/home/codespace/nvm/current/bin/node
+v24.11.1
+[preflight] gh auth probe (non-interactive):
+github.com
+  ✓ Logged in to github.com account shw097 (GITHUB_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: ghu_************************************
+[preflight] done
