@@ -7,4 +7,5 @@
 - [ ] Phase 4: Execution Implementation (WI Guided)
 
 ## 當前執行中任務
-- [ ] WI-001: 專案元數據與任務鎖定 (IN_PROGRESS)
+- [x] WI-001: 專案元數據與任務鎖定
+- [ ] WI-002: CI/CD 審計流水線 (IN_PROGRESS)

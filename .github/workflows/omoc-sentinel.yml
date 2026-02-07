@@ -1,0 +1,21 @@
+name: OMOC Sentinel Audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  merge_group: # 2026 Merge Queue 關鍵觸發點
+    types: [ checks_requested ]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Execute Sentinel Check
+        run: |
+          chmod +x ./scripts/audit/sentinel_check.sh
+          ./scripts/audit/sentinel_check.sh
