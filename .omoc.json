@@ -1,0 +1,13 @@
+{
+  "project_name": "omoc-mvu-sandbox",
+  "ssot_source": "docs/reference/SOURCE_OMOC-MVU_Package_v0.2.0-r1_VERBATIM.md",
+  "version": "v0.2.0-r1",
+  "current_phase": "Phase 4 - Execution",
+  "governance_mode": "FAIL-CLOSED",
+  "implementation_state": {
+    "execution_plane": "PASS",
+    "control_plane": "PASS",
+    "logic_plane": "PASS"
+  },
+  "last_synchronized": "2026-02-07T17:32:09Z"
+}
