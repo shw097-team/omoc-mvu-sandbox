@@ -1,4 +1,0 @@
-  File "<stdin>", line 12
-    body = ssot[start:end].strip("\n:contentReference[oaicite:64]{index=64}fenced markers if present (keep inner markdown as-is)
-                                 ^
-SyntaxError: unterminated string literal (detected at line 12)

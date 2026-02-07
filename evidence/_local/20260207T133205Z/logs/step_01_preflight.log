@@ -1,3 +1,0 @@
-==> [step_01_preflight] timeout=60s cmd=bash scripts/step_05_preflight.sh
-preflight ok: evidence/_preflight/20260207T133205Z
-==> [step_01_preflight] OK

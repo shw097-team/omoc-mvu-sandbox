@@ -4372,7 +4372,7 @@ jobs:
 
 * repo 內有新增 Reference 檔，且 Stable Anchor Registry/WI 有對應 anchor 條目（否則 Fail-Closed）。  
 * GitHub Settings → Environments 存在 `omoc-advanced`，且有 required reviewers / prevent self-review。([GitHub Docs](https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment))  
-* 手動觸發 `omoc-mvu-hybrid-:contentReference[oaicite:73]{index=73}=default`：直接結束，不需要 approval  
+* 手動觸發 `omoc-mvu-hybrid-=default`：直接結束，不需要 approval  
   * `mode=advanced_*`：run 會卡 pending，等待你 Approve/Reject，然後自動續跑/失敗 ([GitHub Docs](https://docs.github.com/actions/managing-workflow-runs/reviewing-deployments))  
 * advanced 跑完後，Artifacts 裡能下載 `evidence/_acceptance/`（沿用你套件既有 evidence triplet）。
 

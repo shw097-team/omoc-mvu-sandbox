@@ -1,7 +1,0 @@
-bc708bd chore(omoc-mvu): scaffold v0.2.0-r1+SC-HMD (SSOT extract)
- .../_local/20260207T123542Z/step_01_preflight.log  | 23 ++++++++++++++++++++++
- .../_local/20260207T123656Z/step_02_extract.log    |  2 ++
- .../_local/20260207T123709Z/step_02_extract.log    |  2 ++
- .../_local/20260207T124134Z/step_02_extract.log    |  5 +++++
- .../_local/20260207T124154Z/step_03_commit.log     |  0
- 5 files changed, 32 insertions(+)

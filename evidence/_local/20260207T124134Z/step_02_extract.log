@@ -1,5 +1,0 @@
-[info] UTC=20260207T124134Z
-[info] EVD=evidence/_local/20260207T124134Z
-[info] pwd=/workspaces/omoc-mvu-sandbox
-[FAIL] missing SSOT: _ssot/omoc-mvu-pack.md and mounted file not found: /mnt/data/「OMOC-MVU 藍圖 + RUNBOOK + WI」套件包_v0.2.0-r1+SC-HMD.md
-[hint] ensure the attachment is mounted under /mnt/data/.
