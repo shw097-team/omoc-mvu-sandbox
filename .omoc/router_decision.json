@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "match": { "branch": "main" },
+      "target_environment": "omoc-advanced",
+      "needs_upgrade_gate": true
+    }
+  ],
+  "default": {
+    "target_environment": "omoc-default",
+    "needs_upgrade_gate": false
+  }
+}
