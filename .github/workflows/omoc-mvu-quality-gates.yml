@@ -62,27 +62,9 @@ jobs:
 
           # 1) repo SSOT decision file
           if [[ -f ".omoc/router_decision.json" ]]; then
-            needs_from_file=$(python - <<'PY'
-            import json, pathlib
-            p=pathlib.Path(".omoc/router_decision.json")
-            d=json.loads(p.read_text(encoding="utf-8"))
-            print("true" if bool(d.get("needs_upgrade_gate", False)) else "false")
-            PY
-            )
-            env_from_file=$(python - <<'PY'
-            import json, pathlib
-            p=pathlib.Path(".omoc/router_decision.json")
-            d=json.loads(p.read_text(encoding="utf-8"))
-            print(d.get("target_environment","").strip())
-            PY
-            )
-            profile_from_file=$(python - <<'PY'
-            import json, pathlib
-            p=pathlib.Path(".omoc/router_decision.json")
-            d=json.loads(p.read_text(encoding="utf-8"))
-            print((d.get("dispatch_profile","default") or "default").strip())
-            PY
-            )
+            needs_from_file=$(python -c "import json, pathlib; p=pathlib.Path('.omoc/router_decision.json'); d=json.loads(p.read_text(encoding='utf-8')); print('true' if bool(d.get('needs_upgrade_gate', False)) else 'false')")
+            env_from_file=$(python -c "import json, pathlib; p=pathlib.Path('.omoc/router_decision.json'); d=json.loads(p.read_text(encoding='utf-8')); print(d.get('target_environment','').strip())")
+            profile_from_file=$(python -c "import json, pathlib; p=pathlib.Path('.omoc/router_decision.json'); d=json.loads(p.read_text(encoding='utf-8')); print((d.get('dispatch_profile','default') or 'default').strip())")
             if [[ "$EVENT_NAME" != "workflow_dispatch" ]]; then
               needs_upgrade_gate="$needs_from_file"
               if [[ -n "$env_from_file" ]]; then
