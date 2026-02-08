@@ -1,0 +1,1 @@
+{"verdict":"TEMP_CLOSED","reason":"Could not add PR to Merge Queue via API (mutation not present or insufficient permission). Awaiting HITL: repo admin to add PR to queue and provide merge_group run id or URL."}
