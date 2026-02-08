@@ -89,7 +89,7 @@ jobs:
           echo "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT
 
   quality_gates:
-    name: quality-gates
+    name: omoc-mvu / quality-gates
     needs: router
     runs-on: ubuntu-latest
     environment:
