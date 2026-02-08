@@ -1,1 +1,4 @@
-{"verdict":"TEMP_CLOSED","reason":"Could not add PR to Merge Queue via API (mutation not present or insufficient permission). Awaiting HITL: repo admin to add PR to queue and provide merge_group run id or URL."}
+{
+  "verdict": "TEMP_CLOSED",
+  "reason": "Merge Group run observed but head_sha does not match PR head_sha. MQ PASS requires merge_group run for PR head_sha with required checks present. To fully PASS, add PR to queue so merge_group run includes PR head_sha."
+}
