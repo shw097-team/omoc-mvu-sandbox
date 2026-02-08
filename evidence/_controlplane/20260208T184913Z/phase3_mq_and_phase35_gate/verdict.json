@@ -1,4 +1,1 @@
-{
-  "verdict": "TEMP_CLOSED",
-  "reason": "Merge Group run observed but head_sha does not match PR head_sha. MQ PASS requires merge_group run for PR head_sha with required checks present. To fully PASS, add PR to queue so merge_group run includes PR head_sha."
-}
+{"verdict":"TEMP_CLOSED","reason":"No merge_group run observed for PR head SHA during extended automated polling. Automation cannot add PR to queue due to API/schema/permission limits. Await HITL: add PR to queue via UI or provide merge_group run id."}
