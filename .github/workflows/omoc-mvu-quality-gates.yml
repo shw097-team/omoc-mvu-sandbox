@@ -1,204 +1,185 @@
 name: omoc-mvu
 
-on:  
-  pull\_request:  
-    types: \[opened, synchronize, reopened, ready\_for\_review\]  
-  merge\_group:  
-  workflow\_dispatch:  
-    inputs:  
-      force\_needs\_upgrade\_gate:  
-        description: "Override needs\_upgrade\_gate (true|false). Highest priority."  
-        required: false  
-        default: ""  
-      force\_target\_environment:  
-        description: "Override target environment (omoc-default|omoc-advanced). Highest priority."  
-        required: false  
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      force_needs_upgrade_gate:
+        description: "Override needs_upgrade_gate (true|false). Highest priority."
+        required: false
+        default: ""
+      force_target_environment:
+        description: "Override target environment (omoc-default|omoc-advanced). Highest priority."
+        required: false
         default: ""
 
-permissions:  
-  contents: read  
-  actions: read  
+permissions:
+  contents: read
+  actions: read
   deployments: write
 
-concurrency:  
-  group: omoc-mvu-${{ github.workflow }}-${{ github.event.pull\_request.number || github.ref }}  
+concurrency:
+  group: omoc-mvu-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-jobs:  
-  router:  
-    name: router  
-    runs-on: ubuntu-latest  
-    outputs:  
-      needs\_upgrade\_gate: ${{ steps.decide.outputs.needs\_upgrade\_gate }}  
-      target\_environment: ${{ steps.decide.outputs.target\_environment }}  
-      dispatch\_profile: ${{ steps.decide.outputs.dispatch\_profile }}  
-    steps:  
-      \- uses: actions/checkout@v4
+jobs:
+  router:
+    name: router
+    runs-on: ubuntu-latest
+    outputs:
+      needs_upgrade_gate: ${{ steps.decide.outputs.needs_upgrade_gate }}
+      target_environment: ${{ steps.decide.outputs.target_environment }}
+      dispatch_profile: ${{ steps.decide.outputs.dispatch_profile }}
+    steps:
+      - uses: actions/checkout@v4
 
-      \- id: decide  
-        name: Decide dispatch profile / environment  
-        shell: bash  
-        env:  
-          EVENT\_NAME: ${{ github.event\_name }}  
-          FORCE\_NEEDS\_UPGRADE\_GATE: ${{ inputs.force\_needs\_upgrade\_gate }}  
-          FORCE\_TARGET\_ENV: ${{ inputs.force\_target\_environment }}  
-          PR\_LABELS\_JSON: ${{ toJson(github.event.pull\_request.labels) }}  
-        run: |  
-          set \-euo pipefail
+      - id: decide
+        name: Decide dispatch profile / environment
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_NEEDS_UPGRADE_GATE: ${{ inputs.force_needs_upgrade_gate }}
+          FORCE_TARGET_ENV: ${{ inputs.force_target_environment }}
+          PR_LABELS_JSON: ${{ toJson(github.event.pull_request.labels) }}
+        run: |
+          set -euo pipefail
 
-          needs\_upgrade\_gate="false"  
-          target\_environment="omoc-default"  
-          dispatch\_profile="default"
+          needs_upgrade_gate="false"
+          target_environment="omoc-default"
+          dispatch_profile="default"
 
-          \# 0\) workflow\_dispatch overrides (highest priority)  
-          if \[\[ "$EVENT\_NAME" \== "workflow\_dispatch" \]\]; then  
-            if \[\[ \-n "${FORCE\_NEEDS\_UPGRADE\_GATE}" \]\]; then  
-              needs\_upgrade\_gate="${FORCE\_NEEDS\_UPGRADE\_GATE}"  
-            fi  
-            if \[\[ \-n "${FORCE\_TARGET\_ENV}" \]\]; then  
-              target\_environment="${FORCE\_TARGET\_ENV}"  
-            fi  
+          # 0) workflow_dispatch overrides (highest priority)
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ -n "${FORCE_NEEDS_UPGRADE_GATE}" ]]; then
+              needs_upgrade_gate="${FORCE_NEEDS_UPGRADE_GATE}"
+            fi
+            if [[ -n "${FORCE_TARGET_ENV}" ]]; then
+              target_environment="${FORCE_TARGET_ENV}"
+            fi
           fi
 
-          \# 1\) repo SSOT decision file  
-          if \[\[ \-f ".omoc/router\_decision.json" \]\]; then  
-            python \- \<\<'PY'  
-import json, pathlib  
-p \= pathlib.Path(".omoc/router\_decision.json")  
-data \= json.loads(p.read\_text(encoding="utf-8"))  
-needs \= str(data.get("needs\_upgrade\_gate", False)).lower()  
-env \= data.get("target\_environment", "")  
-profile \= data.get("dispatch\_profile", "default")  
-print("NEEDS="+("true" if needs in ("true","1","yes") else "false"))  
-print("ENV="+env)  
-print("PROFILE="+profile)  
-PY  
-            needs\_from\_file="$(python \- \<\<'PY'  
-import json, pathlib  
-p=pathlib.Path(".omoc/router\_decision.json")  
-d=json.loads(p.read\_text(encoding="utf-8"))  
-print("true" if bool(d.get("needs\_upgrade\_gate", False)) else "false")  
-PY  
-)"  
-            env\_from\_file="$(python \- \<\<'PY'  
-import json, pathlib  
-p=pathlib.Path(".omoc/router\_decision.json")  
-d=json.loads(p.read\_text(encoding="utf-8"))  
-print(d.get("target\_environment","").strip())  
-PY  
-)"  
-            profile\_from\_file="$(python \- \<\<'PY'  
-import json, pathlib  
-p=pathlib.Path(".omoc/router\_decision.json")  
-d=json.loads(p.read\_text(encoding="utf-8"))  
-print((d.get("dispatch\_profile","default") or "default").strip())  
-PY  
-)"  
-            \# Only apply if not already forced by workflow\_dispatch target env  
-            if \[\[ "$EVENT\_NAME" \!= "workflow\_dispatch" \]\]; then  
-              needs\_upgrade\_gate="$needs\_from\_file"  
-              if \[\[ \-n "$env\_from\_file" \]\]; then  
-                target\_environment="$env\_from\_file"  
-              fi  
-              dispatch\_profile="$profile\_from\_file"  
-            fi  
+          # 1) repo SSOT decision file
+          if [[ -f ".omoc/router_decision.json" ]]; then
+            needs_from_file=$(python - <<'PY'
+            import json, pathlib
+            p=pathlib.Path(".omoc/router_decision.json")
+            d=json.loads(p.read_text(encoding="utf-8"))
+            print("true" if bool(d.get("needs_upgrade_gate", False)) else "false")
+            PY
+            )
+            env_from_file=$(python - <<'PY'
+            import json, pathlib
+            p=pathlib.Path(".omoc/router_decision.json")
+            d=json.loads(p.read_text(encoding="utf-8"))
+            print(d.get("target_environment","").strip())
+            PY
+            )
+            profile_from_file=$(python - <<'PY'
+            import json, pathlib
+            p=pathlib.Path(".omoc/router_decision.json")
+            d=json.loads(p.read_text(encoding="utf-8"))
+            print((d.get("dispatch_profile","default") or "default").strip())
+            PY
+            )
+            if [[ "$EVENT_NAME" != "workflow_dispatch" ]]; then
+              needs_upgrade_gate="$needs_from_file"
+              if [[ -n "$env_from_file" ]]; then
+                target_environment="$env_from_file"
+              fi
+              dispatch_profile="$profile_from_file"
+            fi
           fi
 
-          \# 2\) PR label override (only on pull\_request; merge\_group has no pull\_request context)  
-          if \[\[ "$EVENT\_NAME" \== "pull\_request" \]\]; then  
-            if echo "${PR\_LABELS\_JSON:-\[\]}" | grep \-qi '"name":"omoc-advanced"'; then  
-              needs\_upgrade\_gate="true"  
-              dispatch\_profile="advanced"  
-              target\_environment="omoc-advanced"  
-            fi  
+          # 2) PR label override (only on pull_request; merge_group has no pull_request context)
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            if echo "${PR_LABELS_JSON:-[]}" | grep -qi '"name":"omoc-advanced"'; then
+              needs_upgrade_gate="true"
+              dispatch_profile="advanced"
+              target_environment="omoc-advanced"
+            fi
           fi
 
-          \# 3\) Normalize mapping (Fail-Closed)  
-          if \[\[ "$needs\_upgrade\_gate" \== "true" \]\]; then  
-            target\_environment="omoc-advanced"  
-          else  
-            target\_environment="omoc-default"  
+          # 3) Normalize mapping (Fail-Closed)
+          if [[ "$needs_upgrade_gate" == "true" ]]; then
+            target_environment="omoc-advanced"
+          else
+            target_environment="omoc-default"
           fi
 
-          {  
-            echo "needs\_upgrade\_gate=$needs\_upgrade\_gate"  
-            echo "target\_environment=$target\_environment"  
-            echo "dispatch\_profile=$dispatch\_profile"  
-          } \>\> "$GITHUB\_OUTPUT"
+          echo "needs_upgrade_gate=$needs_upgrade_gate" >> "$GITHUB_OUTPUT"
+          echo "target_environment=$target_environment" >> "$GITHUB_OUTPUT"
+          echo "dispatch_profile=$dispatch_profile" >> "$GITHUB_OUTPUT"
 
-          {  
-            echo "\#\#\# Router Decision"  
-            echo "- needs\_upgrade\_gate: \\\`$needs\_upgrade\_gate\\\`"  
-            echo "- target\_environment: \\\`$target\_environment\\\`"  
-            echo "- dispatch\_profile: \\\`$dispatch\_profile\\\`"  
-            if \[\[ \-f ".omoc/router\_decision.json" \]\]; then  
-              echo "- source: \\\`.omoc/router\_decision.json\\\`"  
-            elif \[\[ "$EVENT\_NAME" \== "pull\_request" \]\] && echo "${PR\_LABELS\_JSON:-\[\]}" | grep \-qi '"name":"omoc-advanced"'; then  
-              echo "- source: PR label \\\`omoc-advanced\\\`"  
-            else  
-              echo "- source: defaults/overrides"  
-            fi  
-          } \>\> "$GITHUB\_STEP\_SUMMARY"
+          {
+            echo "### Router Decision"
+            echo "- needs_upgrade_gate: \`$needs_upgrade_gate\`"
+            echo "- target_environment: \`$target_environment\`"
+            echo "- dispatch_profile: \`$dispatch_profile\`"
+            if [[ -f ".omoc/router_decision.json" ]]; then
+              echo "- source: .omoc/router_decision.json"
+            elif [[ "$EVENT_NAME" == "pull_request" ]] && echo "${PR_LABELS_JSON:-[]}" | grep -qi '"name":"omoc-advanced"'; then
+              echo "- source: PR label \`omoc-advanced\`"
+            else
+              echo "- source: defaults/overrides"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      \- name: Fail-closed verify omoc-advanced has required reviewers \+ prevent\_self\_review  
-        if: ${{ steps.decide.outputs.target\_environment \== 'omoc-advanced' }}  
-        shell: bash  
-        env:  
-          GH\_TOKEN: ${{ secrets.GITHUB\_TOKEN }}  
-          REPO: ${{ github.repository }}  
-        run: |  
-          set \-euo pipefail  
-          api="https://api.github.com/repos/${REPO}/environments/omoc-advanced"  
-          \# If env doesn't exist, GitHub would otherwise auto-create it later without protections — that's a trap.  
-          resp="$(curl \-fsSL \\  
-            \-H "Accept: application/vnd.github+json" \\  
-            \-H "Authorization: Bearer ${GH\_TOKEN}" \\  
-            "${api}")"
+      - name: Fail-closed verify omoc-advanced has required reviewers + prevent_self_review
+        if: ${{ steps.decide.outputs.target_environment == 'omoc-advanced' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${REPO}/environments/omoc-advanced"
+          # If env doesn't exist, GitHub would otherwise auto-create it later without protections — that's a trap.
+          resp="$(curl -fsSL -H 'Accept: application/vnd.github+json' -H "Authorization: Bearer ${GH_TOKEN}" "${api}")"
 
-          python \- \<\<'PY' \<\<\<"$resp"  
-import json, sys  
-data=json.loads(sys.stdin.read())  
-rules=data.get("protection\_rules",\[\])  
-rr=\[r for r in rules if r.get("type")=="required\_reviewers"\]  
-if not rr:  
-  print("FAIL: omoc-advanced has no required\_reviewers protection rule.")  
-  sys.exit(1)  
-r=rr\[0\]  
-reviewers=r.get("reviewers") or \[\]  
-if len(reviewers) \< 1:  
-  print("FAIL: required\_reviewers exists but reviewers list is empty.")  
-  sys.exit(1)  
-if r.get("prevent\_self\_review") is not True:  
-  print("FAIL: required\_reviewers.prevent\_self\_review must be true.")  
-  sys.exit(1)  
-print("OK: omoc-advanced required\_reviewers configured and prevent\_self\_review=true.")  
-PY
+            echo "$resp" | python - <<'PY'
+            import json, sys
+            data=json.load(sys.stdin)
+            rules=data.get("protection_rules",[])
+            rr=[r for r in rules if r.get("type")=="required_reviewers"]
+            if not rr:
+              print("FAIL: omoc-advanced has no required_reviewers protection rule.")
+              sys.exit(1)
+            r=rr[0]
+            reviewers=r.get("reviewers") or []
+            if len(reviewers) < 1:
+              print("FAIL: required_reviewers exists but reviewers list is empty.")
+              sys.exit(1)
+            if r.get("prevent_self_review") is not True:
+              print("FAIL: required_reviewers.prevent_self_review must be true.")
+              sys.exit(1)
+            print("OK: omoc-advanced required_reviewers configured and prevent_self_review=true.")
+            PY
 
-  quality\_gates:  
-    name: quality-gates  
-    needs: router  
-    runs-on: ubuntu-latest  
-    environment:  
-      name: ${{ needs.router.outputs.target\_environment }}  
-    steps:  
-      \- uses: actions/checkout@v4
+  quality_gates:
+    name: quality-gates
+    needs: router
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ needs.router.outputs.target_environment }}
+    steps:
+      - uses: actions/checkout@v4
 
-      \- name: Show selected dispatch / env  
-        shell: bash  
-        run: |  
-          echo "needs\_upgrade\_gate=${{ needs.router.outputs.needs\_upgrade\_gate }}"  
-          echo "dispatch\_profile=${{ needs.router.outputs.dispatch\_profile }}"  
-          echo "target\_environment=${{ needs.router.outputs.target\_environment }}"
+      - name: Show selected dispatch / env
+        shell: bash
+        run: |
+          echo "needs_upgrade_gate=${{ needs.router.outputs.needs_upgrade_gate }}"
+          echo "dispatch_profile=${{ needs.router.outputs.dispatch_profile }}"
+          echo "target_environment=${{ needs.router.outputs.target_environment }}"
 
-      \- name: Run acceptance (MVU)  
-        shell: bash  
-        run: |  
-          bash scripts/acceptance\_local.sh
+      - name: Run acceptance (MVU)
+        shell: bash
+        run: |
+          bash scripts/acceptance_local.sh
 
-      \- name: Upload acceptance evidence  
-        uses: actions/upload-artifact@v4  
-        with:  
-          name: omoc-mvu-evidence  
-          path: evidence/\_acceptance/
-
----
+      - name: Upload acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: omoc-mvu-evidence
+          path: evidence/_acceptance/
