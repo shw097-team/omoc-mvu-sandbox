@@ -1,1 +1,4 @@
-{"verdict":"TEMP_CLOSED","reason":"No merge_group run observed for PR head SHA during extended automated polling. Automation cannot add PR to queue due to API/schema/permission limits. Await HITL: add PR to queue via UI or provide merge_group run id."}
+{
+  "verdict": "TEMP_CLOSED",
+  "reason": "No merge_group run observed for PR head SHA during final extended automated polling. Await HITL: add PR to queue via UI or provide merge_group run id."
+}
