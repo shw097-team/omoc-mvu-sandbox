@@ -1,4 +1,4 @@
 {
   "verdict": "TEMP_CLOSED",
-  "reason": "No merge_group run observed for PR head SHA during final extended automated polling. Await HITL: add PR to queue via UI or provide merge_group run id."
+  "reason": "No merge_group run observed for PR head SHA during final automated poll. Await HITL."
 }
