@@ -79,8 +79,27 @@ jobs:
               echo "ROUTER_DECISION_INVALID: .omoc/router_decision.json is not valid JSON" >&2
               exit 1
             fi
-            # prefer SSOT default mapping (repo file has priority)
-            if jq -e '.default' .omoc/router_decision.json >/dev/null 2>&1; then
+            # Determine branch for rule matching
+            if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+              BRANCH=$(jq -r '.pull_request.base.ref // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
+            elif [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then
+              BRANCH=$(jq -r '.merge_group.head_branch // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
+            else
+              BRANCH=$(echo "${GITHUB_REF:-}" | sed 's#refs/heads/##')
+            fi
+
+            # Try to find a matching rule by branch, fall back to default
+            if jq -e '.rules' .omoc/router_decision.json >/dev/null 2>&1; then
+              MATCH=$(jq -c --arg branch "$BRANCH" '.rules[]? | select(.match.branch == $branch) | {target_environment,needs_upgrade_gate} | @base64' .omoc/router_decision.json 2>/dev/null | head -n1 || true)
+              if [ -n "$MATCH" ]; then
+                target_environment=$(echo "$MATCH" | base64 --decode | jq -r '.target_environment')
+                needs_upgrade_gate=$(echo "$MATCH" | base64 --decode | jq -r '.needs_upgrade_gate // false')
+              else
+                target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
+                needs_upgrade_gate=$(jq -r '.default.needs_upgrade_gate // false' .omoc/router_decision.json)
+              fi
+            else
+              # no rules: use default mapping
               target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
               needs_upgrade_gate=$(jq -r '.default.needs_upgrade_gate // false' .omoc/router_decision.json)
             fi
@@ -88,7 +107,7 @@ jobs:
 
           # Event-specific logic
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # If SSOT didn't decide, fall back to PR label (pull_request only)
+            # Only apply PR-label fallback if SSOT didn't decide
             if [ -z "$target_environment" ] || [ "$target_environment" = "null" ] || [ "$target_environment" = "omoc-default" ]; then
               PR_LABELS=$(jq -r '.pull_request.labels[].name' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
               if echo "$PR_LABELS" | grep -qi '^omoc-advanced$'; then
@@ -180,9 +199,25 @@ jobs:
           echo "target_environment=$target_environment" >> $GITHUB_OUTPUT
           echo "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT
 
+  upgrade_gate:
+    name: omoc-mvu / upgrade-gate
+    needs: router
+    runs-on: ubuntu-latest
+    if: needs.router.outputs.needs_upgrade_gate == 'true' || needs.router.outputs.target_environment == 'omoc-advanced'
+    environment:
+      name: omoc-advanced
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Noop (upgrade gate) - create evidence directory
+        run: |
+          ACC_DIR="evidence/_acceptance/$(date -u +%Y%m%dT%H%M%SZ)/phase35_env_upgrade_gate"
+          mkdir -p "$ACC_DIR"
+          echo "upgrade_gate: waiting for manual approval" > "$ACC_DIR/upgrade_gate.txt"
+
   quality_gates:
     name: omoc-mvu / quality-gates
-    needs: router
+    needs: [router, upgrade_gate]
     runs-on: ubuntu-latest
     environment:
       name: ${{ needs.router.outputs.target_environment }}
