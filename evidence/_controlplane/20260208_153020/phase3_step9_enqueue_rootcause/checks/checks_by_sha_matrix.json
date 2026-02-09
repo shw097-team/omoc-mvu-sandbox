@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "timestamp": "2026-02-08T15:30:20Z",
+    "pr_number": 2,
+    "repository": "Spartoi-development-team/omoc-mvu-sandbox",
+    "required_check_names": [
+      "quality-gates",
+      "omoc-mvu / quality-gates"
+    ]
+  },
+  "shas": [
+    {
+      "sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+      "type": "head_sha",
+      "description": "Current PR head commit",
+      "check_runs": {
+        "total_count": 11,
+        "unique_check_names": [
+          "Check Documentation Links",
+          "audit",
+          "Validate SSOT Structure"
+        ],
+        "by_conclusion": {
+          "success": [
+            "Check Documentation Links",
+            "audit",
+            "Validate SSOT Structure"
+          ],
+          "failure": [],
+          "pending": [],
+          "skipped": []
+        }
+      },
+      "combined_status": {
+        "state": "pending",
+        "contexts": [],
+        "total_count": 0
+      },
+      "required_checks_match": {
+        "quality-gates": false,
+        "omoc-mvu / quality-gates": false
+      },
+      "analysis": {
+        "has_ci_workflow_checks": true,
+        "has_omoc_mvu_workflow_checks": false,
+        "all_checks_passed": true,
+        "missing_required_checks": [
+          "quality-gates",
+          "omoc-mvu / quality-gates"
+        ]
+      }
+    },
+    {
+      "sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "type": "temporary_merge_commit",
+      "description": "Temporary merge commit created by GitHub merge queue",
+      "check_runs": {
+        "total_count": 5,
+        "unique_check_names": [
+          "audit",
+          "Check Documentation Links",
+          "Validate SSOT Structure"
+        ],
+        "by_conclusion": {
+          "success": [
+            "Check Documentation Links",
+            "Validate SSOT Structure"
+          ],
+          "failure": [
+            "audit"
+          ],
+          "pending": [],
+          "skipped": []
+        }
+      },
+      "combined_status": {
+        "state": "pending",
+        "contexts": [],
+        "total_count": 0
+      },
+      "required_checks_match": {
+        "quality-gates": false,
+        "omoc-mvu / quality-gates": false
+      },
+      "analysis": {
+        "has_ci_workflow_checks": true,
+        "has_omoc_mvu_workflow_checks": false,
+        "all_checks_passed": false,
+        "failed_checks": [
+          "audit"
+        ],
+        "missing_required_checks": [
+          "quality-gates",
+          "omoc-mvu / quality-gates"
+        ],
+        "note": "This temporary merge commit has a failing audit check, which likely caused merge queue rejection"
+      }
+    },
+    {
+      "sha": "82743b1bbaf0f02aa43df15db5332e94ca1155da",
+      "type": "predictive_merge_sha",
+      "description": "Predictive merge SHA (does not exist)",
+      "check_runs": {
+        "error": "403 Forbidden - SHA does not exist in repository",
+        "total_count": 0,
+        "unique_check_names": []
+      },
+      "combined_status": {
+        "error": "403 Forbidden - SHA does not exist in repository"
+      },
+      "required_checks_match": {
+        "quality-gates": false,
+        "omoc-mvu / quality-gates": false
+      },
+      "analysis": {
+        "sha_exists": false,
+        "note": "This SHA was predicted but never created in the repository. Likely the merge queue entry was cancelled or rejected before a predictive merge was attempted."
+      }
+    }
+  ],
+  "summary": {
+    "total_shas_analyzed": 3,
+    "shas_with_data": 2,
+    "shas_not_found": 1,
+    "critical_findings": [
+      {
+        "finding": "Missing required check 'quality-gates' or 'omoc-mvu / quality-gates' on all SHAs",
+        "severity": "critical",
+        "impact": "Branch protection or merge queue may be configured to require checks that are not running"
+      },
+      {
+        "finding": "Temporary merge commit (12ab96dd) has failing 'audit' check",
+        "severity": "high",
+        "impact": "This likely caused the merge queue to reject this entry"
+      },
+      {
+        "finding": "Predictive merge SHA does not exist in repository",
+        "severity": "medium",
+        "impact": "Merge queue may have cancelled the entry before attempting predictive merge"
+      },
+      {
+        "finding": "Only CI workflow checks found (audit, Check Documentation Links, Validate SSOT Structure)",
+        "severity": "high",
+        "impact": "The omoc-mvu workflow (which contains quality-gates job) does not appear to have run on any of these SHAs"
+      }
+    ],
+    "workflow_mapping": {
+      "ci_workflow": {
+        "checks": [
+          "audit",
+          "Check Documentation Links",
+          "Validate SSOT Structure"
+        ],
+        "status": "Running on both SHAs"
+      },
+      "omoc_mvu_workflow": {
+        "expected_checks": [
+          "router",
+          "quality-gates"
+        ],
+        "actual_checks": [],
+        "status": "NOT RUNNING - This is likely the root cause",
+        "note": "The workflow file exists at .github/workflows/omoc-mvu-quality-gates.yml but checks are not appearing"
+      }
+    },
+    "next_steps": [
+      "Investigate why omoc-mvu workflow is not triggering on PR #2",
+      "Check workflow triggers configuration (pull_request, merge_group)",
+      "Verify if workflow is disabled or has syntax errors",
+      "Review branch protection rules to see if 'quality-gates' is actually required"
+    ]
+  }
+}

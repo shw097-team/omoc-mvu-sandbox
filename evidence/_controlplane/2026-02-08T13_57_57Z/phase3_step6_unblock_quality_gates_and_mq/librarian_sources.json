@@ -1,0 +1,437 @@
+{
+  "metadata": {
+    "collection_date": "2026-02-08T13:57:57Z",
+    "purpose": "Gather evidence for GitHub merge_group events, required status checks, and workflow automation",
+    "topics": [
+      "merge_group event (checks_requested)",
+      "required status checks and job name mapping",
+      "Waiting for status to be reported troubleshooting",
+      "workflow_dispatch and rerun API usage"
+    ]
+  },
+  "official_documentation": {
+    "merge_group_events": [
+      {
+        "title": "Merge group webhook event and GitHub Actions workflow trigger",
+        "url": "https://github.blog/changelog/2022-08-18-merge-group-webhook-event-and-github-actions-workflow-trigger/",
+        "date": "2022-08-18",
+        "summary_zh": "官方 changelog 宣布 merge_group webhook 事件和 GitHub Actions 觸發器，支援 checks_requested action type，在 merge queue 建立 merge group 後發送事件通知",
+        "key_points": [
+          "merge_group event 目前只支援 checks_requested action type",
+          "Payload 包含 head_sha，應該用於驗證並回報狀態",
+          "Merge group 包含一個或多個 PR 的變更，必須通過目標分支要求的狀態檢查"
+        ]
+      },
+      {
+        "title": "Events that trigger workflows - merge_group",
+        "url": "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#merge_group",
+        "summary_zh": "官方文件詳細說明 merge_group 事件的觸發方式與使用方法",
+        "key_points": [
+          "必須在 workflow 中同時定義 pull_request 和 merge_group 事件",
+          "用於 merge queue 的必要狀態檢查",
+          "與 pull_request 和 push 事件是分開的"
+        ]
+      },
+      {
+        "title": "Managing a merge queue",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+        "summary_zh": "官方指南說明如何管理 merge queue，包含設定與最佳實踐",
+        "key_points": [
+          "Merge queue 自動化 PR 合併並確保分支不會被不相容變更破壞",
+          "需要 GitHub Enterprise Cloud 或公開 repo",
+          "提供與 'Require branches to be up to date' 相同的好處但更高效"
+        ]
+      },
+      {
+        "title": "Webhook events and payloads - merge_group",
+        "url": "https://docs.github.com/en/webhooks/webhook-events-and-payloads#merge_group",
+        "summary_zh": "Webhook payload 結構文件，包含 merge_group 事件的完整 payload 定義",
+        "key_points": [
+          "Action type: checks_requested",
+          "Payload 包含 head_sha, head_ref, base_sha, base_ref 等欄位",
+          "僅對 repositories, organizations, GitHub Apps 可用"
+        ]
+      }
+    ],
+    "required_status_checks": [
+      {
+        "title": "Troubleshooting required status checks",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks",
+        "summary_zh": "官方疑難排解文件，說明 'Waiting for status to be reported' 等常見問題的根因與解決方法",
+        "key_points": [
+          "【根本原因】如果 workflow 因 path/branch filtering 或 commit message 被跳過，相關檢查會停留在 Pending 狀態",
+          "【根本原因】必須針對最新 commit SHA 成功通過檢查才能合併",
+          "【解決方案】Merge queue 必須在 workflow 中加入 merge_group 事件觸發器",
+          "【解決方案】如果 job 內部因條件跳過，會回報 Success；但整個 workflow 被跳過會保持 Pending",
+          "【解決方案】使用 always() 條件表達式處理依賴失敗的 job",
+          "檢查必須在過去 7 天內在該 repo 中成功完成過"
+        ],
+        "critical_example": {
+          "problem": "workflow 使用 path filter 導致某些 PR 不觸發，但該 workflow 是必要檢查",
+          "symptom": "顯示 'Waiting for status to be reported'",
+          "solution": "確保 workflow 的觸發條件能涵蓋所有需要檢查的情況，或使用 conditional job 取代 workflow-level filtering"
+        }
+      },
+      {
+        "title": "About status checks",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks",
+        "summary_zh": "狀態檢查基礎概念文件，說明 check 與 status 的差異",
+        "key_points": [
+          "如果 check 和 status 同名，兩者都會被要求通過",
+          "Status checks 來自外部流程（CI builds 等）",
+          "必須通過所有必要檢查才能合併到受保護分支"
+        ]
+      },
+      {
+        "title": "Using jobs in a workflow - job naming",
+        "url": "https://docs.github.com/en/actions/using-jobs/using-jobs-in-a-workflow",
+        "summary_zh": "Job ID 與 Job Name 的對應關係說明",
+        "key_points": [
+          "job_id 是唯一識別碼，用於內部引用（例如 needs, outputs）",
+          "jobs.<job_id>.name 設定顯示名稱，會出現在 UI 和狀態檢查中",
+          "【重要】Required status check 使用的是 job name，不是 job_id",
+          "如果未設定 name，GitHub 會使用 job_id 作為顯示名稱"
+        ]
+      }
+    ],
+    "workflow_automation": [
+      {
+        "title": "REST API endpoints for workflow runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs",
+        "summary_zh": "Workflow runs API 完整文件，包含 rerun 和 dispatch 操作",
+        "key_points": [
+          "Re-run a workflow: POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun",
+          "Re-run failed jobs: POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs",
+          "Re-run a job: POST /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun",
+          "List workflow runs: GET /repos/{owner}/{repo}/actions/runs",
+          "需要 repo scope 的 OAuth token"
+        ],
+        "api_examples": {
+          "rerun_workflow": {
+            "method": "POST",
+            "endpoint": "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun",
+            "headers": {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer <YOUR-TOKEN>",
+              "X-GitHub-Api-Version": "2022-11-28"
+            },
+            "body": {
+              "enable_debug_logging": false
+            }
+          }
+        }
+      },
+      {
+        "title": "REST API endpoints for workflows - workflow_dispatch",
+        "url": "https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event",
+        "summary_zh": "觸發 workflow_dispatch 事件的 API 文件",
+        "key_points": [
+          "POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
+          "必須指定 ref (branch/tag)",
+          "可以傳遞 inputs 參數",
+          "Workflow 必須設定 workflow_dispatch 觸發器"
+        ],
+        "api_examples": {
+          "dispatch": {
+            "method": "POST",
+            "endpoint": "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
+            "body": {
+              "ref": "main",
+              "inputs": {
+                "name": "value"
+              }
+            }
+          }
+        }
+      },
+      {
+        "title": "Manually running a workflow",
+        "url": "https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow",
+        "summary_zh": "手動執行 workflow 的完整指南，包含 UI、CLI 和 API 方法",
+        "key_points": [
+          "Workflow 必須配置 workflow_dispatch 事件",
+          "必須在預設分支上才能觸發",
+          "需要 repository 的 write access"
+        ]
+      },
+      {
+        "title": "Re-running workflows and jobs",
+        "url": "https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs",
+        "summary_zh": "重新執行 workflow 和 jobs 的完整說明",
+        "key_points": [
+          "可重新執行 30 天內的 workflow run",
+          "Re-run 使用原始觸發者的權限和相同的 GITHUB_SHA/GITHUB_REF",
+          "可選擇重新執行全部 jobs 或僅失敗的 jobs"
+        ]
+      }
+    ]
+  },
+  "real_world_examples": {
+    "repos_with_merge_group": [
+      {
+        "repo": "github/docs",
+        "workflow_file": ".github/workflows/moda-ci.yaml",
+        "url": "https://github.com/github/docs/blob/main/.github/workflows/moda-ci.yaml",
+        "license": "CC-BY-4.0",
+        "summary_zh": "GitHub 官方文件 repo 的 CI workflow，展示 merge_group 與 checks_requested 的標準用法",
+        "code_snippet": "on:\n  workflow_dispatch:\n  push:\n    branches-ignore:\n      - 'gh-readonly-queue/**'\n  merge_group:\n    types: [checks_requested]",
+        "key_patterns": [
+          "同時監聽 push 和 merge_group 事件",
+          "明確指定 types: [checks_requested]",
+          "忽略 merge queue 建立的臨時分支（gh-readonly-queue/**）"
+        ]
+      },
+      {
+        "repo": "cilium/cilium",
+        "workflow_file": ".github/workflows/documentation.yaml",
+        "url": "https://github.com/cilium/cilium/blob/main/.github/workflows/documentation.yaml",
+        "license": "Apache-2.0",
+        "summary_zh": "Cilium 專案的文件 CI，展示 concurrency 控制與 merge_group 的組合使用",
+        "code_snippet": "on:\n  push:\n    branches:\n      - main\n      - ft/main/**\n  merge_group:\n    types: [checks_requested]\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.after || github.event.merge_group && github.run_id }}\n  cancel-in-progress: true",
+        "key_patterns": [
+          "使用 concurrency 避免重複執行",
+          "Concurrency group 包含 merge_group 的 run_id",
+          "適用於資源密集型的文件建置流程"
+        ]
+      },
+      {
+        "repo": "microsoft/autogen",
+        "workflow_file": ".github/workflows/dotnet-build.yml",
+        "url": "https://github.com/microsoft/autogen/blob/main/.github/workflows/dotnet-build.yml",
+        "license": "CC-BY-4.0",
+        "summary_zh": "Microsoft AutoGen 的 .NET 建置流程，展示多分支與 merge_group 的配置",
+        "code_snippet": "on:\n  pull_request:\n    branches: [ \"main\", \"staging\" ]\n  push:\n    branches: [ \"main\", \"staging\" ]\n  merge_group:\n    types: [checks_requested]\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.head_ref }}\n  cancel-in-progress: ${{ github.ref != 'refs/heads/main' || github.ref != 'refs/heads/dotnet' }}",
+        "key_patterns": [
+          "支援多個目標分支（main, staging）",
+          "保護主分支不被 cancel（條件式 cancel-in-progress）",
+          "同時處理 PR、push 和 merge_group 事件"
+        ]
+      }
+    ],
+    "workflow_dispatch_examples": [
+      {
+        "repo": "deeplearning4j/deeplearning4j",
+        "file": "publish-snapshots.sh",
+        "url": "https://github.com/deeplearning4j/deeplearning4j/blob/master/publish-snapshots.sh",
+        "summary_zh": "批次觸發多個 workflow 的 shell script 範例",
+        "code_snippet": "# 範例：批次執行多個 workflow\ngh workflow run build-deploy-android-arm32.yml\ngh workflow run build-deploy-android-arm64.yml\ngh workflow run build-deploy-android-x86.yml\ngh workflow run build-deploy-android-x86_64.yml\ngh workflow run build-deploy-cross-platform.yml",
+        "use_case": "定期快照發布（通常用於 cron job）"
+      },
+      {
+        "repo": "build-trust/ockam",
+        "file": "tools/scripts/release/release.sh",
+        "url": "https://github.com/build-trust/ockam/blob/develop/tools/scripts/release/release.sh",
+        "summary_zh": "複雜的發布流程，展示帶參數的 workflow_dispatch 用法",
+        "code_snippet": "gh workflow run \"$workflow_file_name\" --ref \"$branch\" \\\n  -F redo_release_tag=\"$REDO_RELEASE_TAG\" \\\n  -F branch_name=\"$release_name\" \\\n  -F git_tag=\"$GIT_TAG\" \\\n  -F ockam_bump_modified_release=\"$OCKAM_BUMP_MODIFIED_RELEASE\" \\\n  -F ockam_bump_release_version=\"$OCKAM_BUMP_RELEASE_VERSION\" \\\n  -F ockam_bump_bumped_dep_crates_version=\"$OCKAM_BUMP_BUMPED_DEP_CRATES_VERSION\" \\\n  -R $OWNER/ockam",
+        "key_patterns": [
+          "使用 -F 傳遞多個 input 參數",
+          "指定 --ref 選擇執行的分支",
+          "使用 -R 指定目標 repo",
+          "包含 sleep 避免 GitHub API 限流問題"
+        ]
+      },
+      {
+        "repo": "elastic/apm-server",
+        "file": ".github/workflows/benchmarks/start-workflows.sh",
+        "url": "https://github.com/elastic/apm-server/blob/main/.github/workflows/benchmarks/start-workflows.sh",
+        "summary_zh": "效能測試自動化腳本，展示參數化觸發與結果追蹤",
+        "code_snippet": "# 8GB, TBS disabled\ngh workflow run benchmarks.yml --ref \"$BENCH_BRANCH\" \\\n  -f runStandalone=true \\\n  -f enableTailSampling=false \\\n  -f tailSamplingStorageLimit=0 \\\n  -f tailSamplingSampleRate=0.1 \\\n  -f profile=system-profiles/8GB_ARM-x1zone.tfvars \\\n  -f pgoExport=false \\\n  -f benchmarkAgents=1024 \\\n  -f benchmarkRun=BenchmarkTraces \\\n  -f warmupTime=5m\n\ngh run list --workflow=benchmarks.yml --branch \"$BENCH_BRANCH\" \\\n  --json 'databaseId' -q '.[0].databaseId' >> \"${BENCH_BRANCH}.txt\"\nsleep 2",
+        "key_patterns": [
+          "使用 -f 傳遞布林和數值參數",
+          "執行後立即查詢 run ID 以便追蹤",
+          "在觸發間加入 sleep 避免速率限制",
+          "記錄 run ID 供後續分析使用"
+        ]
+      }
+    ],
+    "rerun_examples": [
+      {
+        "repo": "microsoft/LightGBM",
+        "file": ".ci/rerun-workflow.sh",
+        "url": "https://github.com/microsoft/LightGBM/blob/master/.ci/rerun-workflow.sh",
+        "summary_zh": "重新執行指定 workflow run 的腳本",
+        "code_snippet": "gh run rerun \\\n  --repo 'microsoft/LightGBM' \\\n  \"${RUN_ID}\"",
+        "use_case": "CI 失敗後的自動或手動重試"
+      },
+      {
+        "repo": "apache/arrow",
+        "file": "dev/release/08-binary-verify.sh",
+        "url": "https://github.com/apache/arrow/blob/main/dev/release/08-binary-verify.sh",
+        "summary_zh": "發布驗證流程中重新執行失敗 jobs 的範例",
+        "code_snippet": "run_id=$(gh run list \\\n  --jq '.[].databaseId' \\\n  --json databaseId \\\n  --limit 1 \\\n  --repo \"${repository}\" \\\n  --workflow \"verify_rc.yml\")\ngh run rerun \\\n  \"${run_id}\" \\\n  --failed",
+        "key_patterns": [
+          "先查詢最新的 run ID",
+          "使用 --failed 只重新執行失敗的 jobs",
+          "適用於發布流程的部分重試"
+        ]
+      },
+      {
+        "repo": "projectdiscovery/nuclei",
+        "file": "gh_retry.sh",
+        "url": "https://github.com/projectdiscovery/nuclei/blob/dev/gh_retry.sh",
+        "summary_zh": "智能重試腳本，分析日誌判斷是否為 flaky test 才重試",
+        "code_snippet": "for s in \"${arr[@]}\"; do\n    print_bold \"Checking logs of failed workflow $s to see if it is a flaky test\"\n    gh run view \"$s\" --log-failed | grep -E \"$GREP_ERROR_PATTERN\" > /dev/null\n    if [ $? == 0 ] ; then\n        print_bold \"Retrying failed jobs $s\"\n        gh run rerun \"$s\" --failed\n        sleep 10s\n        gh run view \"$s\"\n    fi\ndone",
+        "key_patterns": [
+          "檢查失敗日誌判斷錯誤類型",
+          "只在匹配特定錯誤模式時重試",
+          "避免浪費 CI 資源於真正的錯誤",
+          "重試後等待並查看結果"
+        ]
+      }
+    ]
+  },
+  "common_issues_and_solutions": {
+    "waiting_for_status": {
+      "symptom": "PR 顯示 'Waiting for status to be reported'，無法合併",
+      "root_causes": [
+        {
+          "cause": "Workflow 因 path filtering 被跳過",
+          "explanation": "如果 PR 修改的檔案不在 workflow 的 paths 範圍內，workflow 不會執行，但必要檢查會一直等待",
+          "solution": "移除 path filter 或確保所有 PR 都會觸發 workflow，在 workflow 內部使用條件判斷"
+        },
+        {
+          "cause": "Workflow 因 branch filtering 被跳過",
+          "explanation": "PR 的來源分支不符合 workflow 的 branches 設定",
+          "solution": "檢查並調整 branches 設定，或使用 pull_request 事件（預設觸發所有 PR）"
+        },
+        {
+          "cause": "Merge queue 缺少 merge_group 事件觸發器",
+          "explanation": "當 PR 加入 merge queue 時，會建立 merge group，如果 workflow 沒有 merge_group 觸發器，檢查不會執行",
+          "solution": "在 workflow 的 on: 區塊加入 'merge_group: types: [checks_requested]'"
+        },
+        {
+          "cause": "Job name 與 required status check 名稱不匹配",
+          "explanation": "Branch protection 設定的 required check 名稱必須與 workflow 中的 job name 完全一致",
+          "solution": "檢查 jobs.<job_id>.name 欄位，確保與 branch protection 設定一致"
+        }
+      ],
+      "verification_steps": [
+        "1. 檢查 workflow 檔案的 on: 區塊是否包含所有必要的觸發事件",
+        "2. 確認 merge_group 事件已加入且指定 types: [checks_requested]",
+        "3. 檢查 branch protection rules 中的 required status check 名稱",
+        "4. 對照 workflow 中的 jobs.<job_id>.name 是否與必要檢查名稱一致",
+        "5. 驗證最近 7 天內該檢查在此 repo 中至少成功執行過一次"
+      ]
+    },
+    "merge_group_not_triggering": {
+      "symptom": "PR 加入 merge queue 後 workflow 沒有執行",
+      "root_causes": [
+        {
+          "cause": "未配置 merge_group 事件",
+          "solution": "加入 'on: merge_group: types: [checks_requested]'"
+        },
+        {
+          "cause": "只配置了 pull_request 事件",
+          "explanation": "merge_group 是獨立於 pull_request 和 push 的事件類型",
+          "solution": "必須明確加入 merge_group 事件，單獨 pull_request 不會在 merge queue 中觸發"
+        }
+      ],
+      "correct_configuration": "on:\n  pull_request:\n  push:\n    branches:\n      - main\n  merge_group:\n    types: [checks_requested]"
+    }
+  },
+  "api_command_reference": {
+    "gh_cli_commands": {
+      "workflow_dispatch": {
+        "basic": "gh workflow run <workflow-name>",
+        "with_inputs": "gh workflow run <workflow-name> -f input1=value1 -f input2=value2",
+        "specific_ref": "gh workflow run <workflow-name> --ref <branch-or-tag>",
+        "different_repo": "gh workflow run <workflow-name> -R owner/repo",
+        "example": "gh workflow run build.yml --ref main -f environment=production -f version=v1.2.3"
+      },
+      "workflow_rerun": {
+        "rerun_all": "gh run rerun <run-id>",
+        "rerun_failed_only": "gh run rerun <run-id> --failed",
+        "rerun_specific_job": "gh run rerun --job <job-id>",
+        "example": "gh run rerun 1234567890 --failed"
+      },
+      "query_runs": {
+        "list_runs": "gh run list --workflow <workflow-name> --limit <n>",
+        "get_latest_run": "gh run list --workflow <workflow-name> --limit 1 --json databaseId -q '.[0].databaseId'",
+        "watch_run": "gh run watch <run-id>",
+        "view_logs": "gh run view <run-id> --log",
+        "view_failed_logs": "gh run view <run-id> --log-failed"
+      }
+    },
+    "curl_commands": {
+      "workflow_dispatch": {
+        "description": "觸發 workflow_dispatch 事件",
+        "command": "curl -L -X POST \\\n  -H \"Accept: application/vnd.github+json\" \\\n  -H \"Authorization: Bearer <YOUR-TOKEN>\" \\\n  -H \"X-GitHub-Api-Version: 2022-11-28\" \\\n  https://api.github.com/repos/OWNER/REPO/actions/workflows/WORKFLOW_ID/dispatches \\\n  -d '{\"ref\":\"main\",\"inputs\":{\"name\":\"value\"}}'",
+        "notes": [
+          "WORKFLOW_ID 可以是 workflow 檔名（如 build.yml）或數字 ID",
+          "ref 必須是存在的 branch 或 tag",
+          "inputs 必須對應 workflow 中定義的 workflow_dispatch.inputs"
+        ]
+      },
+      "rerun_workflow": {
+        "description": "重新執行整個 workflow run",
+        "command": "curl -L -X POST \\\n  -H \"Accept: application/vnd.github+json\" \\\n  -H \"Authorization: Bearer <YOUR-TOKEN>\" \\\n  -H \"X-GitHub-Api-Version: 2022-11-28\" \\\n  https://api.github.com/repos/OWNER/REPO/actions/runs/RUN_ID/rerun",
+        "enable_debug": "curl -L -X POST ... -d '{\"enable_debug_logging\":true}'"
+      },
+      "rerun_failed_jobs": {
+        "description": "只重新執行失敗的 jobs",
+        "command": "curl -L -X POST \\\n  -H \"Accept: application/vnd.github+json\" \\\n  -H \"Authorization: Bearer <YOUR-TOKEN>\" \\\n  -H \"X-GitHub-Api-Version: 2022-11-28\" \\\n  https://api.github.com/repos/OWNER/REPO/actions/runs/RUN_ID/rerun-failed-jobs"
+      },
+      "list_workflow_runs": {
+        "description": "查詢 workflow runs",
+        "command": "curl -L \\\n  -H \"Accept: application/vnd.github+json\" \\\n  -H \"Authorization: Bearer <YOUR-TOKEN>\" \\\n  -H \"X-GitHub-Api-Version: 2022-11-28\" \\\n  \"https://api.github.com/repos/OWNER/REPO/actions/runs?status=failure&per_page=10\"",
+        "query_parameters": [
+          "status: completed, action_required, cancelled, failure, neutral, skipped, stale, success, timed_out, in_progress, queued, requested, waiting, pending",
+          "actor: 按使用者篩選",
+          "branch: 按分支篩選",
+          "event: 按事件類型篩選（push, pull_request, merge_group 等）",
+          "created: 按建立時間篩選（如 >=2024-01-01）"
+        ]
+      }
+    }
+  },
+  "best_practices": {
+    "merge_queue_workflows": [
+      "【必要】同時配置 pull_request 和 merge_group 事件，確保 PR 和 merge queue 都會執行檢查",
+      "【必要】使用 types: [checks_requested] 明確指定 merge_group 的 action type",
+      "【推薦】使用 concurrency 控制避免同時執行多個相同的 workflow",
+      "【推薦】在 concurrency.group 中包含 github.event.merge_group 以正確處理 merge queue 執行",
+      "【推薦】忽略 gh-readonly-queue/** 分支避免重複執行（branches-ignore）",
+      "【避免】不要在 workflow 層級使用 path filtering，改在 job 內使用條件判斷"
+    ],
+    "status_check_naming": [
+      "【必要】使用 jobs.<job_id>.name 設定有意義的 job 名稱",
+      "【必要】Branch protection 的 required status check 必須使用 job name（不是 job_id）",
+      "【推薦】Job name 使用清楚的命名規範，如 'Build (ubuntu-latest, Node 18)'",
+      "【推薦】避免使用預設的 job_id 作為顯示名稱",
+      "【注意】如果 check 和 status 同名，兩者都會被要求通過"
+    ],
+    "workflow_automation": [
+      "【建議】在批次觸發 workflow 時加入 sleep 間隔避免 API 速率限制",
+      "【建議】執行 workflow_dispatch 後立即查詢 run ID 以便追蹤狀態",
+      "【建議】使用 --failed 參數只重新執行失敗的 jobs 節省 CI 資源",
+      "【進階】檢查失敗日誌判斷錯誤類型，只在 flaky test 時重試",
+      "【進階】使用 gh run watch 持續監控 workflow 執行狀態"
+    ]
+  },
+  "additional_resources": [
+    {
+      "title": "Neat GitHub Actions patterns for GitHub Merge Queues",
+      "url": "https://boinkor.net/2023/11/neat-github-actions-patterns-for-github-merge-queues/",
+      "type": "blog",
+      "summary_zh": "實戰經驗分享：在 beta 期間使用 merge queue 的經驗教訓與模式"
+    },
+    {
+      "title": "Boosting GitHub Actions Efficiency with Merge Queue",
+      "url": "https://medium.com/@tbrovy/boosting-github-actions-efficiency-with-merge-queue-69377551271c",
+      "type": "blog",
+      "summary_zh": "如何使用 merge queue 提升 CI/CD 效率的實踐指南"
+    },
+    {
+      "title": "GitHub Community Discussion - Waiting for status to be reported",
+      "url": "https://github.com/orgs/community/discussions/130684",
+      "type": "community",
+      "summary_zh": "社群討論串：'Waiting for status to be reported' 問題的各種情境與解決方法"
+    },
+    {
+      "title": "GitHub Community Discussion - Naming of workflow steps for required checks",
+      "url": "https://github.com/orgs/community/discussions/33579",
+      "type": "community",
+      "summary_zh": "關於 workflow step/job 命名與 required checks 對應關係的討論"
+    }
+  ]
+}

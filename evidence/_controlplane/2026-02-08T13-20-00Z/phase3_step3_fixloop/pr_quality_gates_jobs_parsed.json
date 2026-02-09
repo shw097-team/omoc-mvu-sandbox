@@ -1,0 +1,16 @@
+[
+  {
+    "run_id": 21792772134,
+    "job_id": 62875180279,
+    "name": "Validate SSOT Structure",
+    "conclusion": "success",
+    "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792772134/job/62875180279"
+  },
+  {
+    "run_id": 21792772125,
+    "job_id": 62875180236,
+    "name": "audit",
+    "conclusion": "success",
+    "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792772125/job/62875180236"
+  }
+]

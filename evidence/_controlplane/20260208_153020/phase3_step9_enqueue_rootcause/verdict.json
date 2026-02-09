@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "repository": "Spartoi-development-team/omoc-mvu-sandbox",
+    "pr": 2,
+    "generated_at": "2026-02-08T15:35:00Z",
+    "analysis_type": "fail-closed, triage with A/B/C cross-check"
+  },
+  "triage_verification": {
+    "A_ruleset_required_contexts": {
+      "file": "ruleset/ruleset_detail_raw.json",
+      "json_path": "$.rules[?(@.type=='required_status_checks')].parameters.required_status_checks[*].context",
+      "value": [
+        "Validate SSOT Structure",
+        "Check Documentation Links",
+        "omoc-mvu / quality-gates"
+      ]
+    },
+    "B_actual_check_runs": {
+      "files": [
+        "checks/checkruns_f75d17b22086d56449906fe7f4e0c8564d67904a.json",
+        "checks/checkruns_12ab96dd2d497e7ebe7dac6e58775eee30a5877a.json"
+      ],
+      "json_paths": "$.check_runs[*].name",
+      "value_found_sample": {
+        "f75d17b": ["Check Documentation Links","audit","Validate SSOT Structure"],
+        "12ab96d": ["audit","Check Documentation Links","Validate SSOT Structure"]
+      }
+    },
+    "C_combined_status_contexts": {
+      "files": [
+        "checks/status_f75d17b22086d56449906fe7f4e0c8564d67904a.json",
+        "checks/status_12ab96dd2d497e7ebe7dac6e58775eee30a5877a.json"
+      ],
+      "json_path": "$.contexts",
+      "value": [ ]
+    }
+  },
+  "root_causes_ranked": [
+    {
+      "rank": "TopA",
+      "title": "Ruleset required context 幽靈：'omoc-mvu / quality-gates' 未在任何 relevant SHA 的 check-runs 或 combined status 中出現",
+      "certainty": "100%",
+      "evidence": [
+        "ruleset/ruleset_detail_raw.json: $.rules[?(@.type=='required_status_checks')].parameters.required_status_checks",
+        "checks/checks_by_sha_matrix.json: shas[*].required_checks_match (所有為 false)",
+        "checks/checkruns_f75d17b22086d56449906fe7f4e0c8564d67904a.json: $.check_runs[*].name",
+        "checks/checkruns_12ab96dd2d497e7ebe7dac6e58775eee30a5877a.json: $.check_runs[*].name",
+        "checks/status_f75d17b22086d56449906fe7f4e0c8564d67904a.json: $.contexts (empty)",
+        "checks/status_12ab96dd2d497e7ebe7dac6e58775eee30a5877a.json: $.contexts (empty)"
+      ],
+      "explanation": "三角交叉驗證 (A: ruleset requires 'omoc-mvu / quality-gates') + (B: check-runs names do not include that context) + (C: combined status contexts empty) => required context 在系統中不存在，因此 UI 顯示 'Expected' 並阻止 enqueue",
+      "unblock_minimal_action": {
+        "type": "ui_movement_card",
+        "title": "移除幽靈 required check 'omoc-mvu / quality-gates' 或對齊 ruleset 與實際 check-run 名稱",
+        "ui_path": "Repository → Settings → Rules → 點選 'omoc-mvu:main' → Edit required status checks → 移除 'omoc-mvu / quality-gates' 或新增正確 context → Save",
+        "evidence_to_attach_after_change": "修改後請截圖 ruleset 的 required checks 列表 (必含 time stamp) 並重新把 checks_by_sha_matrix.json 裡的相應 SHA 的 check-runs 列表貼上以供驗證"
+      }
+    },
+    {
+      "rank": "TopB",
+      "title": "Temporary merge commit 上 'audit' 檢查失敗導致該 entry 被拒或取消",
+      "certainty": "100%",
+      "evidence": [
+        "checks/checkruns_12ab96dd2d497e7ebe7dac6e58775eee30a5877a.json: $.check_runs[?(@.name=='audit')].conclusion == 'failure'",
+        "checks/checks_by_sha_matrix.json: shas[*] analysis -> failed_checks includes 'audit'"
+      ],
+      "explanation": "temporary merge commit (12ab96d) 的 audit check 在 check-runs 中為 failure，且 merge queue policy ALLGREEN 會拒絕含失敗檢查的 entry，因此該 entry 未成功進入或被取消",
+      "unblock_minimal_action": {
+        "type": "investigate_logs",
+        "title": "檢視該 audit check 的 run logs 並修正問題",
+        "instruction": "前往 Actions run https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792008043 查看 audit job 日誌，修復引起 failure 的原因，重新 push 修正 commit。"
+      }
+    },
+    {
+      "rank": "TopC",
+      "title": "Predictive merge SHA 未出現 (merge entry 被取消或未建立)",
+      "certainty": "100%",
+      "evidence": [
+        "checks/checkruns_82743b1bbaf0f02aa43df15db5332e94ca1155da.json: error indicates SHA not found",
+        "checks/checks_by_sha_matrix.json: shas[*] predictive_merge_sha entry shows sha_exists=false"
+      ],
+      "explanation": "Predictive merge SHA 在 API 查詢時回報不存在，說明 merge queue 沒有產生或保留該 SHA（可能因為先前的 failure 或排隊策略），因此沒有對應的 check-run 被執行",
+      "unblock_minimal_action": {
+        "type": "monitor_enqueue",
+        "title": "確保 PR 能夠成功 enqueue 並觀察 predictive SHA 建立",
+        "instruction": "在 PR 修復所有缺失 required checks 或 audit failure 後，監視 PR 是否被加入 merge queue 並驗證 predictive SHA 的建立與對應 check-runs 出現"
+      }
+    }
+  ],
+  "notes": [
+    "此 verdict 基於本次 evidence 目錄內之 raw JSON 文件與本地 workflow 檔的解析。所有主張已以 JSON 路徑引用可機械驗證的檔案。",
+    "若想消除 TopA，最小可逆操作為在 Ruleset UI 移除該 required context，或將 workflow 調整為產生該精確 context name（兩者須擇一）。"
+  ]
+}

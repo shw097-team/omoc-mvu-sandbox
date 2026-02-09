@@ -1,0 +1,1 @@
+GET /repos/Spartoi-development-team/omoc-mvu-sandbox/rules/branches/main

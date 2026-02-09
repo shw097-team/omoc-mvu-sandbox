@@ -1,0 +1,13 @@
+{
+  "verdict": "PASS",
+  "matches": {
+    "Validate SSOT Structure": true,
+    "Check Documentation Links": true,
+    "omoc-mvu / quality-gates": true
+  },
+  "required_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates"
+  ]
+}

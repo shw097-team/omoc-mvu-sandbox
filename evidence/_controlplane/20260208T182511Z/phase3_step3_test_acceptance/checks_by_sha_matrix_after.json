@@ -1,0 +1,23 @@
+{
+  "required_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates"
+  ],
+  "after_check_run_names": [
+    "omoc-mvu / quality-gates",
+    "router",
+    "omoc-mvu / quality-gates",
+    "Check Documentation Links",
+    "Validate SSOT Structure",
+    "omoc-mvu / quality-gates",
+    "audit",
+    "Check Documentation Links",
+    "Validate SSOT Structure"
+  ],
+  "matches": {
+    "Validate SSOT Structure": true,
+    "Check Documentation Links": true,
+    "omoc-mvu / quality-gates": true
+  }
+}

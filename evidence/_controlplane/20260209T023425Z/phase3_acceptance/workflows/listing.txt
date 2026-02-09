@@ -1,0 +1,9 @@
+total 40
+drwxrwxrwx+ 2 codespace root      4096 Feb  8 17:36 .
+drwxrwxrwx+ 3 codespace root      4096 Feb  8 07:09 ..
+-rw-rw-rw-  1 codespace codespace 1807 Feb  8 16:40 ci.yml
+-rw-rw-rw-  1 codespace codespace  376 Feb  8 18:15 omoc-mvu-quality-gates-minimal.yml
+-rw-rw-rw-  1 codespace codespace 4489 Feb  8 18:15 omoc-mvu-quality-gates-ssot.yml
+-rw-rw-rw-  1 codespace codespace  462 Feb  8 18:16 omoc-mvu-quality-gates-trigger.yml
+-rw-rw-rw-  1 codespace codespace 7841 Feb  8 16:40 omoc-mvu-quality-gates.yml
+-rw-rw-rw-  1 codespace codespace  449 Feb  8 16:40 omoc-sentinel.yml

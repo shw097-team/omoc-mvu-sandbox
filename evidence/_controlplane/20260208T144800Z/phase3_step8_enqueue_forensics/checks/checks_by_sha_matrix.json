@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-02-08T14:48:00Z",
+  "sha_matrix": {
+    "f75d17b22086d56449906fe7f4e0c8564d67904a": {
+      "unique_check_names": [
+        "Check Documentation Links",
+        "audit",
+        "Validate SSOT Structure"
+      ],
+      "contains_quality_gates_exact": false,
+      "contains_omoc_mvu_quality_gates_exact": false
+    },
+    "12ab96dd2d497e7ebe7dac6e58775eee30a5877a": {
+      "unique_check_names": [
+        "audit",
+        "Check Documentation Links",
+        "Validate SSOT Structure"
+      ],
+      "contains_quality_gates_exact": false,
+      "contains_omoc_mvu_quality_gates_exact": false
+    },
+    "82743b1bbaf0f02aa43df15db5332e94ca1155da": {
+      "note": "predictive merge commit sha - no check runs",
+      "unique_check_names": [],
+      "contains_quality_gates_exact": false,
+      "contains_omoc_mvu_quality_gates_exact": false
+    }
+  }
+}

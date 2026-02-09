@@ -1,0 +1,61 @@
+{
+  "total_count": 5,
+  "check_runs": [
+    {
+      "id": 62872931121,
+      "name": "audit",
+      "node_id": "CR_kwDORKwgts8AAAAOo4TLMQ",
+      "head_sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-02-08T04:08:51Z",
+      "completed_at": "2026-02-08T04:08:55Z",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792008043/job/62872931121"
+    },
+    {
+      "id": 62872931094,
+      "name": "Check Documentation Links",
+      "node_id": "CR_kwDORKwgts8AAAAOo4TLFg",
+      "head_sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T04:08:51Z",
+      "completed_at": "2026-02-08T04:09:09Z",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792008041/job/62872931094"
+    },
+    {
+      "id": 62872931092,
+      "name": "Validate SSOT Structure",
+      "node_id": "CR_kwDORKwgts8AAAAOo4TLFA",
+      "head_sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T04:08:52Z",
+      "completed_at": "2026-02-08T04:08:56Z",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792008041/job/62872931092"
+    },
+    {
+      "id": 62872930747,
+      "name": "Check Documentation Links",
+      "node_id": "CR_kwDORKwgts8AAAAOo4TJuw",
+      "head_sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T04:08:51Z",
+      "completed_at": "2026-02-08T04:09:09Z",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792007850/job/62872930747"
+    },
+    {
+      "id": 62872930735,
+      "name": "Validate SSOT Structure",
+      "node_id": "CR_kwDORKwgts8AAAAOo4TJrw",
+      "head_sha": "12ab96dd2d497e7ebe7dac6e58775eee30a5877a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T04:08:51Z",
+      "completed_at": "2026-02-08T04:08:56Z",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21792007850/job/62872930735"
+    }
+  ],
+  "note": "這是 timeline 中發現的 Merge branch 'main' into feat/... 自動合併 commit"
+}

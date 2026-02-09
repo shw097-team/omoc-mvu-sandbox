@@ -1,0 +1,90 @@
+{
+  "workflows": [
+    {
+      "file_path": ".github/workflows/omoc-mvu-quality-gates.yml",
+      "workflow_name": "omoc-mvu",
+      "on_events_raw": {
+        "pull_request": {
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ]
+        },
+        "merge_group": null,
+        "workflow_dispatch": {
+          "inputs": {
+            "force_needs_upgrade_gate": {
+              "description": "Override needs_upgrade_gate (true|false). Highest priority.",
+              "required": false,
+              "default": ""
+            },
+            "force_target_environment": {
+              "description": "Override target environment (omoc-default|omoc-advanced). Highest priority.",
+              "required": false,
+              "default": ""
+            }
+          }
+        }
+      },
+      "merge_group_present": true,
+      "jobs": [
+        {
+          "job_id": "router",
+          "job_name": "router",
+          "contains_quality_in_name": false
+        },
+        {
+          "job_id": "quality_gates",
+          "job_name": "quality-gates",
+          "contains_quality_in_name": true,
+          "produces_check_run": "omoc-mvu / quality-gates",
+          "note": "Runtime check-run name = workflow_name + ' / ' + job_name"
+        }
+      ]
+    },
+    {
+      "file_path": ".github/workflows/ci.yml",
+      "workflow_name": "OMOC-MVU CI",
+      "on_events_raw": {
+        "push": {
+          "branches": [
+            "**"
+          ]
+        },
+        "pull_request": {
+          "branches": [
+            "main"
+          ]
+        }
+      },
+      "merge_group_present": false,
+      "jobs": [
+        {
+          "job_id": "ssot-validation",
+          "job_name": "Validate SSOT Structure",
+          "contains_quality_in_name": false
+        },
+        {
+          "job_id": "link-check",
+          "job_name": "Check Documentation Links",
+          "contains_quality_in_name": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_workflows": 2,
+    "workflows_with_merge_group": 1,
+    "jobs_with_quality_keyword": 1,
+    "check_runs_produced": [
+      {
+        "workflow": "omoc-mvu",
+        "check_run_name": "omoc-mvu / quality-gates",
+        "job_id": "quality_gates",
+        "job_name": "quality-gates"
+      }
+    ]
+  }
+}

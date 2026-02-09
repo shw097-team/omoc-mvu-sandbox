@@ -1,0 +1,26 @@
+diff --git a/.github/workflows/omoc-mvu-quality-gates-minimal.yml b/.github/workflows/omoc-mvu-quality-gates-minimal.yml
+index eb2fa05..f431276 100644
+--- a/.github/workflows/omoc-mvu-quality-gates-minimal.yml
++++ b/.github/workflows/omoc-mvu-quality-gates-minimal.yml
+@@ -7,7 +7,7 @@ on:
+ 
+ jobs:
+   quality_gates:
+-    name: quality-gates
++    name: omoc-mvu / quality-gates
+     runs-on: ubuntu-latest
+     steps:
+       - name: Announce check (no-op safe)
+diff --git a/.github/workflows/omoc-mvu-quality-gates-ssot.yml b/.github/workflows/omoc-mvu-quality-gates-ssot.yml
+index 8891c13..345af2a 100644
+--- a/.github/workflows/omoc-mvu-quality-gates-ssot.yml
++++ b/.github/workflows/omoc-mvu-quality-gates-ssot.yml
+@@ -89,7 +89,7 @@ jobs:
+           echo "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT
+ 
+   quality_gates:
+-    name: quality-gates
++    name: omoc-mvu / quality-gates
+     needs: router
+     runs-on: ubuntu-latest
+     environment:

@@ -1,0 +1,8 @@
+{
+  "workflow_files": [
+    "/workspaces/omoc-mvu-sandbox/.github/workflows/omoc-mvu-quality-gates.yml",
+    "/workspaces/omoc-mvu-sandbox/.github/workflows/ci.yml"
+  ],
+  "total_count": 2,
+  "scan_timestamp": "2026-02-08T15:30:20Z"
+}

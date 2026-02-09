@@ -1,0 +1,10 @@
+{
+  "workflow_file": ".github/workflows/omoc-mvu-quality-gates.yml",
+  "workflow_name": "omoc-mvu",
+  "on": ["pull_request","merge_group","workflow_dispatch"],
+  "jobs": [
+    {"id":"router","name":"router"},
+    {"id":"quality_gates","name":"quality-gates"}
+  ],
+  "notes": "無 branches/paths 限制直接阻擋 PR 觸發；merge_group run 依賴 repo-side merge queue 設定與 PR 入隊。"
+}

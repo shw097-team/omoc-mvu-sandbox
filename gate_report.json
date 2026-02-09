@@ -1,0 +1,25 @@
+{
+  "pr_number": 2,
+  "head_sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+  "timestamp": "2026-02-08T16:40:30Z",
+  "merge_group_status": "TEMP_CLOSED",
+  "reason": "No merge_group workflow runs found for this SHA",
+  "workflow_runs_summary": {
+    "total_count": 22,
+    "events": {
+      "pull_request": 18,
+      "push": 4,
+      "merge_group": 0
+    }
+  },
+  "check_runs_summary": {
+    "total_count": 31,
+    "check_names": [
+      "Check Documentation Links",
+      "Validate SSOT Structure",
+      "audit"
+    ],
+    "omoc_mvu_quality_gates_found": false
+  },
+  "conclusion": "TEMP_CLOSED - No merge_group run with 'omoc-mvu / quality-gates' check-run found"
+}

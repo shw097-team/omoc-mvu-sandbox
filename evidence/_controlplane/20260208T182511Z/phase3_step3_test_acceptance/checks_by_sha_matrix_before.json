@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-02-08T18:15:00.024399Z",
+  "source": "gh api repos/Spartoi-development-team/omoc-mvu-sandbox/rulesets/12556392",
+  "required_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates"
+  ],
+  "shas": {
+    "head": {
+      "sha": "28bbb54c354db375f4c3383c39aa8c7ffbcff739",
+      "check_run_names": [
+        "quality-gates",
+        "router",
+        "quality-gates",
+        "Validate SSOT Structure",
+        "Check Documentation Links",
+        "audit",
+        "quality-gates",
+        "Check Documentation Links",
+        "Validate SSOT Structure",
+        "router",
+        "quality-gates",
+        "audit",
+        "quality-gates",
+        "quality-gates",
+        "router",
+        "audit",
+        "Check Documentation Links",
+        "Validate SSOT Structure",
+        "Validate SSOT Structure",
+        "Check Documentation Links"
+      ],
+      "matches": {
+        "Validate SSOT Structure": true,
+        "Check Documentation Links": true,
+        "omoc-mvu / quality-gates": false
+      }
+    },
+    "merge_group": {
+      "sha": null,
+      "check_run_names": [],
+      "matches": {
+        "Validate SSOT Structure": false,
+        "Check Documentation Links": false,
+        "omoc-mvu / quality-gates": false
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "head_sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+  "result": "FAIL",
+  "reason": "No check-run named 'omoc-mvu / quality-gates' was observed in the fetched check-runs for the head SHA.",
+  "evidence_files": {
+    "checkruns": "evidence/_controlplane/20260208T161200Z/phase3_workflow_rebuild/fetch/checkruns_f75d17b22086d56449906fe7f4e0c8564d67904a.json",
+    "status": "evidence/_controlplane/20260208T161200Z/phase3_workflow_rebuild/fetch/status_f75d17b22086d56449906fe7f4e0c8564d67904a.json"
+  },
+  "analysis": [
+    "Checked $.check_runs[*].name in the checkruns JSON — no match for 'omoc-mvu / quality-gates'.",
+    "Checked combined statuses in the status JSON — no matching context observed.",
+    "Previous evidence indicates ruleset requires 'omoc-mvu / quality-gates' (see earlier evidence paths), so the absence of the check-run explains the UI 'Expected' state."
+  ],
+  "recommended_next_action": "HITL: trigger a workflow rerun on the PR (empty commit or Re-run jobs in GitHub UI). After rerun, fetch and upload the updated check-runs and status JSON so we can re-verify. If rerun does not produce the required check-run, authorize a single minimal workflow patch (proposal included in patch_diff.md)."
+}

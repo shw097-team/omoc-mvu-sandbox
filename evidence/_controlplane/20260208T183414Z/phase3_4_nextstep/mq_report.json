@@ -1,0 +1,14 @@
+{
+  "pr": {
+    "body": "This PR adds a minimal .omoc/router_decision.json to provide deterministic router decisions for merge_group runs. See plan PR #7 and SSOT workflow PR #8.\\n\\nFail-Closed rationale: the workflow router reads this file to determine target_environment and gating decisions during merge_group events. Adding this file allows Merge Queue runs to proceed without manual router input.\\n\\nThis is a non-destructive config-only change.",
+    "headRefName": "sisyphus/add-router-decision",
+    "headRefOid": "b2577d0eea2fd38732818625a87c80a0b361af1f",
+    "number": 9,
+    "state": "MERGED",
+    "title": "chore(ssot): add minimal .omoc/router_decision.json for merge_group routing"
+  },
+  "head_sha": "b2577d0eea2fd38732818625a87c80a0b361af1f",
+  "merge_group_runs_all": [],
+  "merge_group_runs_for_head": [],
+  "checkruns_merge_group_runs": {}
+}

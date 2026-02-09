@@ -1,0 +1,25 @@
+{
+  "result": "FAIL",
+  "key_findings": [
+    {
+      "finding": "TIMEOUT_DEPENDENCY",
+      "details": "Required forensic reports (phase3_required_checks_matrix.md, phase3_comparison_details.json) were not available within 300s timeout.",
+      "evidence_path": "evidence/_controlplane/20260209T023425Z/phase3_acceptance/report/"
+    },
+    {
+      "finding": "MISSING_FORENSIC_DATA",
+      "details": "Forensic evidence subdirectories (raw, checks, actions, etc.) contain no files. Only environment metadata is available.",
+      "evidence_path": "evidence/_controlplane/20260209T023425Z/phase3_acceptance/"
+    }
+  ],
+  "required_checks_matrix_path": "evidence/_controlplane/20260209T023425Z/phase3_acceptance/report/phase3_required_checks_matrix.md",
+  "raw_evidence_paths": [
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/gh_auth_status.txt",
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/gh_version.txt",
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/git_branch.txt",
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/git_head.txt",
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/ls_output.txt",
+    "evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/opencode_version.txt"
+  ],
+  "next_action": "Verify upstream forensic and validation processes. Ensure phase3_required_checks_matrix.md and phase3_comparison_details.json are correctly generated and placed in the report directory."
+}

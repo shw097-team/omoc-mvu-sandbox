@@ -1,0 +1,50 @@
+{
+  "workflow_file_path": ".github/workflows/omoc-mvu-quality-gates.yml",
+  "workflow_exists_on_default_branch": true,
+  "default_branch": "main",
+  "workflow_name": "omoc-mvu",
+  "jobs": {
+    "router": {
+      "job_id": "router",
+      "job_name": "router"
+    },
+    "quality_gates": {
+      "job_id": "quality_gates",
+      "job_name": "quality-gates"
+    }
+  },
+  "on_events_raw": {
+    "pull_request": {
+      "types": [
+        "opened",
+        "synchronize",
+        "reopened",
+        "ready_for_review"
+      ]
+    },
+    "merge_group": null,
+    "workflow_dispatch": {
+      "inputs": {
+        "force_needs_upgrade_gate": {
+          "description": "Override needs_upgrade_gate (true|false). Highest priority.",
+          "required": false,
+          "default": ""
+        },
+        "force_target_environment": {
+          "description": "Override target environment (omoc-default|omoc-advanced). Highest priority.",
+          "required": false,
+          "default": ""
+        }
+      }
+    }
+  },
+  "has_merge_group_event": true,
+  "merge_group_config": null,
+  "merge_group_has_types_checks_requested": false,
+  "analysis": {
+    "merge_group_present": true,
+    "merge_group_has_explicit_types": false,
+    "merge_group_types": null,
+    "note": "merge_group event is present but has no explicit 'types' configuration (null/empty). This means it triggers on all merge_group event types by default, which includes 'checks_requested'."
+  }
+}

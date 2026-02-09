@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "reasons": [],
+  "selected_run": {
+    "run_id": 21804062709,
+    "head_branch": "gh-readonly-queue/main/pr-12-7dd3fc3629f5cee8cf3ed314a40ff71cccf06c48",
+    "head_sha": "f2600ae1d327bbe9fdd24f1e37d74aa14ac5d915",
+    "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21804062709",
+    "workflow_id": 231874104,
+    "check_suite_id": 56780148957,
+    "created_at": "2026-02-08T19:33:41Z"
+  },
+  "required_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates"
+  ],
+  "missing_on_merge_group": []
+}

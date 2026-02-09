@@ -1,0 +1,86 @@
+{
+  "search_patterns": [
+    "quality-gates",
+    "omoc-mvu / quality-gates"
+  ],
+  "total_matches": 246,
+  "total_files": 89,
+  "locations": [
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/_ssot/omoc-mvu-pack.md",
+      "match_count": 34,
+      "context": "Documentation - OMOC MVU Pack specification"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/runbook.md",
+      "match_count": 2,
+      "context": "RUNBOOK documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/reference/Hybrid_Model_Dispatch.md",
+      "match_count": 5,
+      "context": "Reference documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/reference/Web_Evidence_Appendix.md",
+      "match_count": 17,
+      "context": "Reference documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/reference/GitHub_ControlPlane_Appendix.md",
+      "match_count": 1,
+      "context": "Reference documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/runbook/RUNBOOK_OMOC-MVU_Delivery.md",
+      "match_count": 2,
+      "context": "RUNBOOK documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/trigger-omoc-quality-gates.md",
+      "match_count": 1,
+      "context": "Trigger documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/docs/blueprint.md",
+      "match_count": 5,
+      "context": "Blueprint documentation"
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/.github/workflows/omoc-mvu-quality-gates.yml",
+      "match_count": 1,
+      "line_number": 134,
+      "context": "WORKFLOW FILE - job name definition: 'name: quality-gates'",
+      "is_source_code": true
+    },
+    {
+      "file": "/workspaces/omoc-mvu-sandbox/evidence/_controlplane/*/",
+      "match_count": 175,
+      "context": "Evidence/audit trail files - various phases and steps containing workflow analysis, job facts, verdicts, and forensics data"
+    }
+  ],
+  "key_findings": {
+    "workflow_definition": {
+      "file": ".github/workflows/omoc-mvu-quality-gates.yml",
+      "line": 134,
+      "job_name_literal": "quality-gates",
+      "runtime_check_run_name": "omoc-mvu / quality-gates",
+      "explanation": "GitHub Actions composes check-run name as '<workflow_name> / <job_name>'"
+    },
+    "documentation_references": {
+      "files": [
+        "_ssot/omoc-mvu-pack.md",
+        "docs/runbook.md",
+        "docs/blueprint.md",
+        "docs/reference/*.md"
+      ],
+      "reference_count": 67,
+      "context": "Documentation consistently refers to 'omoc-mvu / quality-gates' as the expected check-run name"
+    },
+    "evidence_files": {
+      "directory": "evidence/_controlplane/",
+      "match_count": 175,
+      "context": "Historical evidence from control plane verification phases - contains workflow runs, job analyses, ruleset checks, and merge queue investigations"
+    }
+  }
+}

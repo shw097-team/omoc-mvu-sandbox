@@ -1,0 +1,9 @@
+{
+  "verdict": "TEMP_CLOSED",
+  "reason": "Applied minimal job.name fixes to align with ruleset. Awaiting re-run of PR #9 workflows to confirm check-run reporting. If all required checks reported and success => PASS. If still missing => next minimal remediation.",
+  "next_actions": [
+    "Re-run workflows for PR #9 (gh actions rerun or GitHub UI 'Re-run jobs')",
+    "Fetch check-runs for head SHA and update checks_by_sha_matrix.json",
+    "If 'omoc-mvu / quality-gates' still missing, consider enabling merge_group trigger or remove job-level if/paths that skip job"
+  ]
+}

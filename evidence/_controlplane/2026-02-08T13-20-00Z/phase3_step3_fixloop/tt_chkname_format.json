@@ -1,0 +1,12 @@
+{
+  "tt_id": "TT-CHKNAME-FORMAT",
+  "issue": "驗收時誤把 workflow/job runtime 組合當作 literal check-run name",
+  "verification_steps": [
+    "fetch check-runs for commit via Checks API",
+    "fetch workflow run jobs via Actions API",
+    "normalize job.name and compare to check_run.name",
+    "if mismatch, require UI screenshot evidence"
+  ],
+  "revoke_conditions": "API 或 UI 任一方顯示 job.name 或 check_run.name 與預期一致",
+  "evidence_required": ["pr_checks_raw_checkruns.json","pr_quality_gates_jobs_raw.json","pr_quality_gates_jobs_parsed.json","ui screenshot"]
+}

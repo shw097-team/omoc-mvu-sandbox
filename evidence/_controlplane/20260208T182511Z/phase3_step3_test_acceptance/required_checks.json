@@ -1,0 +1,7 @@
+{
+  "required_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "pr_number": 2,
+  "isInMergeQueue": false,
+  "evidence_sources": [
+    "evidence/_controlplane/2026-02-08_14-47-43/phase3_step7_post_enqueue_probe/pr_sha_matrix.json",
+    "evidence/_controlplane/2026-02-08_14-47-43/phase3_step7_post_enqueue_probe/checkruns_by_sha_matrix.json",
+    "evidence/_controlplane/2026-02-08_14-47-43/phase3_step7_post_enqueue_probe/pr_raw.json"
+  ],
+  "notes": "No merge queue refs or queue entry events found in PR timeline; pr_view indicates isInMergeQueue=false"
+}

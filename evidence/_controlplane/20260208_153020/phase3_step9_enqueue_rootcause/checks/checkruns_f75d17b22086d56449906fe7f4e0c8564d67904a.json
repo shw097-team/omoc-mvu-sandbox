@@ -1,0 +1,32 @@
+{
+  "total_count": 11,
+  "check_runs": [
+    {
+      "id": 62892541280,
+      "name": "Check Documentation Links",
+      "head_sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T14:09:11Z",
+      "completed_at": "2026-02-08T14:09:24Z"
+    },
+    {
+      "id": 62892541235,
+      "name": "audit",
+      "head_sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T14:09:10Z",
+      "completed_at": "2026-02-08T14:09:14Z"
+    },
+    {
+      "id": 62892541234,
+      "name": "Validate SSOT Structure",
+      "head_sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-02-08T14:09:11Z",
+      "completed_at": "2026-02-08T14:09:15Z"
+    }
+  ]
+}

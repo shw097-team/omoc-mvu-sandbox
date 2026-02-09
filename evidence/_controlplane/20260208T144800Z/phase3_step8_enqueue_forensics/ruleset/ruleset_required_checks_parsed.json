@@ -1,0 +1,11 @@
+{
+  "ruleset": "omoc-mvu:main",
+  "parsed_at": "2026-02-08T14:48:00Z",
+  "required_status_checks": [
+    "Validate SSOT Structure",
+    "Check Documentation Links",
+    "omoc-mvu / quality-gates",
+    "quality-gates"
+  ],
+  "strict_policy": true
+}
