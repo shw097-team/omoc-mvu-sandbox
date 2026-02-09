@@ -1,6 +1,0 @@
-{
-  "round": 0,
-  "action_taken": "none",
-  "reason": "merge_group runs not present; per plan do not modify workflow until PR is added to merge queue by user",
-  "timestamp": "2026-02-08T14:02:00Z"
-}

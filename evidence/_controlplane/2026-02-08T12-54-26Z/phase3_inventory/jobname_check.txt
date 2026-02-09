@@ -1,7 +1,0 @@
-/workspaces/omoc-mvu-sandbox/.github/workflows/omoc-mvu-quality-gates.yml
-  - router                        [job.name: "router"]                        => exact("omoc-mvu / quality-gates")? NO
-  - quality-gates                 [job.name: "quality-gates"]                 => exact("omoc-mvu / quality-gates")? NO
-
-/workspaces/omoc-mvu-sandbox/.github/workflows/ci.yml
-  - ssot-validation               [job.name: "Validate SSOT Structure"]       => exact("omoc-mvu / quality-gates")? NO
-  - link-check                    [job.name: "Check Documentation Links"]     => exact("omoc-mvu / quality-gates")? NO

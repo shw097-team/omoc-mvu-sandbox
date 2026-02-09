@@ -1,9 +1,0 @@
-{
-  "workflow_file": ".github/workflows/omoc-mvu-quality-gates.yml",
-  "workflow_name": "omoc-mvu",
-  "has_merge_group": true,
-  "jobs": [
-    {"id":"router","name":"router"},
-    {"id":"quality_gates","name":"quality-gates"}
-  ]
-}

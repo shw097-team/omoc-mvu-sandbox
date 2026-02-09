@@ -1,8 +1,0 @@
-{
-  "workflow_present": true,
-  "has_merge_group": true,
-  "job_name_exact": false,
-  "actual_job_name": "quality-gates",
-  "expected_job_name": "omoc-mvu / quality-gates",
-  "diff_summary": "jobs.quality_gates.name 在檔案中為 'quality-gates'；期望的完整字串 'omoc-mvu / quality-gates' 為 runtime 上由 <workflow name> + ' / ' + <job.name> 組合而成。若要 literal match，可將 job.name 設為 'omoc-mvu / quality-gates'，但不建議，因會導致重複顯示。建議接受 runtime 組合或修改驗收比對規則。"
-}

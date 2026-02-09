@@ -1,1 +1,0 @@
-GET /repos/Spartoi-development-team/omoc-mvu-sandbox/commits/f2600ae1d327bbe9fdd24f1e37d74aa14ac5d915/check-runs

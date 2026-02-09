@@ -1,5 +1,0 @@
-{
-  "change_performed": false,
-  "reason": "No change required. The omoc-mvu-quality-gates workflow already triggers on both pull_request and merge_group and composes the check-run name as 'omoc-mvu / quality-gates' at runtime (workflow name 'omoc-mvu' + job name 'quality-gates'). ci.yml lacks merge_group and does not produce the target check-run; however, a change to ci.yml is not necessary to satisfy Phase3 DoD because omoc-mvu-quality-gates.yml already provides the required check-run on both events. If you prefer, we can apply a single minimal change (add merge_group to ci.yml or set a job.name literal), but per instructions no change was made.",
-  "timestamp_utc": "2026-02-08T12:54:26Z"
-}

@@ -1,9 +1,0 @@
-{
-  "round": 1,
-  "pr_checked": 2,
-  "pr_has_check_run_name_omoc_mvu_quality_gates": false,
-  "pr_checks": "see pr_checks_parsed.json",
-  "merge_group_runs_found": false,
-  "verdict": "PARTIAL_PASS",
-  "notes": "PR #2 has multiple successful checks, but none named 'omoc-mvu / quality-gates' in the check_runs list. merge_group runs not found via API. According to phase3 Step1, runtime check-run name is created from workflow name + job.name; verify UI or further automation to confirm whether check-run exists under that combined name."
-}
