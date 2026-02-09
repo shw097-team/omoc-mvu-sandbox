@@ -1,0 +1,24 @@
+--- a/.github/workflows/omoc-mvu-quality-gates.yml
++++ b/.github/workflows/omoc-mvu-quality-gates.yml
+@@
+-            # Only apply if not already forced by workflow_dispatch target env
+-            if [[ "$EVENT_NAME" != "workflow_dispatch" ]]; then
+-              needs_upgrade_gate="$needs_from_file"
+-              if [[ -n "$env_from_file" ]]; then
+-                target_environment="$env_from_file"
+-              fi
+-              dispatch_profile="$profile_from_file"
+-            fi
++            # Only apply SSOT if not already forced by workflow_dispatch target env
++            # Minimal change: allow SSOT to be applied for workflow_dispatch
++            # when no FORCE_* inputs were provided. This keeps explicit overrides
++            # (force_target_environment / force_needs_upgrade_gate) as highest
++            # priority while allowing manual dispatches with no overrides to
++            # consult the repo SSOT (.omoc/router_decision.json).
++            if [[ "$EVENT_NAME" != "workflow_dispatch" ]] || ( [[ -z "${FORCE_NEEDS_UPGRADE_GATE}" ]] && [[ -z "${FORCE_TARGET_ENV}" ]] ); then
++              needs_upgrade_gate="$needs_from_file"
++              if [[ -n "$env_from_file" ]]; then
++                target_environment="$env_from_file"
++              fi
++              dispatch_profile="$profile_from_file"
++            fi

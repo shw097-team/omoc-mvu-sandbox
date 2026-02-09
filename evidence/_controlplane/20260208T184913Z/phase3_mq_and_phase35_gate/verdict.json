@@ -1,0 +1,4 @@
+{
+  "verdict": "TEMP_CLOSED",
+  "reason": "No merge_group run observed for PR head SHA during final automated short poll. Await HITL."
+}
