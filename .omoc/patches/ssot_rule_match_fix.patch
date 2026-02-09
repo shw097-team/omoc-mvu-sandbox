@@ -1,0 +1,132 @@
+*** Begin Patch
+*** Update File: .github/workflows/omoc-mvu-quality-gates.yml
+@@
+-          if [[ -f ".omoc/router_decision.json" ]]; then
++          if [[ -f ".omoc/router_decision.json" ]]; then
++            # SSOT rule matching: prefer PR base ref for pull_request events;
++            # otherwise use GITHUB_REF (branch). Match rules[].match.branch first,
++            # fallback to default block. Keep workflow_dispatch FORCE_* as highest priority.
++            python - <<'PY'
++import json, os, pathlib, sys
++p=pathlib.Path('.omoc/router_decision.json')
++try:
++    d=json.loads(p.read_text(encoding='utf-8'))
++except Exception:
++    print('NEEDS=false')
++    print('ENV=')
++    print('PROFILE=default')
++    sys.exit(0)
++
++# Determine branch to match against rules
++event=os.environ.get('EVENT_NAME','')
++if event=='pull_request':
++    branch=os.environ.get('PR_BASE_REF','') or os.environ.get('GITHUB_REF','').split('/')[-1]
++else:
++    branch=os.environ.get('GITHUB_REF','').split('/')[-1]
++
++needs='false'
++env=''
++profile='default'
++
++rules=d.get('rules') or []
++matched=None
++for r in rules:
++    m=r.get('match',{})
++    br=m.get('branch')
++    if br and br==branch:
++        matched=r
++        break
++
++if matched:
++    needs=str(bool(matched.get('needs_upgrade_gate', False))).lower()
++    env=matched.get('target_environment','') or env
++    profile=matched.get('dispatch_profile',profile)
++else:
++    needs=str(bool(d.get('needs_upgrade_gate', d.get('default',{}).get('needs_upgrade_gate', False)))).lower()
++    env=d.get('target_environment','') or d.get('default',{}).get('target_environment','')
++    profile=d.get('dispatch_profile', d.get('default',{}).get('dispatch_profile','default'))
++
++print('NEEDS='+('true' if needs in ('true','1','yes') else 'false'))
++print('ENV='+str(env))
++print('PROFILE='+str(profile))
++PY
++            needs_from_file="$(python - <<'PY'
++import json,os,pathlib
++p=pathlib.Path('.omoc/router_decision.json')
++d=json.loads(p.read_text(encoding='utf-8'))
++event=os.environ.get('EVENT_NAME','')
++if event=='pull_request':
++    branch=os.environ.get('PR_BASE_REF','') or os.environ.get('GITHUB_REF','').split('/')[-1]
++else:
++    branch=os.environ.get('GITHUB_REF','').split('/')[-1]
++rules=d.get('rules') or []
++matched=None
++for r in rules:
++    m=r.get('match',{})
++    br=m.get('branch')
++    if br and br==branch:
++        matched=r
++        break
++if matched:
++    print('true' if bool(matched.get('needs_upgrade_gate', False)) else 'false')
++else:
++    print('true' if bool(d.get('needs_upgrade_gate', d.get('default',{}).get('needs_upgrade_gate', False))) else 'false')
++PY
++)
++            env_from_file="$(python - <<'PY'
++import json,os,pathlib
++p=pathlib.Path('.omoc/router_decision.json')
++d=json.loads(p.read_text(encoding='utf-8'))
++event=os.environ.get('EVENT_NAME','')
++if event=='pull_request':
++    branch=os.environ.get('PR_BASE_REF','') or os.environ.get('GITHUB_REF','').split('/')[-1]
++else:
++    branch=os.environ.get('GITHUB_REF','').split('/')[-1]
++rules=d.get('rules') or []
++matched=None
++for r in rules:
++    m=r.get('match',{})
++    br=m.get('branch')
++    if br and br==branch:
++        matched=r
++        break
++if matched:
++    print(matched.get('target_environment',''))
++else:
++    print(d.get('target_environment','') or d.get('default',{}).get('target_environment',''))
++PY
++)
++            profile_from_file="$(python - <<'PY'
++import json,os,pathlib
++p=pathlib.Path('.omoc/router_decision.json')
++d=json.loads(p.read_text(encoding='utf-8'))
++event=os.environ.get('EVENT_NAME','')
++if event=='pull_request':
++    branch=os.environ.get('PR_BASE_REF','') or os.environ.get('GITHUB_REF','').split('/')[-1]
++else:
++    branch=os.environ.get('GITHUB_REF','').split('/')[-1]
++rules=d.get('rules') or []
++matched=None
++for r in rules:
++    m=r.get('match',{})
++    br=m.get('branch')
++    if br and br==branch:
++        matched=r
++        break
++if matched:
++    print((matched.get('dispatch_profile','default') or 'default').strip())
++else:
++    print((d.get('dispatch_profile','') or d.get('default',{}).get('dispatch_profile','default')).strip())
++PY
++)
++            # Only apply SSOT if not already forced by workflow_dispatch target env
++            if [[ "$EVENT_NAME" != "workflow_dispatch" ]] || ( [[ -z "${FORCE_NEEDS_UPGRADE_GATE}" ]] && [[ -z "${FORCE_TARGET_ENV}" ]] ); then
++              needs_upgrade_gate="$needs_from_file"
++              if [[ -n "$env_from_file" ]]; then
++                target_environment="$env_from_file"
++              fi
++              dispatch_profile="$profile_from_file"
++            fi
++          fi
+
+*** End Patch
