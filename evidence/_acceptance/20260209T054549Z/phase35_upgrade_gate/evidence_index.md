@@ -1,0 +1,8 @@
+# Evidence index
+path | sha256 | size
+---
+evidence/_local/20260209T052639Z/phase35_step2_env_config/env_snapshot.md | 90ea903bbb9f1aee6b226772ac90f2d8df84884e448fc420dff17081bb08565f | 4224
+evidence/_local/20260209T053154Z/phase35_step3_workflow_gate/workflow_snippets.md | 6e3a7272a82d4acc68d89562afb220aa22bb0a21db887d1b35947ff964f1e29a | 2666
+evidence/_acceptance/20260209T054549Z/phase35_upgrade_gate/verdict.json | 1bb48b9a53a663f319f3457efdf341dd3b5b13796a2823f62eb04587b14afc31 | 271
+evidence/_acceptance/20260209T054549Z/phase35_upgrade_gate/evidence_bundle.tgz | 0cb7742d20cfd0e0c3e4572e952d1625037548d57869532680c28cedaee5961c | 3303
+evidence/_acceptance/20260209T054549Z/phase35_upgrade_gate/evidence_index.md | c99cea929138dcf252e0de73e3519510e80ac2ee20a6a5dc14562e0a30d8cdfc | 644

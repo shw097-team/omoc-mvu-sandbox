@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "run_id": "21822130771",
+  "verdict": "FAIL",
+  "reason": "pending_deployments empty or omoc-advanced not present in deployments",
+  "collected_at": "2026-02-09T12:53:31Z"
+}

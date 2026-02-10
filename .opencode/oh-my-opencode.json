@@ -1,0 +1,123 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "meta": {
+    "blueprint": "OMOC-MVU-v0.2.0-r1+SC-HMD",
+    "phase": "3.5",
+    "compliance_mode": "strict-fail-closed",
+    "last_updated": "2026-02-08"
+  },
+
+  // [Section 1] 策略設定與環境閘門 (#OMOCMVU-BP-FAILCLOSED)
+  // 定義三種針對不同任務場景的配置檔
+  "profiles": {
+    // 預設：追求成本效益，適合日常搬磚 (Sisyphus/Hephaestus)
+    "default": "standard-efficiency",
+    // 進階：啟動高智商治理，適合架構重構 (Prometheus/Metis)
+    "advanced": "high-reasoning",
+    // 空間運算：啟動多模態視覺，適合 SC-HMD 驗收 (Multimodal-Looker)
+    "spatial": "spatial-computing-hmd"
+  },
+
+  "environment_gate": {
+    // 針對核心分支強制執行 Fail-Closed 策略
+    "protected_branches": ["main", "release/*", "fix/ssot-*"],
+    "enforce_checksum": true,
+    "strategy": "fail-closed", 
+    "telemetry": "minimal",
+    // 當處於受保護分支時，強制升級為 advanced profile 以確保決策品質
+    "force_profile": "advanced"
+  },
+
+  // [Section 2] 三平面代理矩陣 (Tri-Plane Matrix)
+  // 所有模型皆透過 github-copilot 供應商路由，符合 opencode.json 的白名單限制
+  "agents": {
+    
+    // --- [Control Plane] 治理平面：大腦與決策 ---
+    "prometheus": {
+      "role": "Chief Architect",
+      "model": "github-copilot/claude-opus-4.6", // 透過 Copilot 存取 Anthropic 高階模型
+      "variant": "max",
+      "description": "[Governance] 負責 MVU 架構裁決、State 狀態機設計與 SSOT 最終審查"
+    },
+    "metis": {
+      "role": "QA Strategist",
+      "model": "github-copilot/claude-opus-4.6",
+      "variant": "high",
+      "description": "[Governance] 負責 Test Track 策略制定與驗收標準 (DoD) 定義"
+    },
+    "momus": {
+      "role": "Critic & Reviewer",
+      "model": "github-copilot/gpt-5.2",
+      "variant": "critical",
+      "description": "[Governance] 負責代碼審查 (Code Review)、尋找邏輯漏洞與邊界條件測試"
+    },
+
+    // --- [Execution Plane] 執行平面：手腳與實作 ---
+    "hephaestus": {
+      "role": "MVU Builder",
+      "model": "github-copilot/gpt-5.3-codex", // 最強 Coding 模型
+      "variant": "medium",
+      "description": "[Implementation] 專注於 MVU Model/View/Update 函數的精準實作"
+    },
+    "sisyphus": {
+      "role": "Laborer",
+      "model": "github-copilot/gpt-5-mini", // 符合 Phase 3.5 便宜/穩定原則
+      "variant": "stable",
+      "description": "[Implementation] 負責重複性搬運、格式化、Lint 修復與大量文檔同步"
+    },
+    "explore": {
+      "role": "Tech Researcher",
+      "model": "github-copilot/gpt-5-mini",
+      "variant": "online",
+      "description": "[Implementation] 負責外部依賴調查、API 文件檢索與技術可行性評估"
+    },
+
+    // --- [Peripheral Plane] 外圍平面：驗證與視覺 (SC-HMD) ---
+    "oracle": {
+      "role": "The Verifier",
+      "model": "github-copilot/raptor-mini", // 2026 GitHub 原生推理模型，負責 Fail-Closed 邏輯
+      "variant": "strict",
+      "description": "[Verification] 執行 scripts/acceptance_local.sh，確保所有證據符合 Verdict"
+    },
+    "librarian": {
+      "role": "Scribe",
+      "model": "github-copilot/claude-sonnet-4.5",
+      "description": "[Verification] 維護 docs/**, RUNBOOK 與 WI 的一致性，確保文檔即代碼"
+    },
+    "atlas": {
+      "role": "Cartographer",
+      "model": "github-copilot/claude-sonnet-4.5",
+      "description": "[Verification] 維護專案拓撲地圖、相依性圖譜與架構全景"
+    },
+    
+    // [SC-HMD Special] 空間運算視覺代理
+    "multimodal-looker": {
+      "role": "Visual Engineer (SC-HMD)",
+      // 透過 Copilot Model Garden 存取 Gemini 3 Pro (符合藍圖要求)
+      // 若 Copilot 尚未支援，系統將自動 fallback 至 gpt-5-vision
+      "model": "github-copilot/gemini-3-pro-preview", 
+      "variant": "spatial",
+      "description": "[SC-HMD] 負責空間運算 (Spatial Computing) UI/UX 截圖分析與視覺驗收"
+    }
+  },
+
+  // [Section 3] 任務分類與調度 (Task Dispatch)
+  "categories": {
+    "governance": {
+      "agents": ["prometheus", "metis", "momus"],
+      "description": "High-level architectural decisions, QA strategy, and SSOT enforcement"
+    },
+    "implementation": {
+      "agents": ["hephaestus", "sisyphus", "explore"],
+      "description": "Code generation, refactoring, chore tasks, and research"
+    },
+    "verification": {
+      "agents": ["oracle", "librarian", "atlas"],
+      "description": "Validation, documentation updates, integrity checks, and dependency mapping"
+    },
+    "spatial-computing": {
+      "agents": ["multimodal-looker"],
+      "description": "SC-HMD specific UI analysis, visual regression testing, and spatial layout verification"
+    }
+  }
+}

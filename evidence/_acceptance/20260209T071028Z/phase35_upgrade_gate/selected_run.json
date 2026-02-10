@@ -1,0 +1,9 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-02-08T19:34:12Z",
+  "databaseId": 21804070373,
+  "displayTitle": "Revert \"MQ SMOKE: test merge_queue behavior - 20260208T184913Z (#11)\"\u2026",
+  "event": "push",
+  "headBranch": "gh-readonly-queue/main/pr-12-7dd3fc3629f5cee8cf3ed314a40ff71cccf06c48",
+  "status": "completed"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.2",
+  "run_id": 21804070373,
+  "verdict": "PENDING",
+  "reason": "Automated collection complete. No run in Pending state observed; workflow_dispatch was blocked (403) and run_jobs returned empty. Awaiting GUI approval evidence or further operator action. See test_track for details.",
+  "bundle_sha256": "06de2e7544f97b013383a4c78895e6c7e8279e6355f6a95dc5f26e3baf8ad217",
+  "test_track": [
+    "gh_workflow_dispatch: 403 Resource not accessible by integration",
+    "run_jobs_empty: run_jobs.json shows total_count=0",
+    "env_api_ok: env_omoc_advanced.json contains required_reviewers with prevent_self_review=true"
+  ],
+  "links": {
+    "env_api": "evidence/_local/20260209T071028Z/phase35_finalize/api/env_omoc_advanced.json",
+    "workflow_snippets": "evidence/_local/20260209T071028Z/phase35_finalize/snips/workflow_snippets.md",
+    "run_list": "evidence/_local/20260209T071028Z/phase35_finalize/runs/run_list.json"
+  }
+}

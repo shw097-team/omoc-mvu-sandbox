@@ -33,9 +33,12 @@ jobs:
       needs_upgrade_gate: ${{ steps.set-outputs.outputs.needs_upgrade_gate }}
       target_environment: ${{ steps.set-outputs.outputs.target_environment }}
       dispatch_profile: ${{ steps.set-outputs.outputs.dispatch_profile }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      steps:
+        - name: Checkout (with retry)
+          env:
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          run: |
+            bash scripts/ci/checkout_retry.sh
 
       - name: Determine event and head ref
         id: event
@@ -207,8 +210,11 @@ jobs:
     environment:
       name: omoc-advanced
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout (with retry)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/ci/checkout_retry.sh
       - name: Noop (upgrade gate) - create evidence directory
         run: |
           ACC_DIR="evidence/_acceptance/$(date -u +%Y%m%dT%H%M%SZ)/phase35_env_upgrade_gate"
@@ -222,8 +228,11 @@ jobs:
     environment:
       name: ${{ needs.router.outputs.target_environment }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout (with retry)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/ci/checkout_retry.sh
 
       - name: Announce
         run: |
