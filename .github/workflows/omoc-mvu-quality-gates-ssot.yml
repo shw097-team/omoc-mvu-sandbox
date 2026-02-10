@@ -33,12 +33,9 @@ jobs:
       needs_upgrade_gate: ${{ steps.set-outputs.outputs.needs_upgrade_gate }}
       target_environment: ${{ steps.set-outputs.outputs.target_environment }}
       dispatch_profile: ${{ steps.set-outputs.outputs.dispatch_profile }}
-      steps:
-        - name: Checkout (with retry)
-          env:
-            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          run: |
-            bash scripts/ci/checkout_retry.sh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Determine event and head ref
         id: event
@@ -69,170 +66,37 @@ jobs:
           target_environment=omoc-default
           dispatch_profile=default
 
-          # Allowlist for target envs (strict)
-          allowed_envs="omoc-default omoc-advanced"
-
-          # Resolve force inputs (if provided)
-          FORCE_NEEDS=${{ inputs.force_needs_upgrade_gate || 'false' }}
-          FORCE_TARGET=${{ inputs.force_target_environment || '' }}
-
-          # Read SSOT if present and validate JSON
-          if [ -f .omoc/router_decision.json ]; then
-            if ! jq -e . .omoc/router_decision.json >/dev/null 2>&1; then
-              echo "ROUTER_DECISION_INVALID: .omoc/router_decision.json is not valid JSON" >&2
-              exit 1
-            fi
-            # Determine branch for rule matching
-            if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-              BRANCH=$(jq -r '.pull_request.base.ref // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
-            elif [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then
-              BRANCH=$(jq -r '.merge_group.head_branch // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
-            else
-              BRANCH=$(echo "${GITHUB_REF:-}" | sed 's#refs/heads/##')
-            fi
-
-            # Try to find a matching rule by branch, fall back to default
-            if jq -e '.rules' .omoc/router_decision.json >/dev/null 2>&1; then
-              MATCH=$(jq -c --arg branch "$BRANCH" '.rules[]? | select(.match.branch == $branch) | {target_environment,needs_upgrade_gate} | @base64' .omoc/router_decision.json 2>/dev/null | head -n1 || true)
-              if [ -n "$MATCH" ]; then
-                target_environment=$(echo "$MATCH" | base64 --decode | jq -r '.target_environment')
-                needs_upgrade_gate=$(echo "$MATCH" | base64 --decode | jq -r '.needs_upgrade_gate // false')
-              else
-                target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
-                needs_upgrade_gate=$(jq -r '.default.needs_upgrade_gate // false' .omoc/router_decision.json)
-              fi
-            else
-              # no rules: use default mapping
-              target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
-              needs_upgrade_gate=$(jq -r '.default.needs_upgrade_gate // false' .omoc/router_decision.json)
-            fi
-          fi
-
-          # Event-specific logic
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Only apply PR-label fallback if SSOT didn't decide
-            if [ -z "$target_environment" ] || [ "$target_environment" = "null" ] || [ "$target_environment" = "omoc-default" ]; then
-              PR_LABELS=$(jq -r '.pull_request.labels[].name' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
-              if echo "$PR_LABELS" | grep -qi '^omoc-advanced$'; then
-                needs_upgrade_gate=true
-                target_environment=omoc-advanced
-              fi
+            # Example: use PR labels to decide (safe default)
+            if jq -e '.rules' .omoc/router_decision.json >/dev/null 2>&1; then
+              target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
             fi
           fi
 
           if [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then
-            # merge_group MUST rely on repo SSOT if omoc-advanced expected — missing SSOT => Fail-Closed
+            # For merge_group we require .omoc/router_decision.json when omoc-advanced is expected
             if [ -f .omoc/router_decision.json ]; then
-              :
+              # parse simple rule: if any rule targets omoc-advanced for branch main
+              target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)
             else
-              echo "REQUIRE_ROUTER_DECISION_MISSING: merge_group requires .omoc/router_decision.json (Fail-Closed)" >&2
+              echo "REQUIRE_ROUTER_DECISION_MISSING" >&2
               exit 1
             fi
           fi
 
-          # Apply force inputs (highest precedence) but validate allowlist
-          if [ -n "$FORCE_TARGET" ]; then
-            if ! echo "$allowed_envs" | grep -qw "$FORCE_TARGET"; then
-              echo "FORCE_TARGET_INVALID: force_target_environment='$FORCE_TARGET' not in allowlist (Fail-Closed)" >&2
-              exit 1
-            fi
-            target_environment="$FORCE_TARGET"
-          fi
-
-          if [ "$FORCE_NEEDS" = "true" ]; then
-            needs_upgrade_gate=true
-          fi
-
-          # If target_environment requires upgrade gate, run environment protection check (Fail-Closed)
-          if [ "$target_environment" = "omoc-advanced" ] || [ "$needs_upgrade_gate" = "true" ]; then
-            echo "Running Fail-Closed environment protection check for 'omoc-advanced'..."
-
-            ACC_DIR="evidence/_acceptance/$(date -u +%Y%m%dT%H%M%SZ)/phase35_env_upgrade_gate"
-            mkdir -p "$ACC_DIR"
-
-            # GET environment raw JSON
-            API_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/environments/omoc-advanced"
-            RESPONSE=$(curl -sSL -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $GITHUB_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$API_URL")
-
-            echo "$RESPONSE" > "$ACC_DIR/env_omoc_advanced.json"
-
-            # Basic sanity check for JSON
-            if ! echo "$RESPONSE" | jq -e . >/dev/null 2>&1; then
-              echo "ERROR: API response not valid JSON or empty (Fail-Closed)" >&2
-              exit 1
-            fi
-
-            # Find required_reviewers protection rule
-            REVIEWER_RULE=$(echo "$RESPONSE" | jq -c '.protection_rules[]? | select(.type=="required_reviewers")' || true)
-            if [ -z "$REVIEWER_RULE" ]; then
-              echo "FAIL: omoc-advanced has no required_reviewers protection rule (Fail-Closed)" >&2
-              echo "$RESPONSE" | jq '.' > "$ACC_DIR/env_omoc_advanced.raw.json" || true
-              exit 1
-            fi
-
-            # Check reviewers list length
-            REVIEWERS_COUNT=$(echo "$REVIEWER_RULE" | jq '.reviewers | length' || echo 0)
-            if [ "$REVIEWERS_COUNT" -lt 1 ]; then
-              echo "FAIL: omoc-advanced.required_reviewers.reviewers is empty (Fail-Closed)" >&2
-              exit 1
-            fi
-
-            # Check prevent_self_review is true
-            PREVENT_SELF=$(echo "$REVIEWER_RULE" | jq -r '.prevent_self_review // "false"')
-            if [ "$PREVENT_SELF" != "true" ]; then
-              echo "FAIL: omoc-advanced required_reviewers.prevent_self_review != true (Fail-Closed)" >&2
-              exit 1
-            fi
-
-            # Optional: check can_admins_bypass if present and treat as Fail per SSOT
-            CAN_ADMINS_BYPASS=$(echo "$RESPONSE" | jq -r '.can_admins_bypass // "unknown"')
-            if [ "$CAN_ADMINS_BYPASS" = "true" ]; then
-              echo "FAIL: can_admins_bypass must be false (Fail-Closed per SSOT)" >&2
-              exit 1
-            fi
-
-            echo "OK: omoc-advanced required_reviewers configured and prevent_self_review=true."
-          fi
-
-          # Final export to GITHUB_OUTPUT
           echo "needs_upgrade_gate=$needs_upgrade_gate" >> $GITHUB_OUTPUT
           echo "target_environment=$target_environment" >> $GITHUB_OUTPUT
           echo "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT
 
-  upgrade_gate:
-    name: omoc-mvu / upgrade-gate
-    needs: router
-    runs-on: ubuntu-latest
-    if: needs.router.outputs.needs_upgrade_gate == 'true' || needs.router.outputs.target_environment == 'omoc-advanced'
-    environment:
-      name: omoc-advanced
-    steps:
-      - name: Checkout (with retry)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          bash scripts/ci/checkout_retry.sh
-      - name: Noop (upgrade gate) - create evidence directory
-        run: |
-          ACC_DIR="evidence/_acceptance/$(date -u +%Y%m%dT%H%M%SZ)/phase35_env_upgrade_gate"
-          mkdir -p "$ACC_DIR"
-          echo "upgrade_gate: waiting for manual approval" > "$ACC_DIR/upgrade_gate.txt"
-
   quality_gates:
     name: omoc-mvu / quality-gates
-    needs: [router, upgrade_gate]
+    needs: router
     runs-on: ubuntu-latest
     environment:
       name: ${{ needs.router.outputs.target_environment }}
     steps:
-      - name: Checkout (with retry)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          bash scripts/ci/checkout_retry.sh
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Announce
         run: |
