@@ -1,0 +1,182 @@
+{
+  "run_id": null,
+  "head_sha": null,
+  "jobs": [
+    {
+      "id": 63053037545,
+      "run_id": 21849609737,
+      "workflow_name": "omoc-mvu",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21849609737",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKwgts8AAAAOrkD_6Q",
+      "head_sha": "85e6a047b605cdd03bfb3d1fbcffe2d2379d3583",
+      "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/actions/jobs/63053037545",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21849609737/job/63053037545",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-02-10T02:43:58Z",
+      "started_at": "2026-02-10T02:44:00Z",
+      "completed_at": "2026-02-10T02:44:03Z",
+      "name": "router",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-02-10T02:44:00Z",
+          "completed_at": "2026-02-10T02:44:01Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-02-10T02:44:01Z",
+          "completed_at": "2026-02-10T02:44:01Z"
+        },
+        {
+          "name": "Determine event and head ref",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-02-10T02:44:01Z",
+          "completed_at": "2026-02-10T02:44:01Z"
+        },
+        {
+          "name": "Read router_decision.json if present",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-02-10T02:44:01Z",
+          "completed_at": "2026-02-10T02:44:01Z"
+        },
+        {
+          "name": "Evaluate routing rules (Fail-Closed for merge_group requiring omoc-advanced)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-02-10T02:44:01Z",
+          "completed_at": "2026-02-10T02:44:01Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-02-10T02:44:01Z",
+          "completed_at": "2026-02-10T02:44:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-02-10T02:44:02Z",
+          "completed_at": "2026-02-10T02:44:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/check-runs/63053037545",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000499,
+      "runner_name": "GitHub Actions 1000000499",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 63053043504,
+      "run_id": 21849609737,
+      "workflow_name": "omoc-mvu",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21849609737",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKwgts8AAAAOrkEXMA",
+      "head_sha": "85e6a047b605cdd03bfb3d1fbcffe2d2379d3583",
+      "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/actions/jobs/63053043504",
+      "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21849609737/job/63053043504",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-02-10T02:44:03Z",
+      "started_at": "2026-02-10T02:44:06Z",
+      "completed_at": "2026-02-10T02:44:12Z",
+      "name": "omoc-mvu / quality-gates",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-02-10T02:44:06Z",
+          "completed_at": "2026-02-10T02:44:07Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-02-10T02:44:07Z",
+          "completed_at": "2026-02-10T02:44:08Z"
+        },
+        {
+          "name": "Announce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-02-10T02:44:08Z",
+          "completed_at": "2026-02-10T02:44:08Z"
+        },
+        {
+          "name": "Run acceptance script (fail-closed)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-02-10T02:44:08Z",
+          "completed_at": "2026-02-10T02:44:09Z"
+        },
+        {
+          "name": "Package evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-02-10T02:44:09Z",
+          "completed_at": "2026-02-10T02:44:09Z"
+        },
+        {
+          "name": "Upload evidence artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-02-10T02:44:09Z",
+          "completed_at": "2026-02-10T02:44:10Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-02-10T02:44:10Z",
+          "completed_at": "2026-02-10T02:44:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-02-10T02:44:10Z",
+          "completed_at": "2026-02-10T02:44:10Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/check-runs/63053043504",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000500,
+      "runner_name": "GitHub Actions 1000000500",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
