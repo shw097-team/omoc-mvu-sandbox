@@ -1,0 +1,4 @@
+id:21867877450	name:omoc-mvu	status:completed	conclusion:success	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877450
+id:21867877427	name:skills-supplychain	status:completed	conclusion:failure	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877427
+id:21867877411	name:OMOC-MVU CI	status:completed	conclusion:success	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877411
+id:21867835268	name:OMOC-MVU CI	status:completed	conclusion:success	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867835268

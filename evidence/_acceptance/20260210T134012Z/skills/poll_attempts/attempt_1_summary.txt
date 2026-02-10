@@ -1,0 +1,13 @@
+Summary (first 20 lines):
+omoc-mvu / quality-gates	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867115811/job/63111289513	GitHub Actions
+omoc-mvu / upgrade-gate	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867115811/job/63111289174	GitHub Actions
+router	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867115811/job/63111270246	GitHub Actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867115861/job/63111270085	GitHub Actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867115861/job/63111270030	GitHub Actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867114997/job/63111267360	GitHub Actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867114997/job/63111267302	GitHub Actions
+Attempt 1 result:
+MISSING checks:
+skills-supplychain / pinact
+skills-supplychain / zizmor
+skills-supplychain / scorecard

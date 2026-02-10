@@ -1,0 +1,10 @@
+.github/workflows/ci.yml:16:      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+.github/workflows/ci.yml:62:      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+.github/workflows/skills_supplychain.yml:14:        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+.github/workflows/skills_supplychain.yml:66:        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+.github/workflows/skills_supplychain.yml:118:        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+.github/workflows/skills_supplychain.yml:121:        uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
+.github/workflows/omoc-mvu-quality-gates-ssot.yml:38:        uses: actions/checkout@v4
+.github/workflows/omoc-mvu-quality-gates-ssot.yml:135:        uses: actions/checkout@v4
+.github/workflows/omoc-mvu-quality-gates-ssot.yml:161:        uses: actions/upload-artifact@v4
+.github/workflows/omoc-mvu-quality-gates-ssot.yml:178:        uses: actions/checkout@v4

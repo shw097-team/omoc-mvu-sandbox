@@ -1,0 +1,21 @@
+Summary of check-runs for head 234f991e72e4a2179606b7009081c91f3ea72a70
+omoc-mvu / quality-gates	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877450/job/63114050692	GitHub Actions
+omoc-mvu / upgrade-gate	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877450/job/63114050413	GitHub Actions
+router	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877450/job/63114034705	GitHub Actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877411/job/63114034369	GitHub Actions
+skills-supplychain / zizmor	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877427/job/63114034332	GitHub Actions
+skills-supplychain / pinact	completed	failure	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877427/job/63114034295	GitHub Actions
+skills-supplychain / scorecard	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877427/job/63114034270	GitHub Actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877411/job/63114034261	GitHub Actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867835268/job/63113880348	GitHub Actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867835268/job/63113880325	GitHub Actions
+total 24
+drwxrwxrwx+ 4 codespace codespace 4096 Feb 10 14:03 .
+drwxrwxrwx+ 4 codespace codespace 4096 Feb 10 14:03 ..
+drwxrwxrwx+ 4 codespace codespace 4096 Feb 10 13:59 run_21867114351
+-rw-rw-rw-  1 codespace codespace    0 Feb 10 14:03 run_21867877427_grep_pinact.txt
+-rw-rw-rw-  1 codespace codespace    0 Feb 10 14:03 run_21867877427_grep_zizmor.txt
+-rw-rw-rw-  1 codespace codespace   95 Feb 10 14:03 run_21867877427_logs.err
+-rw-rw-rw-  1 codespace codespace  163 Feb 10 14:03 run_21867877427_logs.zip
+drwxrwxrwx+ 2 codespace codespace 4096 Feb 10 14:03 run_21867877427_unzipped
+-rw-rw-rw-  1 codespace codespace    0 Feb 10 14:03 run_21867877427_unzipped_files.txt

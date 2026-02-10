@@ -1,0 +1,20 @@
+total 64
+drwxrwxrwx+  4 codespace codespace  4096 Feb 10 14:32 .
+drwxrwxrwx+ 13 codespace codespace  4096 Feb 10 14:31 ..
+-rw-rw-rw-   1 codespace codespace    95 Feb 10 14:31 gh_api.stderr
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 13:54 grep_pinact_in_logs.txt
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 13:54 grep_zizmor_in_logs.txt
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 13:53 jobs.jq.txt
+-rw-rw-rw-   1 codespace codespace    27 Feb 10 13:53 jobs.json
+-rw-rw-rw-   1 codespace codespace    95 Feb 10 13:59 logs_fetch.err
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 14:32 ls.txt
+-rw-rw-rw-   1 codespace codespace   140 Feb 10 13:53 no_logs_note.txt
+-rw-rw-rw-   1 codespace codespace    12 Feb 10 14:32 no_zip
+-rw-rw-rw-   1 codespace codespace   177 Feb 10 14:32 run_21867114351_logs.zip
+-rw-rw-rw-   1 codespace codespace   265 Feb 10 13:53 run_info.jq.txt
+-rw-rw-rw-   1 codespace codespace 15321 Feb 10 13:53 run_info.json
+-rw-rw-rw-   1 codespace codespace   722 Feb 10 14:32 unzip_test.txt
+drwxrwxrwx+  2 codespace codespace  4096 Feb 10 13:54 unzipped
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 13:54 unzipped_file_list.txt
+-rw-rw-rw-   1 codespace codespace     0 Feb 10 13:59 unzipped_file_list_try2.txt
+drwxrwxrwx+  2 codespace codespace  4096 Feb 10 13:59 unzipped_try2

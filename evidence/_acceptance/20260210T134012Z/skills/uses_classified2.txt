@@ -1,0 +1,5 @@
+actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5	PINNED_SHA
+actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744	PINNED_SHA
+actions/checkout@v4	UNPINNED
+actions/upload-artifact@v4	UNPINNED
+ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a	PINNED_SHA
