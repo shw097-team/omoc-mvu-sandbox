@@ -54,6 +54,19 @@ jobs:
             fi
           fi
 
+      - name: Ensure pinact installed (pip/git fallback)
+        run: |
+          set -euo pipefail
+          set -x
+          # Ensure local user bin on PATH for pip --user installs
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+          python3 -m pip --version || true
+          # First try PyPI, then fallback to installing from GitHub
+          python3 -m pip install --user --upgrade pinact --no-cache-dir || true
+          if ! command -v pinact >/dev/null 2>&1; then
+            python3 -m pip install --user --upgrade "git+https://github.com/suzuki-shunsuke/pinact.git" --no-cache-dir || true
+          fi
+
       - name: Run pinact
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -120,6 +133,17 @@ jobs:
               fi
               rm -rf "$TMP"
             fi
+
+      - name: Ensure zizmor installed (pip/git fallback)
+        run: |
+          set -euo pipefail
+          set -x
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+          python3 -m pip --version || true
+          python3 -m pip install --user --upgrade zizmor --no-cache-dir || true
+          if ! command -v zizmor >/dev/null 2>&1; then
+            python3 -m pip install --user --upgrade "git+https://github.com/zizmorcore/zizmor.git" --no-cache-dir || true
+          fi
             # Ensure python3 and pip exist; install if possible
             if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then
               sudo apt-get update -y || true
