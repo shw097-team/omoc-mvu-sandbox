@@ -35,7 +35,7 @@ jobs:
       dispatch_profile: ${{ steps.set-outputs.outputs.dispatch_profile }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Determine event and head ref
         id: event
@@ -132,7 +132,7 @@ jobs:
     if: ${{ needs.router.outputs.needs_upgrade_gate != 'true' || needs.upgrade_gate.result == 'success' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Announce
         run: |
@@ -158,7 +158,7 @@ jobs:
 
       - name: Upload evidence artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: omoc-mvu-evidence
           path: |
@@ -175,7 +175,7 @@ jobs:
       name: omoc-advanced
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Announce upgrade gate (no-op)
         run: |
