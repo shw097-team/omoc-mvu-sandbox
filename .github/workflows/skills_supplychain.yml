@@ -16,6 +16,7 @@ jobs:
       - name: Install pinact CLI
         run: |
           set -euo pipefail
+          set -x
           # Install pinact from PyPI as a reliable CI fallback; prefer GitHub release binary when available
           if command -v pinact >/dev/null 2>&1; then
             echo "pinact already installed"
@@ -39,11 +40,12 @@ jobs:
               sudo apt-get update -y || true
               sudo apt-get install -y python3 python3-pip || true
             fi
+            # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
             if ! command -v pinact >/dev/null 2>&1; then
               echo "Falling back to pip install pinact (user install)"
-              pip3 install --user --upgrade pinact || true
-              # Ensure local user bin is on PATH for subsequent steps
-              echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+              python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
+              python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check || true
             fi
           fi
 
@@ -52,9 +54,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
+          set -x
           mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+          echo "PATH=""$PATH""" > evidence/_acceptance/20260210T053239Z/skills/pinact.env
           if command -v pinact >/dev/null 2>&1; then
-            pinact run --check 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            # Run with verbose output for diagnostics
+            pinact run --check -v 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -ne 0 ]; then
+              echo "pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              exit $rc
+            fi
           else
             echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
             exit 1
@@ -70,6 +80,7 @@ jobs:
       - name: Install zizmor CLI
         run: |
           set -euo pipefail
+          set -x
           # Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary
           if command -v zizmor >/dev/null 2>&1; then
             echo "zizmor already installed"
@@ -94,10 +105,12 @@ jobs:
               sudo apt-get update -y || true
               sudo apt-get install -y python3 python3-pip || true
             fi
+            # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
             if ! command -v zizmor >/dev/null 2>&1; then
               echo "Falling back to pip install zizmor (user install)"
-              pip3 install --user --upgrade zizmor || true
-              echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+              python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
+              python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check || true
             fi
           fi
 
@@ -106,9 +119,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
+          set -x
           mkdir -p evidence/_acceptance/20260210T053239Z/skills/
           if command -v zizmor >/dev/null 2>&1; then
             zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -ne 0 ]; then
+              echo "zizmor exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+              exit $rc
+            fi
           else
             echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
             exit 1
