@@ -11,17 +11,62 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+      
+      - name: Install pinact CLI
+        run: |
+          set -euo pipefail
+          # Install latest stable pinact release from GitHub releases if available
+          if command -v pinact >/dev/null 2>&1; then
+            echo "pinact already installed"
+          else
+            REPO="pinact/pinact"
+            LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
+            if [ -n "$LATEST_URL" ]; then
+              TMP=$(mktemp -d)
+              curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz"
+              tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
+              if [ -f "$TMP/pinact" ]; then
+                sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact
+              fi
+              rm -rf "$TMP"
+            else
+              echo "No pinned release found for pinact; attempting pip install as fallback"
+              pip3 install --no-input --upgrade pinact || true
+            fi
+          fi
+        - name: Install pinact CLI
+          run: |
+            set -euo pipefail
+            # Install latest stable pinact release from GitHub releases if available
+            if command -v pinact >/dev/null 2>&1; then
+              echo "pinact already installed"
+            else
+              # Try to fetch latest release tarball and install to /usr/local/bin
+              REPO="pinact/pinact"
+              LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
+              if [ -n "$LATEST_URL" ]; then
+                TMP=$(mktemp -d)
+                curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz"
+                tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
+                # Attempt common binary name
+                if [ -f "$TMP/pinact" ]; then
+                  sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact
+                fi
+                rm -rf "$TMP"
+              else
+                echo "No pinned release found for pinact; attempting pip install as fallback"
+                pip3 install --no-input --upgrade pinact || true
+              fi
+            fi
       - name: Run pinact
         run: |
           set -e
           mkdir -p evidence/_acceptance/20260210T053239Z/skills/
-          # 嘗試執行 pinact run --check；此 workflow 在離線環境以 mock 文件回寫為主
           if command -v pinact >/dev/null 2>&1; then
             pinact run --check 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
           else
             echo "pinact not installed in runner; writing mock output and failing to enforce pinning in CI. See test_track.md for pinning steps." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            # 保持 fail-closed 行為：若無法執行實際 pinact 檢查，CI 應視為 FAIL
             exit 1
           fi
 
@@ -30,7 +75,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+
+      - name: Install zizmor CLI
+        run: |
+          set -euo pipefail
+          if command -v zizmor >/dev/null 2>&1; then
+            echo "zizmor already installed"
+          else
+            REPO="zizmor/zizmor"
+            LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
+            if [ -n "$LATEST_URL" ]; then
+              TMP=$(mktemp -d)
+              curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz"
+              tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true
+              if [ -f "$TMP/zizmor" ]; then
+                sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor
+              fi
+              rm -rf "$TMP"
+            else
+              echo "No release asset found for zizmor; attempting pip install as fallback"
+              pip3 install --no-input --upgrade zizmor || true
+            fi
+          fi
+
       - name: Run zizmor
         run: |
           set -e
@@ -47,7 +115,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
       - name: Run scorecard (ossf/scorecard-action)
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
         with:
