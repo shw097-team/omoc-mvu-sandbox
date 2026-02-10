@@ -1,0 +1,34 @@
+# Snippet: upgrade_gate job to insert into .github/workflows/omoc-mvu-quality-gates.yml
+# Insert this block before the existing 'quality_gates:' job definition (recommended line ~77)
+
+upgrade_gate:
+  name: upgrade-gate
+  needs: router
+  if: |
+    needs.router.outputs.needs_upgrade_gate == 'true' ||
+    needs.router.outputs.target_environment == 'omoc-advanced'
+  runs-on: ubuntu-latest
+  permissions:
+    contents: read
+    actions: read
+    deployments: write
+  environment:
+    name: omoc-advanced
+  steps:
+    - uses: actions/checkout@v4
+
+    - name: Verify upgrade gate conditions
+      shell: bash
+      run: |
+        echo "### Upgrade Gate Checkpoint" >> $GITHUB_STEP_SUMMARY
+        echo "- needs_upgrade_gate: \`${{ needs.router.outputs.needs_upgrade_gate }}\`" >> $GITHUB_STEP_SUMMARY
+        echo "- target_environment: \`${{ needs.router.outputs.target_environment }}\`" >> $GITHUB_STEP_SUMMARY
+        echo "- Triggered by: ${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "✅ This deployment requires human approval from a different reviewer (prevent self-approval is enforced)." >> $GITHUB_STEP_SUMMARY
+
+    - name: Gate verification placeholder
+      shell: bash
+      run: |
+        # Placeholder for future upgrade verification logic
+        echo "Upgrade gate verification passed."

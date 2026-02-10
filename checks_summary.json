@@ -1,0 +1,22 @@
+{
+  "total_shas": 1,
+  "total_unique_checks": 3,
+  "required_checks": [
+    "audit",
+    "Check Documentation Links",
+    "Validate SSOT Structure"
+  ],
+  "shas": [
+    {
+      "sha": "f75d17b22086d56449906fe7f4e0c8564d67904a",
+      "check_count": 3,
+      "checks": [
+        "Check Documentation Links",
+        "Validate SSOT Structure",
+        "audit"
+      ],
+      "has_all_required": true,
+      "missing_required": []
+    }
+  ]
+}

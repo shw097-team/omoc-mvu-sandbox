@@ -1,9 +1,10 @@
 # Evidence (do NOT commit runtime outputs)
-evidence/_local/
-evidence/_acceptance/
-evidence/_preflight/
+# Ignore all evidence by default to avoid huge runtime commits
+evidence/**
 
-# Keep templates tracked
+# Allow acceptance outputs and templates to be tracked when produced intentionally
+!evidence/_acceptance/
+!evidence/_acceptance/**
 !evidence/_templates/
 !evidence/_templates/**
 

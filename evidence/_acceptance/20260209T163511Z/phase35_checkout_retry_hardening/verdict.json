@@ -1,0 +1,23 @@
+{
+  "verdict": "FAIL",
+  "reason": "Local patch applied; not yet validated by workflow run. Marking FAIL until GitHub workflow rerun succeeds.",
+  "root_causes": {
+    "A": "External GitHub service 500 during git fetch (transient)",
+    "B": "Workflows used actions/checkout without retry, lacking resilience",
+    "C": "No evidence collection of retry logs in prior state"
+  },
+  "acceptance_criteria": {
+    "1": "Workflow automatically retries checkout on transient GitHub 500 up to configured attempts (5)",
+    "2": "If retry succeeds, workflow continues and evidence contains checkout_retry.log",
+    "3": "If retries exhausted, job fails with exit code 128 (fail-closed)",
+    "4": "verdict.json updated to PASS and evidence_bundle.tgz includes logs"
+  },
+  "evidence_paths": {
+    "pre_patch_index": "evidence/_acceptance/20260209T163511Z/phase35_checkout_retry_hardening/pre_patch_checkout_usages.txt",
+    "evidence_index": "evidence/_acceptance/20260209T163511Z/phase35_checkout_retry_hardening/evidence_index.md",
+    "bundle": "evidence/_acceptance/20260209T163511Z/phase35_checkout_retry_hardening/evidence_bundle.tgz",
+    "verdict": "evidence/_acceptance/20260209T163511Z/phase35_checkout_retry_hardening/verdict.json"
+  },
+  "reversal_instructions": "Revert the 2 workflow files to their prior commit version (git checkout -- .github/workflows/ci.yml .github/workflows/omoc-mvu-quality-gates-ssot.yml) and remove scripts/ci/checkout_retry.sh. Update evidence accordingly.",
+  "timestamp_utc": "2026-02-09T16:35:11Z"
+}

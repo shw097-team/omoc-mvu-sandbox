@@ -1,0 +1,8 @@
+workflow_snippets.md: OK
+env_omoc_advanced.json: OK
+run_list.json: OK
+run_jobs.json: OK
+selected_run.json: OK
+APPROVAL_GUIDE.md: OK
+verdict.json: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match

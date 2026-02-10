@@ -1,0 +1,6 @@
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/gh_auth_status.txt 193
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/gh_version.txt 79
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/git_branch.txt 26
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/git_head.txt 41
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/ls_output.txt 1226
+evidence/_controlplane/20260209T023425Z/phase3_acceptance/meta/opencode_version.txt 42

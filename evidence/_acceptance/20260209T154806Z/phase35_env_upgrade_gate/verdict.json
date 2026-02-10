@@ -1,0 +1,7 @@
+{
+  "verdict": "PASS",
+  "reason": "omoc-advanced required_reviewers configured and prevent_self_review=true",
+  "evidence_dir": "evidence/_acceptance/20260209T154806Z/phase35_env_upgrade_gate",
+  "timestamp_utc": "2026-02-09T15:48:07Z",
+  "test_track": "TT-ENV-GATE"
+}

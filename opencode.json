@@ -1,0 +1,56 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["oh-my-opencode"],
+  
+  // [Alignment #OMOCMVU-RB-COPILOT] 
+  // 強制鎖定 GitHub Copilot 為唯一供應商
+  "enabled_providers": ["github-copilot"],
+  "disabled_providers": ["opencode", "openai", "anthropic", "google", "xai", "zai"],
+
+  // [Alignment Phase 3.5 Cost Strategy]
+  // 預設使用 2026 高效率小模型
+  "model": "github-copilot/gpt-5-mini",
+  "small_model": "github-copilot/raptor-mini",
+
+  // [Fix: Schema Validation]
+  // 針對 "Invalid input permission" 進行結構修復
+  // 1. 檔案系統 (read/write) 維持物件映射以支援 Pattern
+  // 2. 功能權限 (bash/webfetch/mcp) 改為 String 以通過嚴格驗證
+  "permission": {
+    "read": {
+      "*": "allow",
+      // [Security] 絕對禁止讀取任何敏感憑證
+      "**/.env*": "deny",
+      "**/*secret*": "deny",
+      "**/*token*": "deny",
+      "**/*.pem": "deny",
+      "**/*.key": "deny"
+    },
+
+    "write": {
+      // [Peripheral Plane] 允許寫入證據
+      "evidence/**": "allow",
+      // [Control Plane] 允許更新文件
+      "docs/**": "allow",
+      // [Execution Plane] 允許維護自動化
+      ".github/workflows/**": "allow",
+      "scripts/**": "allow",
+      // [Safety] 其他需詢問
+      "*": "ask"
+    },
+
+    // [Fix] 簡化為字串格式，解決 Invalid input permission
+    "bash": "ask",
+    "webfetch": "deny",
+    
+    // [Fix] 修正 key 名稱 mcp_server -> mcp
+    "mcp": "deny"
+  },
+
+  "agent": {
+    "current": { "mode": "primary" }
+  }
+  
+  // [Fix] 移除 Unrecognized key: "telemetry"
+  // Telemetry 設定依規已移至全域環境變數管理
+}

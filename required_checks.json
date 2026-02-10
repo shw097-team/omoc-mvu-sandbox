@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "repository": "Spartoi-development-team/omoc-mvu-sandbox",
+    "default_branch": "main",
+    "query_timestamp": "2026-02-08T18:06:24Z",
+    "branch_protection_accessible": false,
+    "branch_protection_api": "GET /repos/Spartoi-development-team/omoc-mvu-sandbox/branches/main/protection",
+    "branch_protection_status": "403 Forbidden - Resource not accessible by integration"
+  },
+  "rulesets": [
+    {
+      "ruleset_id": 12556392,
+      "ruleset_name": "omoc-mvu:main",
+      "enforcement": "active",
+      "target": "branch",
+      "api_path": "GET /repos/Spartoi-development-team/omoc-mvu-sandbox/rulesets/12556392",
+      "ui_location": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/rules/12556392",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "required_status_checks_rule": {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Validate SSOT Structure",
+              "integration_id": 15368
+            },
+            {
+              "context": "Check Documentation Links",
+              "integration_id": 15368
+            },
+            {
+              "context": "omoc-mvu / quality-gates",
+              "integration_id": 15368
+            }
+          ]
+        }
+      },
+      "created_at": "2026-02-07T13:05:38.657Z",
+      "updated_at": "2026-02-08T15:56:55.201Z"
+    }
+  ],
+  "required_checks": [
+    {
+      "check_name": "Validate SSOT Structure",
+      "integration_id": 15368,
+      "source": "ruleset:12556392",
+      "source_type": "repository_ruleset",
+      "strict_required": true,
+      "api_path": "GET /repos/Spartoi-development-team/omoc-mvu-sandbox/rulesets/12556392"
+    },
+    {
+      "check_name": "Check Documentation Links",
+      "integration_id": 15368,
+      "source": "ruleset:12556392",
+      "source_type": "repository_ruleset",
+      "strict_required": true,
+      "api_path": "GET /repos/Spartoi-development-team/omoc-mvu-sandbox/rulesets/12556392"
+    },
+    {
+      "check_name": "omoc-mvu / quality-gates",
+      "integration_id": 15368,
+      "source": "ruleset:12556392",
+      "source_type": "repository_ruleset",
+      "strict_required": true,
+      "api_path": "GET /repos/Spartoi-development-team/omoc-mvu-sandbox/rulesets/12556392"
+    }
+  ],
+  "summary": {
+    "total_required_checks": 3,
+    "check_names": [
+      "Validate SSOT Structure",
+      "Check Documentation Links",
+      "omoc-mvu / quality-gates"
+    ],
+    "strict_policy_enabled": true,
+    "precedence_note": "Repository rulesets take precedence over branch protection rules. Branch protection API returned 403, so only ruleset data is available."
+  }
+}
