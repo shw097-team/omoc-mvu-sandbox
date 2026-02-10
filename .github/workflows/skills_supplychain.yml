@@ -48,6 +48,8 @@ jobs:
           fi
 
       - name: Run pinact
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           mkdir -p evidence/_acceptance/20260210T053239Z/skills/
@@ -100,6 +102,8 @@ jobs:
           fi
 
       - name: Run zizmor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           mkdir -p evidence/_acceptance/20260210T053239Z/skills/
