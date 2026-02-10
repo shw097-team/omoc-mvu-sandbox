@@ -1,0 +1,44 @@
+﻿2026-02-10T14:39:58.4964936Z Current runner version: '2.331.0'
+2026-02-10T14:39:58.4987595Z ##[group]Runner Image Provisioner
+2026-02-10T14:39:58.4988676Z Hosted Compute Agent
+2026-02-10T14:39:58.4989254Z Version: 20260123.484
+2026-02-10T14:39:58.4989769Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:39:58.4990387Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:39:58.4990957Z Worker ID: {d60e824c-fa85-4645-8d28-690ae82c274d}
+2026-02-10T14:39:58.4991609Z Azure Region: westus3
+2026-02-10T14:39:58.4992094Z ##[endgroup]
+2026-02-10T14:39:58.4993420Z ##[group]Operating System
+2026-02-10T14:39:58.4993971Z Ubuntu
+2026-02-10T14:39:58.4994361Z 24.04.3
+2026-02-10T14:39:58.4994784Z LTS
+2026-02-10T14:39:58.4995198Z ##[endgroup]
+2026-02-10T14:39:58.4995633Z ##[group]Runner Image
+2026-02-10T14:39:58.4996126Z Image: ubuntu-24.04
+2026-02-10T14:39:58.4996555Z Version: 20260201.15.1
+2026-02-10T14:39:58.4997414Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:39:58.4999043Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:39:58.4999830Z ##[endgroup]
+2026-02-10T14:39:58.5002206Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:39:58.5004045Z Actions: write
+2026-02-10T14:39:58.5004520Z ArtifactMetadata: write
+2026-02-10T14:39:58.5005075Z Attestations: write
+2026-02-10T14:39:58.5005542Z Checks: write
+2026-02-10T14:39:58.5005970Z Contents: write
+2026-02-10T14:39:58.5006432Z Deployments: write
+2026-02-10T14:39:58.5006892Z Discussions: write
+2026-02-10T14:39:58.5007309Z Issues: write
+2026-02-10T14:39:58.5007796Z Metadata: read
+2026-02-10T14:39:58.5008371Z Models: read
+2026-02-10T14:39:58.5008925Z Packages: write
+2026-02-10T14:39:58.5009362Z Pages: write
+2026-02-10T14:39:58.5009891Z PullRequests: write
+2026-02-10T14:39:58.5010370Z RepositoryProjects: write
+2026-02-10T14:39:58.5010884Z SecurityEvents: write
+2026-02-10T14:39:58.5011368Z Statuses: write
+2026-02-10T14:39:58.5011783Z ##[endgroup]
+2026-02-10T14:39:58.5013764Z Secret source: Actions
+2026-02-10T14:39:58.5014362Z Prepare workflow directory
+2026-02-10T14:39:58.5304543Z Prepare all required actions
+2026-02-10T14:39:58.5344677Z Getting action download info
+2026-02-10T14:39:58.9676004Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-02-10T14:39:59.1705705Z Complete job name: Check Documentation Links

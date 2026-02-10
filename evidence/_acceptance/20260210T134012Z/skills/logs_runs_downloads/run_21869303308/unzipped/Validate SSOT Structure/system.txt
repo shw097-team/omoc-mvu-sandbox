@@ -1,0 +1,8 @@
+2026-02-10T14:39:54.9230000Z Evaluating ssot-validation.if
+2026-02-10T14:39:54.9230000Z Evaluating: success()
+2026-02-10T14:39:54.9230000Z Result: true
+2026-02-10T14:39:54.9300000Z Requested labels: ubuntu-latest
+2026-02-10T14:39:54.9300000Z Job defined at: Spartoi-development-team/omoc-mvu-sandbox/.github/workflows/ci.yml@refs/heads/feat/phase36-skills-supplychain-clean
+2026-02-10T14:39:54.9300000Z Waiting for a runner to pick up this job...
+2026-02-10T14:39:55.2880000Z Job is waiting for a hosted runner to come online.
+2026-02-10T14:39:55.2900000Z Job is about to start running on the hosted runner: GitHub Actions 1000000628

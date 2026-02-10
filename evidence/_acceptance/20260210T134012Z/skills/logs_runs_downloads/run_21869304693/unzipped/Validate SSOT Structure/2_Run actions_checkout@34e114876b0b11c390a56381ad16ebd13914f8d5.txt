@@ -1,0 +1,88 @@
+﻿2026-02-10T14:40:01.1748485Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:01.1749566Z with:
+2026-02-10T14:40:01.1750119Z   repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.1750935Z   token: ***
+2026-02-10T14:40:01.1751355Z   ssh-strict: true
+2026-02-10T14:40:01.1752003Z   ssh-user: git
+2026-02-10T14:40:01.1752561Z   persist-credentials: true
+2026-02-10T14:40:01.1753040Z   clean: true
+2026-02-10T14:40:01.1753464Z   sparse-checkout-cone-mode: true
+2026-02-10T14:40:01.1753976Z   fetch-depth: 1
+2026-02-10T14:40:01.1754412Z   fetch-tags: false
+2026-02-10T14:40:01.1754841Z   show-progress: true
+2026-02-10T14:40:01.1755288Z   lfs: false
+2026-02-10T14:40:01.1755705Z   submodules: false
+2026-02-10T14:40:01.1756290Z   set-safe-directory: true
+2026-02-10T14:40:01.1757051Z ##[endgroup]
+2026-02-10T14:40:01.2834115Z Syncing repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.2836637Z ##[group]Getting Git version info
+2026-02-10T14:40:01.2837511Z Working directory is '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:01.2838923Z [command]/usr/bin/git version
+2026-02-10T14:40:01.2920153Z git version 2.52.0
+2026-02-10T14:40:01.2948421Z ##[endgroup]
+2026-02-10T14:40:01.2965736Z Temporarily overriding HOME='/home/runner/work/_temp/e5f25014-4507-40b0-944f-5144343ad82f' before making global git config changes
+2026-02-10T14:40:01.2968817Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:01.2973391Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:01.3015122Z Deleting the contents of '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:01.3018905Z ##[group]Initializing the repository
+2026-02-10T14:40:01.3023109Z [command]/usr/bin/git init /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:01.3126553Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-02-10T14:40:01.3128125Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-02-10T14:40:01.3129367Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-02-10T14:40:01.3130828Z hint: call:
+2026-02-10T14:40:01.3131342Z hint:
+2026-02-10T14:40:01.3131957Z hint: 	git config --global init.defaultBranch <name>
+2026-02-10T14:40:01.3132734Z hint:
+2026-02-10T14:40:01.3133439Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-02-10T14:40:01.3134647Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-02-10T14:40:01.3135701Z hint:
+2026-02-10T14:40:01.3136615Z hint: 	git branch -m <name>
+2026-02-10T14:40:01.3137179Z hint:
+2026-02-10T14:40:01.3137865Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-02-10T14:40:01.3139165Z Initialized empty Git repository in /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox/.git/
+2026-02-10T14:40:01.3142100Z [command]/usr/bin/git remote add origin https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.3176052Z ##[endgroup]
+2026-02-10T14:40:01.3177272Z ##[group]Disabling automatic garbage collection
+2026-02-10T14:40:01.3180589Z [command]/usr/bin/git config --local gc.auto 0
+2026-02-10T14:40:01.3208924Z ##[endgroup]
+2026-02-10T14:40:01.3209855Z ##[group]Setting up auth
+2026-02-10T14:40:01.3216027Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:01.3245547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:01.3572540Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:01.3601561Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:01.3824089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-10T14:40:01.3855459Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-10T14:40:01.4084501Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-02-10T14:40:01.4122277Z ##[endgroup]
+2026-02-10T14:40:01.4123727Z ##[group]Fetching the repository
+2026-02-10T14:40:01.4131892Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8014255399565e0e8e6d14a99b780583d14cf23f:refs/remotes/pull/23/merge
+2026-02-10T14:40:02.3197608Z From https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:02.3199615Z  * [new ref]         8014255399565e0e8e6d14a99b780583d14cf23f -> pull/23/merge
+2026-02-10T14:40:02.3230835Z ##[endgroup]
+2026-02-10T14:40:02.3232562Z ##[group]Determining the checkout info
+2026-02-10T14:40:02.3234548Z ##[endgroup]
+2026-02-10T14:40:02.3239831Z [command]/usr/bin/git sparse-checkout disable
+2026-02-10T14:40:02.3280754Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-02-10T14:40:02.3306718Z ##[group]Checking out the ref
+2026-02-10T14:40:02.3309907Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+2026-02-10T14:40:02.3619680Z Note: switching to 'refs/remotes/pull/23/merge'.
+2026-02-10T14:40:02.3620822Z 
+2026-02-10T14:40:02.3622168Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-02-10T14:40:02.3624331Z changes and commit them, and you can discard any commits you make in this
+2026-02-10T14:40:02.3626435Z state without impacting any branches by switching back to a branch.
+2026-02-10T14:40:02.3627588Z 
+2026-02-10T14:40:02.3628549Z If you want to create a new branch to retain commits you create, you may
+2026-02-10T14:40:02.3630476Z do so (now or later) by using -c with the switch command. Example:
+2026-02-10T14:40:02.3631539Z 
+2026-02-10T14:40:02.3631959Z   git switch -c <new-branch-name>
+2026-02-10T14:40:02.3632829Z 
+2026-02-10T14:40:02.3633246Z Or undo this operation with:
+2026-02-10T14:40:02.3634047Z 
+2026-02-10T14:40:02.3634413Z   git switch -
+2026-02-10T14:40:02.3634876Z 
+2026-02-10T14:40:02.3635657Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-02-10T14:40:02.3636932Z 
+2026-02-10T14:40:02.3638249Z HEAD is now at 8014255 Merge a3c50b58ccd16dd68e05290fad3f185bd350892e into 81549e084cdcac892f8beba0e2a38d2fe24a8610
+2026-02-10T14:40:02.3642309Z ##[endgroup]
+2026-02-10T14:40:02.3669316Z [command]/usr/bin/git log -1 --format=%H
+2026-02-10T14:40:02.3691835Z 8014255399565e0e8e6d14a99b780583d14cf23f

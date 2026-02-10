@@ -1,0 +1,3 @@
+id:63118633867 name:skills-supplychain / scorecard status:completed conclusion:success html_url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869108128/job/63118633867
+id:63118634385 name:skills-supplychain / zizmor status:completed conclusion:success html_url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869108128/job/63118634385
+id:63118643160 name:skills-supplychain / pinact status:completed conclusion:failure html_url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869108128/job/63118643160

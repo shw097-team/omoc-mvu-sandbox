@@ -1,0 +1,35 @@
+﻿2026-02-10T14:39:58.6383995Z ##[group]Run set -euo pipefail
+2026-02-10T14:39:58.6385687Z [36;1mset -euo pipefail[0m
+2026-02-10T14:39:58.6386942Z [36;1mecho "Validating SSOT structure..."[0m
+2026-02-10T14:39:58.6388297Z [36;1m[0m
+2026-02-10T14:39:58.6389243Z [36;1mREQUIRED_FILES=([0m
+2026-02-10T14:39:58.6390375Z [36;1m  "docs/blueprint.md"[0m
+2026-02-10T14:39:58.6391578Z [36;1m  "docs/runbook.md"[0m
+2026-02-10T14:39:58.6392776Z [36;1m  "docs/work_instructions.md"[0m
+2026-02-10T14:39:58.6394034Z [36;1m)[0m
+2026-02-10T14:39:58.6395157Z [36;1m[0m
+2026-02-10T14:39:58.6396305Z [36;1mfor file in "${REQUIRED_FILES[@]}"; do[0m
+2026-02-10T14:39:58.6397739Z [36;1m  if [[ ! -f "$file" ]]; then[0m
+2026-02-10T14:39:58.6399092Z [36;1m    echo "❌ Missing required file: $file"[0m
+2026-02-10T14:39:58.6400437Z [36;1m    exit 1[0m
+2026-02-10T14:39:58.6401357Z [36;1m  fi[0m
+2026-02-10T14:39:58.6402221Z [36;1m  [0m
+2026-02-10T14:39:58.6403103Z [36;1m  SIZE=$(stat -c%s "$file")[0m
+2026-02-10T14:39:58.6404451Z [36;1m  LINES=$(wc -l < "$file")[0m
+2026-02-10T14:39:58.6405805Z [36;1m  echo "✓ $file: $SIZE bytes, $LINES lines"[0m
+2026-02-10T14:39:58.6407078Z [36;1m  [0m
+2026-02-10T14:39:58.6407961Z [36;1m  # Fail if suspiciously small[0m
+2026-02-10T14:39:58.6409165Z [36;1m  if [[ $LINES -lt 10 ]]; then[0m
+2026-02-10T14:39:58.6410557Z [36;1m    echo "❌ $file appears to be empty or placeholder"[0m
+2026-02-10T14:39:58.6411973Z [36;1m    exit 1[0m
+2026-02-10T14:39:58.6412864Z [36;1m  fi[0m
+2026-02-10T14:39:58.6413674Z [36;1mdone[0m
+2026-02-10T14:39:58.6414572Z [36;1m[0m
+2026-02-10T14:39:58.6415465Z [36;1mecho "✅ All SSOT files validated"[0m
+2026-02-10T14:39:58.6451954Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:39:58.6453025Z ##[endgroup]
+2026-02-10T14:39:58.6535652Z Validating SSOT structure...
+2026-02-10T14:39:58.6574589Z ✓ docs/blueprint.md: 10829 bytes, 259 lines
+2026-02-10T14:39:58.6602558Z ✓ docs/runbook.md: 8550 bytes, 187 lines
+2026-02-10T14:39:58.6631435Z ✓ docs/work_instructions.md: 5275 bytes, 134 lines
+2026-02-10T14:39:58.6634122Z ✅ All SSOT files validated

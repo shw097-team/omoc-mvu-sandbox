@@ -1,0 +1,44 @@
+﻿2026-02-10T14:40:00.3175478Z Current runner version: '2.331.0'
+2026-02-10T14:40:00.3199375Z ##[group]Runner Image Provisioner
+2026-02-10T14:40:00.3200278Z Hosted Compute Agent
+2026-02-10T14:40:00.3200906Z Version: 20260123.484
+2026-02-10T14:40:00.3201509Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:40:00.3202289Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:40:00.3202962Z Worker ID: {8bba319a-690e-436d-ad68-edc806017e3d}
+2026-02-10T14:40:00.3203667Z Azure Region: westus
+2026-02-10T14:40:00.3204138Z ##[endgroup]
+2026-02-10T14:40:00.3205975Z ##[group]Operating System
+2026-02-10T14:40:00.3206742Z Ubuntu
+2026-02-10T14:40:00.3207160Z 24.04.3
+2026-02-10T14:40:00.3207704Z LTS
+2026-02-10T14:40:00.3208196Z ##[endgroup]
+2026-02-10T14:40:00.3208667Z ##[group]Runner Image
+2026-02-10T14:40:00.3209259Z Image: ubuntu-24.04
+2026-02-10T14:40:00.3209769Z Version: 20260201.15.1
+2026-02-10T14:40:00.3210723Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:40:00.3212365Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:40:00.3213221Z ##[endgroup]
+2026-02-10T14:40:00.3215880Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:40:00.3218099Z Actions: write
+2026-02-10T14:40:00.3218787Z ArtifactMetadata: write
+2026-02-10T14:40:00.3219296Z Attestations: write
+2026-02-10T14:40:00.3219799Z Checks: write
+2026-02-10T14:40:00.3220290Z Contents: write
+2026-02-10T14:40:00.3220806Z Deployments: write
+2026-02-10T14:40:00.3221332Z Discussions: write
+2026-02-10T14:40:00.3221820Z Issues: write
+2026-02-10T14:40:00.3222315Z Metadata: read
+2026-02-10T14:40:00.3222752Z Models: read
+2026-02-10T14:40:00.3223266Z Packages: write
+2026-02-10T14:40:00.3223738Z Pages: write
+2026-02-10T14:40:00.3224337Z PullRequests: write
+2026-02-10T14:40:00.3224909Z RepositoryProjects: write
+2026-02-10T14:40:00.3225446Z SecurityEvents: write
+2026-02-10T14:40:00.3225963Z Statuses: write
+2026-02-10T14:40:00.3226544Z ##[endgroup]
+2026-02-10T14:40:00.3228569Z Secret source: Actions
+2026-02-10T14:40:00.3229263Z Prepare workflow directory
+2026-02-10T14:40:00.3541271Z Prepare all required actions
+2026-02-10T14:40:00.3577784Z Getting action download info
+2026-02-10T14:40:00.8987703Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-02-10T14:40:01.1046851Z Complete job name: Validate SSOT Structure

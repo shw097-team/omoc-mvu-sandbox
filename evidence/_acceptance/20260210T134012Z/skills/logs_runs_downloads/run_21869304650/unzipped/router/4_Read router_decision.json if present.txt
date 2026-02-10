@@ -1,0 +1,21 @@
+﻿2026-02-10T14:40:01.3567275Z ##[group]Run if [ -f .omoc/router_decision.json ]; then
+2026-02-10T14:40:01.3568067Z [36;1mif [ -f .omoc/router_decision.json ]; then[0m
+2026-02-10T14:40:01.3568686Z [36;1m  cat .omoc/router_decision.json[0m
+2026-02-10T14:40:01.3569443Z [36;1melse[0m
+2026-02-10T14:40:01.3569951Z [36;1m  echo "NO_ROUTER_DECISION=true" > router_flag.txt[0m
+2026-02-10T14:40:01.3570562Z [36;1mfi[0m
+2026-02-10T14:40:01.3601024Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:01.3601554Z ##[endgroup]
+2026-02-10T14:40:01.3663644Z {
+2026-02-10T14:40:01.3664323Z   "rules": [
+2026-02-10T14:40:01.3664741Z     {
+2026-02-10T14:40:01.3665121Z       "match": { "branch": "main" },
+2026-02-10T14:40:01.3665711Z       "target_environment": "omoc-advanced",
+2026-02-10T14:40:01.3666357Z       "needs_upgrade_gate": true
+2026-02-10T14:40:01.3667510Z     }
+2026-02-10T14:40:01.3668129Z   ],
+2026-02-10T14:40:01.3668650Z   "default": {
+2026-02-10T14:40:01.3669298Z     "target_environment": "omoc-default",
+2026-02-10T14:40:01.3669897Z     "needs_upgrade_gate": false
+2026-02-10T14:40:01.3670428Z   }
+2026-02-10T14:40:01.3670782Z }

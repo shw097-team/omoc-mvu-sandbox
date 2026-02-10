@@ -1,0 +1,651 @@
+﻿2026-02-10T14:39:59.2605107Z Current runner version: '2.331.0'
+2026-02-10T14:39:59.2626862Z ##[group]Runner Image Provisioner
+2026-02-10T14:39:59.2627687Z Hosted Compute Agent
+2026-02-10T14:39:59.2628195Z Version: 20260123.484
+2026-02-10T14:39:59.2628740Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:39:59.2629369Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:39:59.2629979Z Worker ID: {23b4dae8-d84e-43fc-9247-8f64978dc9b6}
+2026-02-10T14:39:59.2630634Z Azure Region: westcentralus
+2026-02-10T14:39:59.2631141Z ##[endgroup]
+2026-02-10T14:39:59.2632689Z ##[group]Operating System
+2026-02-10T14:39:59.2633201Z Ubuntu
+2026-02-10T14:39:59.2633674Z 24.04.3
+2026-02-10T14:39:59.2634077Z LTS
+2026-02-10T14:39:59.2634499Z ##[endgroup]
+2026-02-10T14:39:59.2634908Z ##[group]Runner Image
+2026-02-10T14:39:59.2635456Z Image: ubuntu-24.04
+2026-02-10T14:39:59.2635923Z Version: 20260201.15.1
+2026-02-10T14:39:59.2637127Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:39:59.2638402Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:39:59.2639228Z ##[endgroup]
+2026-02-10T14:39:59.2641530Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:39:59.2643803Z Actions: write
+2026-02-10T14:39:59.2644345Z ArtifactMetadata: write
+2026-02-10T14:39:59.2644845Z Attestations: write
+2026-02-10T14:39:59.2645281Z Checks: write
+2026-02-10T14:39:59.2645806Z Contents: write
+2026-02-10T14:39:59.2646259Z Deployments: write
+2026-02-10T14:39:59.2646963Z Discussions: write
+2026-02-10T14:39:59.2647667Z Issues: write
+2026-02-10T14:39:59.2648089Z Metadata: read
+2026-02-10T14:39:59.2648538Z Models: read
+2026-02-10T14:39:59.2648972Z Packages: write
+2026-02-10T14:39:59.2649439Z Pages: write
+2026-02-10T14:39:59.2650002Z PullRequests: write
+2026-02-10T14:39:59.2650478Z RepositoryProjects: write
+2026-02-10T14:39:59.2651006Z SecurityEvents: write
+2026-02-10T14:39:59.2651458Z Statuses: write
+2026-02-10T14:39:59.2651939Z ##[endgroup]
+2026-02-10T14:39:59.2653912Z Secret source: Actions
+2026-02-10T14:39:59.2654540Z Prepare workflow directory
+2026-02-10T14:39:59.2955874Z Prepare all required actions
+2026-02-10T14:39:59.2993446Z Getting action download info
+2026-02-10T14:39:59.7320695Z Download action repository 'actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2026-02-10T14:39:59.8877473Z Complete job name: skills-supplychain / pinact
+2026-02-10T14:39:59.9478485Z ##[group]Run actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+2026-02-10T14:39:59.9479580Z with:
+2026-02-10T14:39:59.9480176Z   repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:39:59.9481139Z   token: ***
+2026-02-10T14:39:59.9481629Z   ssh-strict: true
+2026-02-10T14:39:59.9482122Z   persist-credentials: true
+2026-02-10T14:39:59.9482736Z   clean: true
+2026-02-10T14:39:59.9483245Z   sparse-checkout-cone-mode: true
+2026-02-10T14:39:59.9483814Z   fetch-depth: 1
+2026-02-10T14:39:59.9484331Z   fetch-tags: false
+2026-02-10T14:39:59.9484827Z   lfs: false
+2026-02-10T14:39:59.9485325Z   submodules: false
+2026-02-10T14:39:59.9485844Z   set-safe-directory: true
+2026-02-10T14:39:59.9486795Z ##[endgroup]
+2026-02-10T14:40:00.0312875Z Syncing repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.0315007Z ##[group]Getting Git version info
+2026-02-10T14:40:00.0315989Z Working directory is '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:00.0317654Z [command]/usr/bin/git version
+2026-02-10T14:40:00.0360819Z git version 2.52.0
+2026-02-10T14:40:00.0385480Z ##[endgroup]
+2026-02-10T14:40:00.0397764Z Temporarily overriding HOME='/home/runner/work/_temp/833c40e3-f631-440d-a44f-25fe952e5c7a' before making global git config changes
+2026-02-10T14:40:00.0399354Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:00.0400705Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:00.0433796Z Deleting the contents of '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:00.0436999Z ##[group]Initializing the repository
+2026-02-10T14:40:00.0439817Z [command]/usr/bin/git init /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:00.0545941Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-02-10T14:40:00.0547732Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-02-10T14:40:00.0548796Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-02-10T14:40:00.0550343Z hint: call:
+2026-02-10T14:40:00.0551227Z hint:
+2026-02-10T14:40:00.0551927Z hint: 	git config --global init.defaultBranch <name>
+2026-02-10T14:40:00.0552611Z hint:
+2026-02-10T14:40:00.0553534Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-02-10T14:40:00.0554589Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-02-10T14:40:00.0555370Z hint:
+2026-02-10T14:40:00.0555881Z hint: 	git branch -m <name>
+2026-02-10T14:40:00.0557004Z hint:
+2026-02-10T14:40:00.0557791Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-02-10T14:40:00.0559024Z Initialized empty Git repository in /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox/.git/
+2026-02-10T14:40:00.0561054Z [command]/usr/bin/git remote add origin https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.0587728Z ##[endgroup]
+2026-02-10T14:40:00.0588607Z ##[group]Disabling automatic garbage collection
+2026-02-10T14:40:00.0589704Z [command]/usr/bin/git config --local gc.auto 0
+2026-02-10T14:40:00.0610651Z ##[endgroup]
+2026-02-10T14:40:00.0611518Z ##[group]Setting up auth
+2026-02-10T14:40:00.0615177Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:00.0635892Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:00.0920821Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:00.0941267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:00.1108072Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-02-10T14:40:00.1133901Z ##[endgroup]
+2026-02-10T14:40:00.1134791Z ##[group]Fetching the repository
+2026-02-10T14:40:00.1141961Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +8014255399565e0e8e6d14a99b780583d14cf23f:refs/remotes/pull/23/merge
+2026-02-10T14:40:00.5522455Z remote: Enumerating objects: 324, done.        
+2026-02-10T14:40:00.5523990Z remote: Counting objects:   0% (1/324)        
+2026-02-10T14:40:00.5525329Z remote: Counting objects:   1% (4/324)        
+2026-02-10T14:40:00.5526274Z remote: Counting objects:   2% (7/324)        
+2026-02-10T14:40:00.5527410Z remote: Counting objects:   3% (10/324)        
+2026-02-10T14:40:00.5528364Z remote: Counting objects:   4% (13/324)        
+2026-02-10T14:40:00.5529309Z remote: Counting objects:   5% (17/324)        
+2026-02-10T14:40:00.5530350Z remote: Counting objects:   6% (20/324)        
+2026-02-10T14:40:00.5531279Z remote: Counting objects:   7% (23/324)        
+2026-02-10T14:40:00.5532282Z remote: Counting objects:   8% (26/324)        
+2026-02-10T14:40:00.5533237Z remote: Counting objects:   9% (30/324)        
+2026-02-10T14:40:00.5534145Z remote: Counting objects:  10% (33/324)        
+2026-02-10T14:40:00.5535162Z remote: Counting objects:  11% (36/324)        
+2026-02-10T14:40:00.5536074Z remote: Counting objects:  12% (39/324)        
+2026-02-10T14:40:00.5537094Z remote: Counting objects:  13% (43/324)        
+2026-02-10T14:40:00.5547429Z remote: Counting objects:  14% (46/324)        
+2026-02-10T14:40:00.5548868Z remote: Counting objects:  15% (49/324)        
+2026-02-10T14:40:00.5648246Z remote: Counting objects:  16% (52/324)        
+2026-02-10T14:40:00.5649564Z remote: Counting objects:  17% (56/324)        
+2026-02-10T14:40:00.5650605Z remote: Counting objects:  18% (59/324)        
+2026-02-10T14:40:00.5651620Z remote: Counting objects:  19% (62/324)        
+2026-02-10T14:40:00.5652654Z remote: Counting objects:  20% (65/324)        
+2026-02-10T14:40:00.5653666Z remote: Counting objects:  21% (69/324)        
+2026-02-10T14:40:00.5654653Z remote: Counting objects:  22% (72/324)        
+2026-02-10T14:40:00.5655641Z remote: Counting objects:  23% (75/324)        
+2026-02-10T14:40:00.5656719Z remote: Counting objects:  24% (78/324)        
+2026-02-10T14:40:00.5657711Z remote: Counting objects:  25% (81/324)        
+2026-02-10T14:40:00.5658733Z remote: Counting objects:  26% (85/324)        
+2026-02-10T14:40:00.5659748Z remote: Counting objects:  27% (88/324)        
+2026-02-10T14:40:00.5660825Z remote: Counting objects:  28% (91/324)        
+2026-02-10T14:40:00.5661892Z remote: Counting objects:  29% (94/324)        
+2026-02-10T14:40:00.5662905Z remote: Counting objects:  30% (98/324)        
+2026-02-10T14:40:00.5663902Z remote: Counting objects:  31% (101/324)        
+2026-02-10T14:40:00.5664895Z remote: Counting objects:  32% (104/324)        
+2026-02-10T14:40:00.5665874Z remote: Counting objects:  33% (107/324)        
+2026-02-10T14:40:00.5666924Z remote: Counting objects:  34% (111/324)        
+2026-02-10T14:40:00.5667916Z remote: Counting objects:  35% (114/324)        
+2026-02-10T14:40:00.5668878Z remote: Counting objects:  36% (117/324)        
+2026-02-10T14:40:00.5669829Z remote: Counting objects:  37% (120/324)        
+2026-02-10T14:40:00.5670781Z remote: Counting objects:  38% (124/324)        
+2026-02-10T14:40:00.5671741Z remote: Counting objects:  39% (127/324)        
+2026-02-10T14:40:00.5672689Z remote: Counting objects:  40% (130/324)        
+2026-02-10T14:40:00.5673646Z remote: Counting objects:  41% (133/324)        
+2026-02-10T14:40:00.5674594Z remote: Counting objects:  42% (137/324)        
+2026-02-10T14:40:00.5675550Z remote: Counting objects:  43% (140/324)        
+2026-02-10T14:40:00.5676467Z remote: Counting objects:  44% (143/324)        
+2026-02-10T14:40:00.5677441Z remote: Counting objects:  45% (146/324)        
+2026-02-10T14:40:00.5678625Z remote: Counting objects:  46% (150/324)        
+2026-02-10T14:40:00.5679555Z remote: Counting objects:  47% (153/324)        
+2026-02-10T14:40:00.5680662Z remote: Counting objects:  48% (156/324)        
+2026-02-10T14:40:00.5681601Z remote: Counting objects:  49% (159/324)        
+2026-02-10T14:40:00.5953636Z remote: Counting objects:  50% (162/324)        
+2026-02-10T14:40:00.5955176Z remote: Counting objects:  51% (166/324)        
+2026-02-10T14:40:00.5957240Z remote: Counting objects:  52% (169/324)        
+2026-02-10T14:40:00.5958256Z remote: Counting objects:  53% (172/324)        
+2026-02-10T14:40:00.5959250Z remote: Counting objects:  54% (175/324)        
+2026-02-10T14:40:00.5960179Z remote: Counting objects:  55% (179/324)        
+2026-02-10T14:40:00.5961092Z remote: Counting objects:  56% (182/324)        
+2026-02-10T14:40:00.5962023Z remote: Counting objects:  57% (185/324)        
+2026-02-10T14:40:00.5962953Z remote: Counting objects:  58% (188/324)        
+2026-02-10T14:40:00.5963898Z remote: Counting objects:  59% (192/324)        
+2026-02-10T14:40:00.5964812Z remote: Counting objects:  60% (195/324)        
+2026-02-10T14:40:00.5965729Z remote: Counting objects:  61% (198/324)        
+2026-02-10T14:40:00.5966875Z remote: Counting objects:  62% (201/324)        
+2026-02-10T14:40:00.5967778Z remote: Counting objects:  63% (205/324)        
+2026-02-10T14:40:00.5968702Z remote: Counting objects:  64% (208/324)        
+2026-02-10T14:40:00.5969622Z remote: Counting objects:  65% (211/324)        
+2026-02-10T14:40:00.5970529Z remote: Counting objects:  66% (214/324)        
+2026-02-10T14:40:00.5971727Z remote: Counting objects:  67% (218/324)        
+2026-02-10T14:40:00.5972624Z remote: Counting objects:  68% (221/324)        
+2026-02-10T14:40:00.5973700Z remote: Counting objects:  69% (224/324)        
+2026-02-10T14:40:00.5974609Z remote: Counting objects:  70% (227/324)        
+2026-02-10T14:40:00.5975496Z remote: Counting objects:  71% (231/324)        
+2026-02-10T14:40:00.5976400Z remote: Counting objects:  72% (234/324)        
+2026-02-10T14:40:00.5977650Z remote: Counting objects:  73% (237/324)        
+2026-02-10T14:40:00.5978546Z remote: Counting objects:  74% (240/324)        
+2026-02-10T14:40:00.5979428Z remote: Counting objects:  75% (243/324)        
+2026-02-10T14:40:00.5980343Z remote: Counting objects:  76% (247/324)        
+2026-02-10T14:40:00.5981331Z remote: Counting objects:  77% (250/324)        
+2026-02-10T14:40:00.5982227Z remote: Counting objects:  78% (253/324)        
+2026-02-10T14:40:00.5983121Z remote: Counting objects:  79% (256/324)        
+2026-02-10T14:40:00.5984037Z remote: Counting objects:  80% (260/324)        
+2026-02-10T14:40:00.5985218Z remote: Counting objects:  81% (263/324)        
+2026-02-10T14:40:00.5986673Z remote: Counting objects:  82% (266/324)        
+2026-02-10T14:40:00.5987866Z remote: Counting objects:  83% (269/324)        
+2026-02-10T14:40:00.5989006Z remote: Counting objects:  84% (273/324)        
+2026-02-10T14:40:00.5990313Z remote: Counting objects:  85% (276/324)        
+2026-02-10T14:40:00.5991650Z remote: Counting objects:  86% (279/324)        
+2026-02-10T14:40:00.5992543Z remote: Counting objects:  87% (282/324)        
+2026-02-10T14:40:00.5993427Z remote: Counting objects:  88% (286/324)        
+2026-02-10T14:40:00.5994306Z remote: Counting objects:  89% (289/324)        
+2026-02-10T14:40:00.5995178Z remote: Counting objects:  90% (292/324)        
+2026-02-10T14:40:00.5996051Z remote: Counting objects:  91% (295/324)        
+2026-02-10T14:40:00.5997019Z remote: Counting objects:  92% (299/324)        
+2026-02-10T14:40:00.5997916Z remote: Counting objects:  93% (302/324)        
+2026-02-10T14:40:00.5998766Z remote: Counting objects:  94% (305/324)        
+2026-02-10T14:40:00.5999629Z remote: Counting objects:  95% (308/324)        
+2026-02-10T14:40:00.6000483Z remote: Counting objects:  96% (312/324)        
+2026-02-10T14:40:00.6001362Z remote: Counting objects:  97% (315/324)        
+2026-02-10T14:40:00.6002445Z remote: Counting objects:  98% (318/324)        
+2026-02-10T14:40:00.6003316Z remote: Counting objects:  99% (321/324)        
+2026-02-10T14:40:00.6004186Z remote: Counting objects: 100% (324/324)        
+2026-02-10T14:40:00.6005122Z remote: Counting objects: 100% (324/324), done.        
+2026-02-10T14:40:00.6006077Z remote: Compressing objects:   0% (1/224)        
+2026-02-10T14:40:00.6007213Z remote: Compressing objects:   1% (3/224)        
+2026-02-10T14:40:00.6008122Z remote: Compressing objects:   2% (5/224)        
+2026-02-10T14:40:00.6009016Z remote: Compressing objects:   3% (7/224)        
+2026-02-10T14:40:00.6009927Z remote: Compressing objects:   4% (9/224)        
+2026-02-10T14:40:00.6010841Z remote: Compressing objects:   5% (12/224)        
+2026-02-10T14:40:00.6011766Z remote: Compressing objects:   6% (14/224)        
+2026-02-10T14:40:00.6012702Z remote: Compressing objects:   7% (16/224)        
+2026-02-10T14:40:00.6013623Z remote: Compressing objects:   8% (18/224)        
+2026-02-10T14:40:00.6014552Z remote: Compressing objects:   9% (21/224)        
+2026-02-10T14:40:00.6015466Z remote: Compressing objects:  10% (23/224)        
+2026-02-10T14:40:00.6016387Z remote: Compressing objects:  11% (25/224)        
+2026-02-10T14:40:00.6017381Z remote: Compressing objects:  12% (27/224)        
+2026-02-10T14:40:00.6018301Z remote: Compressing objects:  13% (30/224)        
+2026-02-10T14:40:00.6019214Z remote: Compressing objects:  14% (32/224)        
+2026-02-10T14:40:00.6020128Z remote: Compressing objects:  15% (34/224)        
+2026-02-10T14:40:00.6021053Z remote: Compressing objects:  16% (36/224)        
+2026-02-10T14:40:00.6022066Z remote: Compressing objects:  17% (39/224)        
+2026-02-10T14:40:00.6023011Z remote: Compressing objects:  18% (41/224)        
+2026-02-10T14:40:00.6023919Z remote: Compressing objects:  19% (43/224)        
+2026-02-10T14:40:00.6024819Z remote: Compressing objects:  20% (45/224)        
+2026-02-10T14:40:00.6025738Z remote: Compressing objects:  21% (48/224)        
+2026-02-10T14:40:00.6026696Z remote: Compressing objects:  22% (50/224)        
+2026-02-10T14:40:00.6027607Z remote: Compressing objects:  23% (52/224)        
+2026-02-10T14:40:00.6028507Z remote: Compressing objects:  24% (54/224)        
+2026-02-10T14:40:00.6029407Z remote: Compressing objects:  25% (56/224)        
+2026-02-10T14:40:00.6030296Z remote: Compressing objects:  26% (59/224)        
+2026-02-10T14:40:00.6031195Z remote: Compressing objects:  27% (61/224)        
+2026-02-10T14:40:00.6032089Z remote: Compressing objects:  28% (63/224)        
+2026-02-10T14:40:00.6032990Z remote: Compressing objects:  29% (65/224)        
+2026-02-10T14:40:00.6033894Z remote: Compressing objects:  30% (68/224)        
+2026-02-10T14:40:00.6034784Z remote: Compressing objects:  31% (70/224)        
+2026-02-10T14:40:00.6035670Z remote: Compressing objects:  32% (72/224)        
+2026-02-10T14:40:00.6036607Z remote: Compressing objects:  33% (74/224)        
+2026-02-10T14:40:00.6037503Z remote: Compressing objects:  34% (77/224)        
+2026-02-10T14:40:00.6038409Z remote: Compressing objects:  35% (79/224)        
+2026-02-10T14:40:00.6039286Z remote: Compressing objects:  36% (81/224)        
+2026-02-10T14:40:00.6040191Z remote: Compressing objects:  37% (83/224)        
+2026-02-10T14:40:00.6041083Z remote: Compressing objects:  38% (86/224)        
+2026-02-10T14:40:00.6041971Z remote: Compressing objects:  39% (88/224)        
+2026-02-10T14:40:00.6042850Z remote: Compressing objects:  40% (90/224)        
+2026-02-10T14:40:00.6043743Z remote: Compressing objects:  41% (92/224)        
+2026-02-10T14:40:00.6044630Z remote: Compressing objects:  42% (95/224)        
+2026-02-10T14:40:00.6045527Z remote: Compressing objects:  43% (97/224)        
+2026-02-10T14:40:00.6046414Z remote: Compressing objects:  44% (99/224)        
+2026-02-10T14:40:00.6047356Z remote: Compressing objects:  45% (101/224)        
+2026-02-10T14:40:00.6048257Z remote: Compressing objects:  46% (104/224)        
+2026-02-10T14:40:00.6049152Z remote: Compressing objects:  47% (106/224)        
+2026-02-10T14:40:00.6050147Z remote: Compressing objects:  48% (108/224)        
+2026-02-10T14:40:00.6051055Z remote: Compressing objects:  49% (110/224)        
+2026-02-10T14:40:00.6052033Z remote: Compressing objects:  50% (112/224)        
+2026-02-10T14:40:00.6052939Z remote: Compressing objects:  51% (115/224)        
+2026-02-10T14:40:00.6053839Z remote: Compressing objects:  52% (117/224)        
+2026-02-10T14:40:00.6054748Z remote: Compressing objects:  53% (119/224)        
+2026-02-10T14:40:00.6055667Z remote: Compressing objects:  54% (121/224)        
+2026-02-10T14:40:00.6056743Z remote: Compressing objects:  55% (124/224)        
+2026-02-10T14:40:00.6057664Z remote: Compressing objects:  56% (126/224)        
+2026-02-10T14:40:00.6058590Z remote: Compressing objects:  57% (128/224)        
+2026-02-10T14:40:00.6059511Z remote: Compressing objects:  58% (130/224)        
+2026-02-10T14:40:00.6060417Z remote: Compressing objects:  59% (133/224)        
+2026-02-10T14:40:00.6061350Z remote: Compressing objects:  60% (135/224)        
+2026-02-10T14:40:00.6062262Z remote: Compressing objects:  61% (137/224)        
+2026-02-10T14:40:00.6063189Z remote: Compressing objects:  62% (139/224)        
+2026-02-10T14:40:00.6064110Z remote: Compressing objects:  63% (142/224)        
+2026-02-10T14:40:00.6065029Z remote: Compressing objects:  64% (144/224)        
+2026-02-10T14:40:00.6065956Z remote: Compressing objects:  65% (146/224)        
+2026-02-10T14:40:00.6066944Z remote: Compressing objects:  66% (148/224)        
+2026-02-10T14:40:00.6067867Z remote: Compressing objects:  67% (151/224)        
+2026-02-10T14:40:00.6068896Z remote: Compressing objects:  68% (153/224)        
+2026-02-10T14:40:00.6069823Z remote: Compressing objects:  69% (155/224)        
+2026-02-10T14:40:00.6070746Z remote: Compressing objects:  70% (157/224)        
+2026-02-10T14:40:00.6071663Z remote: Compressing objects:  71% (160/224)        
+2026-02-10T14:40:00.6072581Z remote: Compressing objects:  72% (162/224)        
+2026-02-10T14:40:00.6073524Z remote: Compressing objects:  73% (164/224)        
+2026-02-10T14:40:00.6074453Z remote: Compressing objects:  74% (166/224)        
+2026-02-10T14:40:00.6075371Z remote: Compressing objects:  75% (168/224)        
+2026-02-10T14:40:00.6076291Z remote: Compressing objects:  76% (171/224)        
+2026-02-10T14:40:00.6077380Z remote: Compressing objects:  77% (173/224)        
+2026-02-10T14:40:00.6078304Z remote: Compressing objects:  78% (175/224)        
+2026-02-10T14:40:00.6079203Z remote: Compressing objects:  79% (177/224)        
+2026-02-10T14:40:00.6080102Z remote: Compressing objects:  80% (180/224)        
+2026-02-10T14:40:00.6081011Z remote: Compressing objects:  81% (182/224)        
+2026-02-10T14:40:00.6081933Z remote: Compressing objects:  82% (184/224)        
+2026-02-10T14:40:00.6082851Z remote: Compressing objects:  83% (186/224)        
+2026-02-10T14:40:00.6083766Z remote: Compressing objects:  84% (189/224)        
+2026-02-10T14:40:00.6084676Z remote: Compressing objects:  85% (191/224)        
+2026-02-10T14:40:00.6085588Z remote: Compressing objects:  86% (193/224)        
+2026-02-10T14:40:00.6086550Z remote: Compressing objects:  87% (195/224)        
+2026-02-10T14:40:00.6087462Z remote: Compressing objects:  88% (198/224)        
+2026-02-10T14:40:00.6088378Z remote: Compressing objects:  89% (200/224)        
+2026-02-10T14:40:00.6089313Z remote: Compressing objects:  90% (202/224)        
+2026-02-10T14:40:00.6090250Z remote: Compressing objects:  91% (204/224)        
+2026-02-10T14:40:00.6091152Z remote: Compressing objects:  92% (207/224)        
+2026-02-10T14:40:00.6092081Z remote: Compressing objects:  93% (209/224)        
+2026-02-10T14:40:00.6092982Z remote: Compressing objects:  94% (211/224)        
+2026-02-10T14:40:00.6093891Z remote: Compressing objects:  95% (213/224)        
+2026-02-10T14:40:00.6094783Z remote: Compressing objects:  96% (216/224)        
+2026-02-10T14:40:00.6095685Z remote: Compressing objects:  97% (218/224)        
+2026-02-10T14:40:00.6096742Z remote: Compressing objects:  98% (220/224)        
+2026-02-10T14:40:00.6097643Z remote: Compressing objects:  99% (222/224)        
+2026-02-10T14:40:00.6098549Z remote: Compressing objects: 100% (224/224)        
+2026-02-10T14:40:00.6099534Z remote: Compressing objects: 100% (224/224), done.        
+2026-02-10T14:40:00.6100477Z Receiving objects:   0% (1/324)
+2026-02-10T14:40:00.6101104Z Receiving objects:   1% (4/324)
+2026-02-10T14:40:00.6101722Z Receiving objects:   2% (7/324)
+2026-02-10T14:40:00.6102335Z Receiving objects:   3% (10/324)
+2026-02-10T14:40:00.6102971Z Receiving objects:   4% (13/324)
+2026-02-10T14:40:00.6387505Z Receiving objects:   5% (17/324)
+2026-02-10T14:40:00.6388712Z Receiving objects:   6% (20/324)
+2026-02-10T14:40:00.6389743Z Receiving objects:   7% (23/324)
+2026-02-10T14:40:00.6390414Z Receiving objects:   8% (26/324)
+2026-02-10T14:40:00.6391494Z Receiving objects:   9% (30/324)
+2026-02-10T14:40:00.6392276Z Receiving objects:  10% (33/324)
+2026-02-10T14:40:00.7277265Z Receiving objects:  11% (36/324)
+2026-02-10T14:40:00.7278581Z Receiving objects:  12% (39/324)
+2026-02-10T14:40:00.7280135Z Receiving objects:  13% (43/324)
+2026-02-10T14:40:00.7281049Z Receiving objects:  14% (46/324)
+2026-02-10T14:40:00.7281996Z Receiving objects:  15% (49/324)
+2026-02-10T14:40:00.7283356Z Receiving objects:  16% (52/324)
+2026-02-10T14:40:00.7284447Z Receiving objects:  17% (56/324)
+2026-02-10T14:40:00.7693136Z Receiving objects:  18% (59/324)
+2026-02-10T14:40:00.7694280Z Receiving objects:  19% (62/324)
+2026-02-10T14:40:00.7695299Z Receiving objects:  20% (65/324)
+2026-02-10T14:40:00.7696379Z Receiving objects:  21% (69/324)
+2026-02-10T14:40:00.7697904Z Receiving objects:  22% (72/324)
+2026-02-10T14:40:00.7698582Z Receiving objects:  23% (75/324)
+2026-02-10T14:40:00.7699223Z Receiving objects:  24% (78/324)
+2026-02-10T14:40:00.7699862Z Receiving objects:  25% (81/324)
+2026-02-10T14:40:00.7700510Z Receiving objects:  26% (85/324)
+2026-02-10T14:40:00.7703282Z Receiving objects:  27% (88/324)
+2026-02-10T14:40:00.7704364Z Receiving objects:  28% (91/324)
+2026-02-10T14:40:00.7705526Z Receiving objects:  29% (94/324)
+2026-02-10T14:40:00.7706757Z Receiving objects:  30% (98/324)
+2026-02-10T14:40:00.7707812Z Receiving objects:  31% (101/324)
+2026-02-10T14:40:00.7708881Z Receiving objects:  32% (104/324)
+2026-02-10T14:40:00.7709878Z Receiving objects:  33% (107/324)
+2026-02-10T14:40:00.7710769Z Receiving objects:  34% (111/324)
+2026-02-10T14:40:00.7712056Z Receiving objects:  35% (114/324)
+2026-02-10T14:40:00.7713308Z Receiving objects:  36% (117/324)
+2026-02-10T14:40:00.7714607Z Receiving objects:  37% (120/324)
+2026-02-10T14:40:00.7715749Z Receiving objects:  38% (124/324)
+2026-02-10T14:40:00.7716950Z Receiving objects:  39% (127/324)
+2026-02-10T14:40:00.7718014Z Receiving objects:  40% (130/324)
+2026-02-10T14:40:00.7719096Z Receiving objects:  41% (133/324)
+2026-02-10T14:40:00.7720162Z Receiving objects:  42% (137/324)
+2026-02-10T14:40:00.7721205Z Receiving objects:  43% (140/324)
+2026-02-10T14:40:00.7722268Z Receiving objects:  44% (143/324)
+2026-02-10T14:40:00.7723472Z Receiving objects:  45% (146/324)
+2026-02-10T14:40:00.7724550Z Receiving objects:  46% (150/324)
+2026-02-10T14:40:00.7725582Z Receiving objects:  47% (153/324)
+2026-02-10T14:40:00.7726301Z Receiving objects:  48% (156/324)
+2026-02-10T14:40:00.7727143Z Receiving objects:  49% (159/324)
+2026-02-10T14:40:00.7727771Z Receiving objects:  50% (162/324)
+2026-02-10T14:40:00.7728403Z Receiving objects:  51% (166/324)
+2026-02-10T14:40:00.7729031Z Receiving objects:  52% (169/324)
+2026-02-10T14:40:00.7729661Z Receiving objects:  53% (172/324)
+2026-02-10T14:40:00.7730308Z Receiving objects:  54% (175/324)
+2026-02-10T14:40:00.7730942Z Receiving objects:  55% (179/324)
+2026-02-10T14:40:00.7731561Z Receiving objects:  56% (182/324)
+2026-02-10T14:40:00.7732194Z Receiving objects:  57% (185/324)
+2026-02-10T14:40:00.7732827Z Receiving objects:  58% (188/324)
+2026-02-10T14:40:00.7733618Z Receiving objects:  59% (192/324)
+2026-02-10T14:40:00.7734596Z Receiving objects:  60% (195/324)
+2026-02-10T14:40:00.7735839Z Receiving objects:  61% (198/324)
+2026-02-10T14:40:00.7737031Z Receiving objects:  62% (201/324)
+2026-02-10T14:40:00.7737777Z Receiving objects:  63% (205/324)
+2026-02-10T14:40:00.7738415Z Receiving objects:  64% (208/324)
+2026-02-10T14:40:00.7739074Z Receiving objects:  65% (211/324)
+2026-02-10T14:40:00.7739708Z Receiving objects:  66% (214/324)
+2026-02-10T14:40:00.7740920Z remote: Total 324 (delta 76), reused 293 (delta 60), pack-reused 0 (from 0)        
+2026-02-10T14:40:00.7742772Z Receiving objects:  67% (218/324)
+2026-02-10T14:40:00.7743657Z Receiving objects:  68% (221/324)
+2026-02-10T14:40:00.7744657Z Receiving objects:  69% (224/324)
+2026-02-10T14:40:00.7745669Z Receiving objects:  70% (227/324)
+2026-02-10T14:40:00.7746729Z Receiving objects:  71% (231/324)
+2026-02-10T14:40:00.7747641Z Receiving objects:  72% (234/324)
+2026-02-10T14:40:00.7748276Z Receiving objects:  73% (237/324)
+2026-02-10T14:40:00.7748937Z Receiving objects:  74% (240/324)
+2026-02-10T14:40:00.7749579Z Receiving objects:  75% (243/324)
+2026-02-10T14:40:00.7750196Z Receiving objects:  76% (247/324)
+2026-02-10T14:40:00.7750812Z Receiving objects:  77% (250/324)
+2026-02-10T14:40:00.7751428Z Receiving objects:  78% (253/324)
+2026-02-10T14:40:00.7752049Z Receiving objects:  79% (256/324)
+2026-02-10T14:40:00.7752657Z Receiving objects:  80% (260/324)
+2026-02-10T14:40:00.7753278Z Receiving objects:  81% (263/324)
+2026-02-10T14:40:00.7753900Z Receiving objects:  82% (266/324)
+2026-02-10T14:40:00.7754515Z Receiving objects:  83% (269/324)
+2026-02-10T14:40:00.7755142Z Receiving objects:  84% (273/324)
+2026-02-10T14:40:00.7755923Z Receiving objects:  85% (276/324)
+2026-02-10T14:40:00.7756700Z Receiving objects:  86% (279/324)
+2026-02-10T14:40:00.7757333Z Receiving objects:  87% (282/324)
+2026-02-10T14:40:00.7757968Z Receiving objects:  88% (286/324)
+2026-02-10T14:40:00.7780139Z Receiving objects:  89% (289/324)
+2026-02-10T14:40:00.7780952Z Receiving objects:  90% (292/324)
+2026-02-10T14:40:00.7781903Z Receiving objects:  91% (295/324)
+2026-02-10T14:40:00.7782953Z Receiving objects:  92% (299/324)
+2026-02-10T14:40:00.7783964Z Receiving objects:  93% (302/324)
+2026-02-10T14:40:00.7785111Z Receiving objects:  94% (305/324)
+2026-02-10T14:40:00.7786131Z Receiving objects:  95% (308/324)
+2026-02-10T14:40:00.7787216Z Receiving objects:  96% (312/324)
+2026-02-10T14:40:00.7788157Z Receiving objects:  97% (315/324)
+2026-02-10T14:40:00.7789167Z Receiving objects:  98% (318/324)
+2026-02-10T14:40:00.7790229Z Receiving objects:  99% (321/324)
+2026-02-10T14:40:00.7791181Z Receiving objects: 100% (324/324)
+2026-02-10T14:40:00.7792433Z Receiving objects: 100% (324/324), 573.70 KiB | 3.10 MiB/s, done.
+2026-02-10T14:40:00.7795039Z Resolving deltas:   0% (0/76)
+2026-02-10T14:40:00.7805979Z Resolving deltas:   1% (1/76)
+2026-02-10T14:40:00.7807469Z Resolving deltas:   2% (2/76)
+2026-02-10T14:40:00.7809390Z Resolving deltas:   3% (3/76)
+2026-02-10T14:40:00.7810465Z Resolving deltas:   5% (4/76)
+2026-02-10T14:40:00.7811533Z Resolving deltas:   6% (5/76)
+2026-02-10T14:40:00.7812641Z Resolving deltas:   7% (6/76)
+2026-02-10T14:40:00.7813679Z Resolving deltas:   9% (7/76)
+2026-02-10T14:40:00.7814766Z Resolving deltas:  10% (8/76)
+2026-02-10T14:40:00.7815874Z Resolving deltas:  11% (9/76)
+2026-02-10T14:40:00.7817153Z Resolving deltas:  13% (10/76)
+2026-02-10T14:40:00.7822587Z Resolving deltas:  14% (11/76)
+2026-02-10T14:40:00.7828115Z Resolving deltas:  15% (12/76)
+2026-02-10T14:40:00.7829175Z Resolving deltas:  17% (13/76)
+2026-02-10T14:40:00.7829899Z Resolving deltas:  18% (14/76)
+2026-02-10T14:40:00.7830504Z Resolving deltas:  19% (15/76)
+2026-02-10T14:40:00.7831126Z Resolving deltas:  21% (16/76)
+2026-02-10T14:40:00.7831719Z Resolving deltas:  22% (17/76)
+2026-02-10T14:40:00.7832309Z Resolving deltas:  23% (18/76)
+2026-02-10T14:40:00.7832893Z Resolving deltas:  25% (19/76)
+2026-02-10T14:40:00.7833480Z Resolving deltas:  26% (20/76)
+2026-02-10T14:40:00.7834070Z Resolving deltas:  27% (21/76)
+2026-02-10T14:40:00.7834662Z Resolving deltas:  28% (22/76)
+2026-02-10T14:40:00.7835399Z Resolving deltas:  30% (23/76)
+2026-02-10T14:40:00.7835987Z Resolving deltas:  31% (24/76)
+2026-02-10T14:40:00.7836786Z Resolving deltas:  32% (25/76)
+2026-02-10T14:40:00.7837379Z Resolving deltas:  34% (26/76)
+2026-02-10T14:40:00.7837972Z Resolving deltas:  35% (27/76)
+2026-02-10T14:40:00.7838549Z Resolving deltas:  36% (28/76)
+2026-02-10T14:40:00.7839148Z Resolving deltas:  38% (29/76)
+2026-02-10T14:40:00.7839731Z Resolving deltas:  39% (30/76)
+2026-02-10T14:40:00.7840316Z Resolving deltas:  40% (31/76)
+2026-02-10T14:40:00.7840892Z Resolving deltas:  42% (32/76)
+2026-02-10T14:40:00.7841493Z Resolving deltas:  43% (33/76)
+2026-02-10T14:40:00.7842101Z Resolving deltas:  44% (34/76)
+2026-02-10T14:40:00.7842688Z Resolving deltas:  46% (35/76)
+2026-02-10T14:40:00.7843282Z Resolving deltas:  47% (36/76)
+2026-02-10T14:40:00.7843866Z Resolving deltas:  48% (37/76)
+2026-02-10T14:40:00.7844453Z Resolving deltas:  50% (38/76)
+2026-02-10T14:40:00.7845034Z Resolving deltas:  51% (39/76)
+2026-02-10T14:40:00.7845633Z Resolving deltas:  52% (40/76)
+2026-02-10T14:40:00.7846210Z Resolving deltas:  53% (41/76)
+2026-02-10T14:40:00.7846881Z Resolving deltas:  55% (42/76)
+2026-02-10T14:40:00.7847466Z Resolving deltas:  56% (43/76)
+2026-02-10T14:40:00.7848057Z Resolving deltas:  57% (44/76)
+2026-02-10T14:40:00.7848632Z Resolving deltas:  59% (45/76)
+2026-02-10T14:40:00.7849208Z Resolving deltas:  60% (46/76)
+2026-02-10T14:40:00.7849788Z Resolving deltas:  61% (47/76)
+2026-02-10T14:40:00.7851315Z Resolving deltas:  63% (48/76)
+2026-02-10T14:40:00.7852374Z Resolving deltas:  64% (49/76)
+2026-02-10T14:40:00.7853531Z Resolving deltas:  65% (50/76)
+2026-02-10T14:40:00.7854739Z Resolving deltas:  67% (51/76)
+2026-02-10T14:40:00.7855977Z Resolving deltas:  68% (52/76)
+2026-02-10T14:40:00.7857242Z Resolving deltas:  69% (53/76)
+2026-02-10T14:40:00.7858319Z Resolving deltas:  71% (54/76)
+2026-02-10T14:40:00.7859308Z Resolving deltas:  72% (55/76)
+2026-02-10T14:40:00.7860405Z Resolving deltas:  73% (56/76)
+2026-02-10T14:40:00.7861520Z Resolving deltas:  75% (57/76)
+2026-02-10T14:40:00.7862629Z Resolving deltas:  76% (58/76)
+2026-02-10T14:40:00.7863721Z Resolving deltas:  77% (59/76)
+2026-02-10T14:40:00.7864824Z Resolving deltas:  78% (60/76)
+2026-02-10T14:40:00.7865954Z Resolving deltas:  80% (61/76)
+2026-02-10T14:40:00.7868835Z Resolving deltas:  81% (62/76)
+2026-02-10T14:40:00.7870196Z Resolving deltas:  82% (63/76)
+2026-02-10T14:40:00.7871503Z Resolving deltas:  84% (64/76)
+2026-02-10T14:40:00.7873239Z Resolving deltas:  85% (65/76)
+2026-02-10T14:40:00.7874344Z Resolving deltas:  86% (66/76)
+2026-02-10T14:40:00.7875473Z Resolving deltas:  88% (67/76)
+2026-02-10T14:40:00.7876694Z Resolving deltas:  89% (68/76)
+2026-02-10T14:40:00.7877810Z Resolving deltas:  90% (69/76)
+2026-02-10T14:40:00.7878914Z Resolving deltas:  92% (70/76)
+2026-02-10T14:40:00.7881349Z Resolving deltas:  93% (71/76)
+2026-02-10T14:40:00.7882663Z Resolving deltas:  94% (72/76)
+2026-02-10T14:40:00.7883956Z Resolving deltas:  96% (73/76)
+2026-02-10T14:40:00.7891014Z Resolving deltas:  97% (74/76)
+2026-02-10T14:40:00.7934762Z Resolving deltas:  98% (75/76)
+2026-02-10T14:40:00.7935831Z Resolving deltas: 100% (76/76)
+2026-02-10T14:40:00.7936779Z Resolving deltas: 100% (76/76), done.
+2026-02-10T14:40:00.7998339Z From https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.8000500Z  * [new ref]         8014255399565e0e8e6d14a99b780583d14cf23f -> pull/23/merge
+2026-02-10T14:40:00.8027516Z ##[endgroup]
+2026-02-10T14:40:00.8028804Z ##[group]Determining the checkout info
+2026-02-10T14:40:00.8032253Z ##[endgroup]
+2026-02-10T14:40:00.8033074Z ##[group]Checking out the ref
+2026-02-10T14:40:00.8038720Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+2026-02-10T14:40:00.8267956Z Note: switching to 'refs/remotes/pull/23/merge'.
+2026-02-10T14:40:00.8268684Z 
+2026-02-10T14:40:00.8269208Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-02-10T14:40:00.8270764Z changes and commit them, and you can discard any commits you make in this
+2026-02-10T14:40:00.8272102Z state without impacting any branches by switching back to a branch.
+2026-02-10T14:40:00.8273110Z 
+2026-02-10T14:40:00.8273809Z If you want to create a new branch to retain commits you create, you may
+2026-02-10T14:40:00.8275034Z do so (now or later) by using -c with the switch command. Example:
+2026-02-10T14:40:00.8275767Z 
+2026-02-10T14:40:00.8276017Z   git switch -c <new-branch-name>
+2026-02-10T14:40:00.8276457Z 
+2026-02-10T14:40:00.8276833Z Or undo this operation with:
+2026-02-10T14:40:00.8277245Z 
+2026-02-10T14:40:00.8277441Z   git switch -
+2026-02-10T14:40:00.8277707Z 
+2026-02-10T14:40:00.8278257Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-02-10T14:40:00.8279122Z 
+2026-02-10T14:40:00.8280125Z HEAD is now at 8014255 Merge a3c50b58ccd16dd68e05290fad3f185bd350892e into 81549e084cdcac892f8beba0e2a38d2fe24a8610
+2026-02-10T14:40:00.8282751Z ##[endgroup]
+2026-02-10T14:40:00.8302280Z [command]/usr/bin/git log -1 --format='%H'
+2026-02-10T14:40:00.8319548Z '8014255399565e0e8e6d14a99b780583d14cf23f'
+2026-02-10T14:40:00.8497735Z ##[group]Run set -euo pipefail
+2026-02-10T14:40:00.8498578Z [36;1mset -euo pipefail[0m
+2026-02-10T14:40:00.8499164Z [36;1mset -x[0m
+2026-02-10T14:40:00.8500286Z [36;1m# Install pinact from PyPI as a reliable CI fallback; prefer GitHub release binary when available[0m
+2026-02-10T14:40:00.8501740Z [36;1mif command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8502556Z [36;1m  echo "pinact already installed"[0m
+2026-02-10T14:40:00.8503220Z [36;1melse[0m
+2026-02-10T14:40:00.8503844Z [36;1m  REPO_OWNER="suzuki-shunsuke"[0m
+2026-02-10T14:40:00.8504524Z [36;1m  REPO_NAME="pinact"[0m
+2026-02-10T14:40:00.8506139Z [36;1m  LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)[0m
+2026-02-10T14:40:00.8507992Z [36;1m  if [ -n "$LATEST_URL" ]; then[0m
+2026-02-10T14:40:00.8508655Z [36;1m    TMP=$(mktemp -d)[0m
+2026-02-10T14:40:00.8509470Z [36;1m    curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz" || true[0m
+2026-02-10T14:40:00.8510413Z [36;1m    if [ -f "$TMP/pinact.tgz" ]; then[0m
+2026-02-10T14:40:00.8511262Z [36;1m      tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true[0m
+2026-02-10T14:40:00.8512114Z [36;1m      if [ -f "$TMP/pinact" ]; then[0m
+2026-02-10T14:40:00.8513117Z [36;1m        sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact || true[0m
+2026-02-10T14:40:00.8514091Z [36;1m      fi[0m
+2026-02-10T14:40:00.8514501Z [36;1m    fi[0m
+2026-02-10T14:40:00.8514937Z [36;1m    rm -rf "$TMP"[0m
+2026-02-10T14:40:00.8515441Z [36;1m  fi[0m
+2026-02-10T14:40:00.8516062Z [36;1m  # Ensure python3 and pip exist; install if possible[0m
+2026-02-10T14:40:00.8517469Z [36;1m  if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8518632Z [36;1m    sudo apt-get update -y || true[0m
+2026-02-10T14:40:00.8519532Z [36;1m    sudo apt-get install -y python3 python3-pip || true[0m
+2026-02-10T14:40:00.8520358Z [36;1m  fi[0m
+2026-02-10T14:40:00.8521188Z [36;1m  # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs[0m
+2026-02-10T14:40:00.8522414Z [36;1m  echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true[0m
+2026-02-10T14:40:00.8523329Z [36;1m  if ! command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8524333Z [36;1m    echo "Falling back to pip install pinact (user install)"[0m
+2026-02-10T14:40:00.8525691Z [36;1m    python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true[0m
+2026-02-10T14:40:00.8527645Z [36;1m    python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check || true[0m
+2026-02-10T14:40:00.8528959Z [36;1m  fi[0m
+2026-02-10T14:40:00.8529355Z [36;1mfi[0m
+2026-02-10T14:40:00.8551208Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:00.8551794Z ##[endgroup]
+2026-02-10T14:40:00.8611491Z + command -v pinact
+2026-02-10T14:40:00.8612258Z + REPO_OWNER=suzuki-shunsuke
+2026-02-10T14:40:00.8612853Z + REPO_NAME=pinact
+2026-02-10T14:40:00.8617854Z ++ gh api repos/suzuki-shunsuke/pinact/releases/latest --jq '.assets[]?.browser_download_url'
+2026-02-10T14:40:00.8619368Z ++ head -n1
+2026-02-10T14:40:00.9843896Z ++ true
+2026-02-10T14:40:00.9844628Z + LATEST_URL=
+2026-02-10T14:40:00.9845333Z + '[' -n '' ']'
+2026-02-10T14:40:00.9846077Z + command -v python3
+2026-02-10T14:40:00.9847002Z + command -v pip3
+2026-02-10T14:40:00.9847792Z + echo /home/runner/.local/bin
+2026-02-10T14:40:00.9848496Z + command -v pinact
+2026-02-10T14:40:00.9849184Z + echo 'Falling back to pip install pinact (user install)'
+2026-02-10T14:40:00.9850328Z + python3 -m pip install --user --upgrade pip setuptools wheel --no-input
+2026-02-10T14:40:00.9851428Z Falling back to pip install pinact (user install)
+2026-02-10T14:40:01.6868354Z Requirement already satisfied: pip in /usr/lib/python3/dist-packages (24.0)
+2026-02-10T14:40:01.8349618Z Collecting pip
+2026-02-10T14:40:01.9195326Z   Downloading pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+2026-02-10T14:40:01.9253249Z Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (68.1.2)
+2026-02-10T14:40:02.1217618Z Collecting setuptools
+2026-02-10T14:40:02.1402358Z   Downloading setuptools-82.0.0-py3-none-any.whl.metadata (6.6 kB)
+2026-02-10T14:40:02.1459816Z Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.42.0)
+2026-02-10T14:40:02.1873261Z Collecting wheel
+2026-02-10T14:40:02.2058104Z   Downloading wheel-0.46.3-py3-none-any.whl.metadata (2.4 kB)
+2026-02-10T14:40:02.2393575Z Requirement already satisfied: packaging>=24.0 in /usr/lib/python3/dist-packages (from wheel) (24.0)
+2026-02-10T14:40:02.2592346Z Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+2026-02-10T14:40:02.3561618Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 19.4 MB/s eta 0:00:00
+2026-02-10T14:40:02.3749909Z Downloading setuptools-82.0.0-py3-none-any.whl (1.0 MB)
+2026-02-10T14:40:02.3830876Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 160.5 MB/s eta 0:00:00
+2026-02-10T14:40:02.4017737Z Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+2026-02-10T14:40:02.6766720Z Installing collected packages: wheel, setuptools, pip
+2026-02-10T14:40:03.9061623Z Successfully installed pip-26.0.1 setuptools-82.0.0 wheel-0.46.3
+2026-02-10T14:40:03.9807095Z + python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check
+2026-02-10T14:40:04.4641284Z ERROR: Could not find a version that satisfies the requirement pinact (from versions: none)
+2026-02-10T14:40:04.4642597Z ERROR: No matching distribution found for pinact
+2026-02-10T14:40:04.5054879Z + true
+2026-02-10T14:40:04.5107682Z ##[group]Run set -e
+2026-02-10T14:40:04.5107967Z [36;1mset -e[0m
+2026-02-10T14:40:04.5108150Z [36;1mset -x[0m
+2026-02-10T14:40:04.5108403Z [36;1mmkdir -p evidence/_acceptance/20260210T053239Z/skills/[0m
+2026-02-10T14:40:04.5108840Z [36;1mecho "PATH=""$PATH""" > evidence/_acceptance/20260210T053239Z/skills/pinact.env[0m
+2026-02-10T14:40:04.5109247Z [36;1mif command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T14:40:04.5109557Z [36;1m  # Run with verbose output for diagnostics[0m
+2026-02-10T14:40:04.5109998Z [36;1m  pinact run --check -v 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5110405Z [36;1m  rc=${PIPESTATUS[0]}[0m
+2026-02-10T14:40:04.5110641Z [36;1m  if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T14:40:04.5111035Z [36;1m    echo "pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5111433Z [36;1m    exit $rc[0m
+2026-02-10T14:40:04.5111670Z [36;1m  fi[0m
+2026-02-10T14:40:04.5111898Z [36;1melse[0m
+2026-02-10T14:40:04.5112438Z [36;1m  echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5113176Z [36;1m  # Attempt fallback: try running via python -m if package installed in user site[0m
+2026-02-10T14:40:04.5113588Z [36;1m  export PATH="$HOME/.local/bin:$PATH"[0m
+2026-02-10T14:40:04.5114011Z [36;1m  echo "PATH_AFTER_INSTALL=$PATH" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5114631Z [36;1m  python3 -m pip show pinact 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout || true[0m
+2026-02-10T14:40:04.5115274Z [36;1m  if python3 -c "import importlib,sys; importlib.import_module('pinact'); sys.exit(0)" 2>/dev/null; then[0m
+2026-02-10T14:40:04.5115991Z [36;1m    echo "python -m pinact available; running via python -m pinact" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5116883Z [36;1m    python3 -m pinact run --check -v 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5117331Z [36;1m    rc=${PIPESTATUS[0]}[0m
+2026-02-10T14:40:04.5117579Z [36;1m    if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T14:40:04.5118012Z [36;1m      echo "python -m pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5118436Z [36;1m      exit $rc[0m
+2026-02-10T14:40:04.5118652Z [36;1m    fi[0m
+2026-02-10T14:40:04.5118823Z [36;1m  else[0m
+2026-02-10T14:40:04.5119370Z [36;1m    echo "pinact not available via python -m; failing now" | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T14:40:04.5120040Z [36;1m    exit 1[0m
+2026-02-10T14:40:04.5120362Z [36;1m  fi[0m
+2026-02-10T14:40:04.5120694Z [36;1mfi[0m
+2026-02-10T14:40:04.5144200Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:04.5144610Z env:
+2026-02-10T14:40:04.5145265Z   GITHUB_TOKEN: ***
+2026-02-10T14:40:04.5145454Z ##[endgroup]
+2026-02-10T14:40:04.5187603Z + mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+2026-02-10T14:40:04.5199369Z + echo PATH=/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T14:40:04.5200737Z + command -v pinact
+2026-02-10T14:40:04.5203275Z + echo 'pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation.'
+2026-02-10T14:40:04.5204103Z + tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T14:40:04.5210642Z pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation.
+2026-02-10T14:40:04.5214236Z + export PATH=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T14:40:04.5217535Z + PATH=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T14:40:04.5220704Z + echo PATH_AFTER_INSTALL=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T14:40:04.5222651Z + python3 -m pip show pinact
+2026-02-10T14:40:04.5223249Z + tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T14:40:04.6767935Z WARNING: Package(s) not found: pinact
+2026-02-10T14:40:04.7025522Z + python3 -c 'import importlib,sys; importlib.import_module('\''pinact'\''); sys.exit(0)'
+2026-02-10T14:40:04.8264195Z + echo 'pinact not available via python -m; failing now'
+2026-02-10T14:40:04.8265390Z + tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T14:40:04.8275561Z pinact not available via python -m; failing now
+2026-02-10T14:40:04.8277686Z + exit 1
+2026-02-10T14:40:04.8289272Z ##[error]Process completed with exit code 1.
+2026-02-10T14:40:04.8382463Z Post job cleanup.
+2026-02-10T14:40:04.9049874Z [command]/usr/bin/git version
+2026-02-10T14:40:04.9081850Z git version 2.52.0
+2026-02-10T14:40:04.9119647Z Temporarily overriding HOME='/home/runner/work/_temp/ef45cf88-4b14-44c5-b3cc-c67d61eb6375' before making global git config changes
+2026-02-10T14:40:04.9123310Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:04.9124029Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:04.9151152Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:04.9176218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:04.9357825Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:04.9375001Z http.https://github.com/.extraheader
+2026-02-10T14:40:04.9385385Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-02-10T14:40:04.9410277Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:04.9674958Z Cleaning up orphan processes

@@ -1,0 +1,10 @@
+{"app":"github-actions","conclusion":"skipped","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253932/job/63119204854","name":"omoc-mvu / quality-gates","status":"completed"}
+{"app":"github-actions","conclusion":"skipped","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253932/job/63119204496","name":"omoc-mvu / upgrade-gate","status":"completed"}
+{"app":"github-actions","conclusion":null,"html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253921/job/63119190527","name":"skills-supplychain / zizmor","status":"in_progress"}
+{"app":"github-actions","conclusion":"success","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253921/job/63119190365","name":"skills-supplychain / scorecard","status":"completed"}
+{"app":"github-actions","conclusion":"failure","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253921/job/63119190104","name":"skills-supplychain / pinact","status":"completed"}
+{"app":"github-actions","conclusion":"success","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253932/job/63119189921","name":"router","status":"completed"}
+{"app":"github-actions","conclusion":"success","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253838/job/63119189724","name":"Validate SSOT Structure","status":"completed"}
+{"app":"github-actions","conclusion":null,"html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869253838/job/63119189605","name":"Check Documentation Links","status":"in_progress"}
+{"app":"github-actions","conclusion":"success","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869252193/job/63119183695","name":"Check Documentation Links","status":"completed"}
+{"app":"github-actions","conclusion":"success","html_url":"https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21869252193/job/63119183480","name":"Validate SSOT Structure","status":"completed"}

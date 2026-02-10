@@ -13,7 +13,7 @@ jobs:
     name: Validate SSOT Structure
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       
       - name: Check required SSOT files
         run: |
@@ -59,7 +59,7 @@ jobs:
     name: Check Documentation Links
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       
       - name: Install markdown-link-check
         run: npm install -g markdown-link-check

@@ -1,0 +1,8 @@
+{
+  "id": 21867114351,
+  "status": "completed",
+  "conclusion": "failure",
+  "head_sha": "bb4a6a9c2080299a7b87796a8fec3b64153506b1",
+  "workflow_id": 232441636,
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867114351"
+}

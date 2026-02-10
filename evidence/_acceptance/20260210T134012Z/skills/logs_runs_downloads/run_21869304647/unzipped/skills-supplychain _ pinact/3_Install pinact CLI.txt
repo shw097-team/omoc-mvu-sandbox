@@ -1,0 +1,72 @@
+﻿2026-02-10T14:40:00.8497713Z ##[group]Run set -euo pipefail
+2026-02-10T14:40:00.8498573Z [36;1mset -euo pipefail[0m
+2026-02-10T14:40:00.8499159Z [36;1mset -x[0m
+2026-02-10T14:40:00.8500280Z [36;1m# Install pinact from PyPI as a reliable CI fallback; prefer GitHub release binary when available[0m
+2026-02-10T14:40:00.8501734Z [36;1mif command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8502552Z [36;1m  echo "pinact already installed"[0m
+2026-02-10T14:40:00.8503216Z [36;1melse[0m
+2026-02-10T14:40:00.8503839Z [36;1m  REPO_OWNER="suzuki-shunsuke"[0m
+2026-02-10T14:40:00.8504520Z [36;1m  REPO_NAME="pinact"[0m
+2026-02-10T14:40:00.8506133Z [36;1m  LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)[0m
+2026-02-10T14:40:00.8507987Z [36;1m  if [ -n "$LATEST_URL" ]; then[0m
+2026-02-10T14:40:00.8508650Z [36;1m    TMP=$(mktemp -d)[0m
+2026-02-10T14:40:00.8509415Z [36;1m    curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz" || true[0m
+2026-02-10T14:40:00.8510409Z [36;1m    if [ -f "$TMP/pinact.tgz" ]; then[0m
+2026-02-10T14:40:00.8511257Z [36;1m      tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true[0m
+2026-02-10T14:40:00.8512110Z [36;1m      if [ -f "$TMP/pinact" ]; then[0m
+2026-02-10T14:40:00.8513112Z [36;1m        sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact || true[0m
+2026-02-10T14:40:00.8514088Z [36;1m      fi[0m
+2026-02-10T14:40:00.8514497Z [36;1m    fi[0m
+2026-02-10T14:40:00.8514933Z [36;1m    rm -rf "$TMP"[0m
+2026-02-10T14:40:00.8515437Z [36;1m  fi[0m
+2026-02-10T14:40:00.8516057Z [36;1m  # Ensure python3 and pip exist; install if possible[0m
+2026-02-10T14:40:00.8517463Z [36;1m  if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8518628Z [36;1m    sudo apt-get update -y || true[0m
+2026-02-10T14:40:00.8519527Z [36;1m    sudo apt-get install -y python3 python3-pip || true[0m
+2026-02-10T14:40:00.8520354Z [36;1m  fi[0m
+2026-02-10T14:40:00.8521175Z [36;1m  # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs[0m
+2026-02-10T14:40:00.8522409Z [36;1m  echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true[0m
+2026-02-10T14:40:00.8523324Z [36;1m  if ! command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.8524322Z [36;1m    echo "Falling back to pip install pinact (user install)"[0m
+2026-02-10T14:40:00.8525686Z [36;1m    python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true[0m
+2026-02-10T14:40:00.8527639Z [36;1m    python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check || true[0m
+2026-02-10T14:40:00.8528955Z [36;1m  fi[0m
+2026-02-10T14:40:00.8529352Z [36;1mfi[0m
+2026-02-10T14:40:00.8551183Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:00.8551788Z ##[endgroup]
+2026-02-10T14:40:00.8611457Z + command -v pinact
+2026-02-10T14:40:00.8612251Z + REPO_OWNER=suzuki-shunsuke
+2026-02-10T14:40:00.8612848Z + REPO_NAME=pinact
+2026-02-10T14:40:00.8617784Z ++ gh api repos/suzuki-shunsuke/pinact/releases/latest --jq '.assets[]?.browser_download_url'
+2026-02-10T14:40:00.8619362Z ++ head -n1
+2026-02-10T14:40:00.9843820Z ++ true
+2026-02-10T14:40:00.9844617Z + LATEST_URL=
+2026-02-10T14:40:00.9845325Z + '[' -n '' ']'
+2026-02-10T14:40:00.9846068Z + command -v python3
+2026-02-10T14:40:00.9846993Z + command -v pip3
+2026-02-10T14:40:00.9847783Z + echo /home/runner/.local/bin
+2026-02-10T14:40:00.9848488Z + command -v pinact
+2026-02-10T14:40:00.9849177Z + echo 'Falling back to pip install pinact (user install)'
+2026-02-10T14:40:00.9850322Z + python3 -m pip install --user --upgrade pip setuptools wheel --no-input
+2026-02-10T14:40:00.9851424Z Falling back to pip install pinact (user install)
+2026-02-10T14:40:01.6868295Z Requirement already satisfied: pip in /usr/lib/python3/dist-packages (24.0)
+2026-02-10T14:40:01.8349549Z Collecting pip
+2026-02-10T14:40:01.9195277Z   Downloading pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+2026-02-10T14:40:01.9252893Z Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (68.1.2)
+2026-02-10T14:40:02.1217523Z Collecting setuptools
+2026-02-10T14:40:02.1402318Z   Downloading setuptools-82.0.0-py3-none-any.whl.metadata (6.6 kB)
+2026-02-10T14:40:02.1459767Z Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.42.0)
+2026-02-10T14:40:02.1873223Z Collecting wheel
+2026-02-10T14:40:02.2058044Z   Downloading wheel-0.46.3-py3-none-any.whl.metadata (2.4 kB)
+2026-02-10T14:40:02.2393522Z Requirement already satisfied: packaging>=24.0 in /usr/lib/python3/dist-packages (from wheel) (24.0)
+2026-02-10T14:40:02.2592284Z Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+2026-02-10T14:40:02.3561527Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 19.4 MB/s eta 0:00:00
+2026-02-10T14:40:02.3749845Z Downloading setuptools-82.0.0-py3-none-any.whl (1.0 MB)
+2026-02-10T14:40:02.3830805Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 160.5 MB/s eta 0:00:00
+2026-02-10T14:40:02.4017562Z Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+2026-02-10T14:40:02.6766473Z Installing collected packages: wheel, setuptools, pip
+2026-02-10T14:40:03.9061566Z Successfully installed pip-26.0.1 setuptools-82.0.0 wheel-0.46.3
+2026-02-10T14:40:03.9807074Z + python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check
+2026-02-10T14:40:04.4641201Z ERROR: Could not find a version that satisfies the requirement pinact (from versions: none)
+2026-02-10T14:40:04.4642557Z ERROR: No matching distribution found for pinact
+2026-02-10T14:40:04.5054841Z + true

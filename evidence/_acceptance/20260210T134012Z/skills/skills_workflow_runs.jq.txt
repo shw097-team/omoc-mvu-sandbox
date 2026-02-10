@@ -1,0 +1,7 @@
+id:21867877427	name:skills-supplychain	status:completed	conclusion:failure	head_sha:234f991e72e4a2179606b7009081c91f3ea72a70	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867877427
+id:21867615856	name:skills-supplychain	status:completed	conclusion:failure	head_sha:e46fcc939bcd9ba033b35da2d8216f720974540a	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867615856
+id:21867114351	name:.github/workflows/skills_supplychain.yml	status:completed	conclusion:failure	head_sha:bb4a6a9c2080299a7b87796a8fec3b64153506b1	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21867114351
+id:21866087720	name:skills-supplychain	status:completed	conclusion:failure	head_sha:43fd43b6d1c59aa1c60aa6a079f4591a95ba2146	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21866087720
+id:21855190311	name:skills-supplychain	status:completed	conclusion:failure	head_sha:81549e084cdcac892f8beba0e2a38d2fe24a8610	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21855190311
+id:21855171620	name:skills-supplychain	status:completed	conclusion:failure	head_sha:b68ce45290fbe8263494923cc3a7799825c61a37	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21855171620
+id:21855118077	name:skills-supplychain	status:completed	conclusion:failure	head_sha:9823c04d06642a6dca60091cc47cc4eebb0ad1de	url:https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21855118077

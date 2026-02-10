@@ -1,0 +1,44 @@
+﻿2026-02-10T14:39:59.2604490Z Current runner version: '2.331.0'
+2026-02-10T14:39:59.2626831Z ##[group]Runner Image Provisioner
+2026-02-10T14:39:59.2627681Z Hosted Compute Agent
+2026-02-10T14:39:59.2628191Z Version: 20260123.484
+2026-02-10T14:39:59.2628736Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:39:59.2629365Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:39:59.2629975Z Worker ID: {23b4dae8-d84e-43fc-9247-8f64978dc9b6}
+2026-02-10T14:39:59.2630630Z Azure Region: westcentralus
+2026-02-10T14:39:59.2631138Z ##[endgroup]
+2026-02-10T14:39:59.2632678Z ##[group]Operating System
+2026-02-10T14:39:59.2633197Z Ubuntu
+2026-02-10T14:39:59.2633670Z 24.04.3
+2026-02-10T14:39:59.2634074Z LTS
+2026-02-10T14:39:59.2634496Z ##[endgroup]
+2026-02-10T14:39:59.2634905Z ##[group]Runner Image
+2026-02-10T14:39:59.2635452Z Image: ubuntu-24.04
+2026-02-10T14:39:59.2635886Z Version: 20260201.15.1
+2026-02-10T14:39:59.2636902Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:39:59.2638398Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:39:59.2639224Z ##[endgroup]
+2026-02-10T14:39:59.2641524Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:39:59.2643781Z Actions: write
+2026-02-10T14:39:59.2644341Z ArtifactMetadata: write
+2026-02-10T14:39:59.2644841Z Attestations: write
+2026-02-10T14:39:59.2645278Z Checks: write
+2026-02-10T14:39:59.2645802Z Contents: write
+2026-02-10T14:39:59.2646256Z Deployments: write
+2026-02-10T14:39:59.2646958Z Discussions: write
+2026-02-10T14:39:59.2647663Z Issues: write
+2026-02-10T14:39:59.2648086Z Metadata: read
+2026-02-10T14:39:59.2648534Z Models: read
+2026-02-10T14:39:59.2648970Z Packages: write
+2026-02-10T14:39:59.2649436Z Pages: write
+2026-02-10T14:39:59.2649999Z PullRequests: write
+2026-02-10T14:39:59.2650475Z RepositoryProjects: write
+2026-02-10T14:39:59.2651002Z SecurityEvents: write
+2026-02-10T14:39:59.2651455Z Statuses: write
+2026-02-10T14:39:59.2651915Z ##[endgroup]
+2026-02-10T14:39:59.2653898Z Secret source: Actions
+2026-02-10T14:39:59.2654536Z Prepare workflow directory
+2026-02-10T14:39:59.2955850Z Prepare all required actions
+2026-02-10T14:39:59.2993412Z Getting action download info
+2026-02-10T14:39:59.7320655Z Download action repository 'actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2026-02-10T14:39:59.8877432Z Complete job name: skills-supplychain / pinact
