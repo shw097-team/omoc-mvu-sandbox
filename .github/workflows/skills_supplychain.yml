@@ -42,6 +42,10 @@ jobs:
             fi
             # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
             echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+            # Diagnostic: show pip version, try to list available pinact package versions and dump environment for debugging
+            python3 -m pip --version || true
+            python3 -m pip index versions pinact || true
+            env | sort > /tmp/pinact_env.txt || true
             if ! command -v pinact >/dev/null 2>&1; then
               echo "Falling back to pip install pinact (user install)"
               python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
@@ -123,6 +127,10 @@ jobs:
             fi
             # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
             echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
+            # Diagnostic: show pip version, try to list available zizmor package versions and dump environment for debugging
+            python3 -m pip --version || true
+            python3 -m pip index versions zizmor || true
+            env | sort > /tmp/zizmor_env.txt || true
             if ! command -v zizmor >/dev/null 2>&1; then
               echo "Falling back to pip install zizmor (user install)"
               python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
