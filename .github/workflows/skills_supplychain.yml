@@ -104,6 +104,7 @@ jobs:
           path: |
             ${{ env.EVIDENCE_DIR }}/skills/pinact.stdout
             ${{ env.EVIDENCE_DIR }}/skills/pinact.env
+            ${{ env.EVIDENCE_DIR }}/skills/pinact.rc
 
       - name: Fail if pinact failed
         run: |
@@ -206,6 +207,7 @@ jobs:
           name: skills-zizmor-evidence-${{ github.run_id }}
           path: |
             ${{ env.EVIDENCE_DIR }}/skills/zizmor.stdout
+            ${{ env.EVIDENCE_DIR }}/skills/zizmor.rc
 
       - name: Fail if zizmor failed
         run: |
