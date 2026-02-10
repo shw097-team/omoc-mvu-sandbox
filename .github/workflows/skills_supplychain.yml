@@ -34,9 +34,16 @@ jobs:
               fi
               rm -rf "$TMP"
             fi
+            # Ensure python3 and pip exist; install if possible
+            if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then
+              sudo apt-get update -y || true
+              sudo apt-get install -y python3 python3-pip || true
+            fi
             if ! command -v pinact >/dev/null 2>&1; then
-              echo "Falling back to pip install pinact"
-              pip3 install --no-input --upgrade pinact
+              echo "Falling back to pip install pinact (user install)"
+              pip3 install --user --upgrade pinact || true
+              # Ensure local user bin is on PATH for subsequent steps
+              echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
             fi
           fi
 
@@ -80,9 +87,15 @@ jobs:
               fi
               rm -rf "$TMP"
             fi
+            # Ensure python3 and pip exist; install if possible
+            if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then
+              sudo apt-get update -y || true
+              sudo apt-get install -y python3 python3-pip || true
+            fi
             if ! command -v zizmor >/dev/null 2>&1; then
-              echo "Falling back to pip install zizmor"
-              pip3 install --no-input --upgrade zizmor
+              echo "Falling back to pip install zizmor (user install)"
+              pip3 install --user --upgrade zizmor || true
+              echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
             fi
           fi
 
