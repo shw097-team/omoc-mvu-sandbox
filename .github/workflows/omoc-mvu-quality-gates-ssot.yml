@@ -61,6 +61,12 @@ jobs:
       - name: Evaluate routing rules (Fail-Closed for merge_group requiring omoc-advanced)
         id: set-outputs
         run: |
+          # Read workflow_dispatch inputs (if any) and echo to logs for traceability
+          FORCE_NEEDS='${{ github.event.inputs.force_needs_upgrade_gate }}'
+          FORCE_TARGET='${{ github.event.inputs.force_target_environment }}'
+          echo "FORCE_NEEDS_INPUT=$FORCE_NEEDS"
+          echo "FORCE_TARGET_INPUT=$FORCE_TARGET"
+
           # Default outputs
           needs_upgrade_gate=false
           target_environment=omoc-default
@@ -84,16 +90,46 @@ jobs:
             fi
           fi
 
+          # Validate workflow_dispatch input for force_needs_upgrade_gate (if provided)
+          if [ -n "$FORCE_NEEDS" ]; then
+            # normalize to lowercase
+            l=$(echo "$FORCE_NEEDS" | tr '[:upper:]' '[:lower:]')
+            if [ "$l" != "true" ] && [ "$l" != "false" ]; then
+              echo "Invalid input: force_needs_upgrade_gate must be true or false (case-insensitive). Received: '$FORCE_NEEDS'" >&2
+              exit 1
+            fi
+            if [ "$l" = "true" ]; then
+              needs_upgrade_gate=true
+            else
+              needs_upgrade_gate=false
+            fi
+          fi
+
+          # If force_target_environment provided, override target_environment
+          if [ -n "$FORCE_TARGET" ]; then
+            target_environment="$FORCE_TARGET"
+          fi
+
+          # If target_environment indicates omoc-advanced, default to requiring upgrade gate
+          if [ "$target_environment" = "omoc-advanced" ]; then
+            needs_upgrade_gate=true
+          fi
+
+          # Echo computed router decisions to logs for traceability
+          echo "ROUTER_COMPUTED_NEEDS_UPGRADE_GATE=$needs_upgrade_gate"
+          echo "ROUTER_COMPUTED_TARGET_ENVIRONMENT=$target_environment"
+
           echo "needs_upgrade_gate=$needs_upgrade_gate" >> $GITHUB_OUTPUT
           echo "target_environment=$target_environment" >> $GITHUB_OUTPUT
           echo "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT
 
   quality_gates:
     name: omoc-mvu / quality-gates
-    needs: router
+    needs: [router, upgrade_gate]
     runs-on: ubuntu-latest
     environment:
       name: ${{ needs.router.outputs.target_environment }}
+    if: ${{ needs.router.outputs.needs_upgrade_gate != 'true' || needs.upgrade_gate.result == 'success' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -128,3 +164,22 @@ jobs:
           path: |
             evidence/_acceptance/**
             evidence_bundle.tgz
+
+  upgrade_gate:
+    name: "omoc-mvu / upgrade-gate"
+    needs: router
+    runs-on: ubuntu-latest
+    # Trigger this job only when router indicates upgrade is required OR when target_environment is omoc-advanced
+    if: ${{ needs.router.outputs.needs_upgrade_gate == 'true' || needs.router.outputs.target_environment == 'omoc-advanced' }}
+    environment:
+      name: omoc-advanced
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Announce upgrade gate (no-op)
+        run: |
+          echo "Upgrade gate entered: needs_upgrade_gate=${{ needs.router.outputs.needs_upgrade_gate }}"
+          echo "Target environment: ${{ needs.router.outputs.target_environment }}"
+          # Keep job running briefly to ensure pending deployment appears in API
+          sleep 2
