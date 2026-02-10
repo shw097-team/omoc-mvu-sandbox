@@ -1,0 +1,192 @@
+﻿2026-02-10T14:40:00.3176424Z Current runner version: '2.331.0'
+2026-02-10T14:40:00.3199399Z ##[group]Runner Image Provisioner
+2026-02-10T14:40:00.3200284Z Hosted Compute Agent
+2026-02-10T14:40:00.3200909Z Version: 20260123.484
+2026-02-10T14:40:00.3201512Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:40:00.3202292Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:40:00.3202965Z Worker ID: {8bba319a-690e-436d-ad68-edc806017e3d}
+2026-02-10T14:40:00.3203669Z Azure Region: westus
+2026-02-10T14:40:00.3204224Z ##[endgroup]
+2026-02-10T14:40:00.3205991Z ##[group]Operating System
+2026-02-10T14:40:00.3206746Z Ubuntu
+2026-02-10T14:40:00.3207163Z 24.04.3
+2026-02-10T14:40:00.3207707Z LTS
+2026-02-10T14:40:00.3208199Z ##[endgroup]
+2026-02-10T14:40:00.3208670Z ##[group]Runner Image
+2026-02-10T14:40:00.3209261Z Image: ubuntu-24.04
+2026-02-10T14:40:00.3209773Z Version: 20260201.15.1
+2026-02-10T14:40:00.3210960Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:40:00.3212370Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:40:00.3213224Z ##[endgroup]
+2026-02-10T14:40:00.3215886Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:40:00.3218119Z Actions: write
+2026-02-10T14:40:00.3218792Z ArtifactMetadata: write
+2026-02-10T14:40:00.3219299Z Attestations: write
+2026-02-10T14:40:00.3219802Z Checks: write
+2026-02-10T14:40:00.3220293Z Contents: write
+2026-02-10T14:40:00.3220808Z Deployments: write
+2026-02-10T14:40:00.3221335Z Discussions: write
+2026-02-10T14:40:00.3221823Z Issues: write
+2026-02-10T14:40:00.3222318Z Metadata: read
+2026-02-10T14:40:00.3222755Z Models: read
+2026-02-10T14:40:00.3223268Z Packages: write
+2026-02-10T14:40:00.3223741Z Pages: write
+2026-02-10T14:40:00.3224340Z PullRequests: write
+2026-02-10T14:40:00.3224912Z RepositoryProjects: write
+2026-02-10T14:40:00.3225449Z SecurityEvents: write
+2026-02-10T14:40:00.3225966Z Statuses: write
+2026-02-10T14:40:00.3226562Z ##[endgroup]
+2026-02-10T14:40:00.3228587Z Secret source: Actions
+2026-02-10T14:40:00.3229267Z Prepare workflow directory
+2026-02-10T14:40:00.3541295Z Prepare all required actions
+2026-02-10T14:40:00.3577810Z Getting action download info
+2026-02-10T14:40:00.8987737Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-02-10T14:40:01.1046882Z Complete job name: Validate SSOT Structure
+2026-02-10T14:40:01.1748514Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:01.1749577Z with:
+2026-02-10T14:40:01.1750124Z   repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.1750939Z   token: ***
+2026-02-10T14:40:01.1751359Z   ssh-strict: true
+2026-02-10T14:40:01.1752081Z   ssh-user: git
+2026-02-10T14:40:01.1752565Z   persist-credentials: true
+2026-02-10T14:40:01.1753043Z   clean: true
+2026-02-10T14:40:01.1753468Z   sparse-checkout-cone-mode: true
+2026-02-10T14:40:01.1753979Z   fetch-depth: 1
+2026-02-10T14:40:01.1754415Z   fetch-tags: false
+2026-02-10T14:40:01.1754850Z   show-progress: true
+2026-02-10T14:40:01.1755296Z   lfs: false
+2026-02-10T14:40:01.1755708Z   submodules: false
+2026-02-10T14:40:01.1756295Z   set-safe-directory: true
+2026-02-10T14:40:01.1757063Z ##[endgroup]
+2026-02-10T14:40:01.2834178Z Syncing repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.2836661Z ##[group]Getting Git version info
+2026-02-10T14:40:01.2837618Z Working directory is '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:01.2838928Z [command]/usr/bin/git version
+2026-02-10T14:40:01.2920193Z git version 2.52.0
+2026-02-10T14:40:01.2948451Z ##[endgroup]
+2026-02-10T14:40:01.2965772Z Temporarily overriding HOME='/home/runner/work/_temp/e5f25014-4507-40b0-944f-5144343ad82f' before making global git config changes
+2026-02-10T14:40:01.2968846Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:01.2973425Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:01.3015164Z Deleting the contents of '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:01.3018925Z ##[group]Initializing the repository
+2026-02-10T14:40:01.3023129Z [command]/usr/bin/git init /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:01.3126659Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-02-10T14:40:01.3128133Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-02-10T14:40:01.3129375Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-02-10T14:40:01.3130842Z hint: call:
+2026-02-10T14:40:01.3131346Z hint:
+2026-02-10T14:40:01.3131961Z hint: 	git config --global init.defaultBranch <name>
+2026-02-10T14:40:01.3132737Z hint:
+2026-02-10T14:40:01.3133450Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-02-10T14:40:01.3134651Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-02-10T14:40:01.3135710Z hint:
+2026-02-10T14:40:01.3136625Z hint: 	git branch -m <name>
+2026-02-10T14:40:01.3137182Z hint:
+2026-02-10T14:40:01.3137869Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-02-10T14:40:01.3139170Z Initialized empty Git repository in /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox/.git/
+2026-02-10T14:40:01.3142139Z [command]/usr/bin/git remote add origin https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:01.3176317Z ##[endgroup]
+2026-02-10T14:40:01.3177277Z ##[group]Disabling automatic garbage collection
+2026-02-10T14:40:01.3180610Z [command]/usr/bin/git config --local gc.auto 0
+2026-02-10T14:40:01.3208956Z ##[endgroup]
+2026-02-10T14:40:01.3209860Z ##[group]Setting up auth
+2026-02-10T14:40:01.3216048Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:01.3245575Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:01.3572608Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:01.3601942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:01.3824155Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-10T14:40:01.3855500Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-10T14:40:01.4084552Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-02-10T14:40:01.4122311Z ##[endgroup]
+2026-02-10T14:40:01.4123746Z ##[group]Fetching the repository
+2026-02-10T14:40:01.4131929Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8014255399565e0e8e6d14a99b780583d14cf23f:refs/remotes/pull/23/merge
+2026-02-10T14:40:02.3197724Z From https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:02.3199626Z  * [new ref]         8014255399565e0e8e6d14a99b780583d14cf23f -> pull/23/merge
+2026-02-10T14:40:02.3230932Z ##[endgroup]
+2026-02-10T14:40:02.3232575Z ##[group]Determining the checkout info
+2026-02-10T14:40:02.3234567Z ##[endgroup]
+2026-02-10T14:40:02.3239861Z [command]/usr/bin/git sparse-checkout disable
+2026-02-10T14:40:02.3280779Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-02-10T14:40:02.3306748Z ##[group]Checking out the ref
+2026-02-10T14:40:02.3309926Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+2026-02-10T14:40:02.3619739Z Note: switching to 'refs/remotes/pull/23/merge'.
+2026-02-10T14:40:02.3620830Z 
+2026-02-10T14:40:02.3622179Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-02-10T14:40:02.3624336Z changes and commit them, and you can discard any commits you make in this
+2026-02-10T14:40:02.3626442Z state without impacting any branches by switching back to a branch.
+2026-02-10T14:40:02.3627602Z 
+2026-02-10T14:40:02.3628561Z If you want to create a new branch to retain commits you create, you may
+2026-02-10T14:40:02.3630510Z do so (now or later) by using -c with the switch command. Example:
+2026-02-10T14:40:02.3631543Z 
+2026-02-10T14:40:02.3631971Z   git switch -c <new-branch-name>
+2026-02-10T14:40:02.3632842Z 
+2026-02-10T14:40:02.3633251Z Or undo this operation with:
+2026-02-10T14:40:02.3634055Z 
+2026-02-10T14:40:02.3634417Z   git switch -
+2026-02-10T14:40:02.3634880Z 
+2026-02-10T14:40:02.3635662Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-02-10T14:40:02.3636937Z 
+2026-02-10T14:40:02.3638255Z HEAD is now at 8014255 Merge a3c50b58ccd16dd68e05290fad3f185bd350892e into 81549e084cdcac892f8beba0e2a38d2fe24a8610
+2026-02-10T14:40:02.3642314Z ##[endgroup]
+2026-02-10T14:40:02.3669347Z [command]/usr/bin/git log -1 --format=%H
+2026-02-10T14:40:02.3691876Z 8014255399565e0e8e6d14a99b780583d14cf23f
+2026-02-10T14:40:02.3929484Z ##[group]Run set -euo pipefail
+2026-02-10T14:40:02.3930730Z [36;1mset -euo pipefail[0m
+2026-02-10T14:40:02.3931901Z [36;1mecho "Validating SSOT structure..."[0m
+2026-02-10T14:40:02.3933153Z [36;1m[0m
+2026-02-10T14:40:02.3933982Z [36;1mREQUIRED_FILES=([0m
+2026-02-10T14:40:02.3935021Z [36;1m  "docs/blueprint.md"[0m
+2026-02-10T14:40:02.3936270Z [36;1m  "docs/runbook.md"[0m
+2026-02-10T14:40:02.3937371Z [36;1m  "docs/work_instructions.md"[0m
+2026-02-10T14:40:02.3938529Z [36;1m)[0m
+2026-02-10T14:40:02.3939331Z [36;1m[0m
+2026-02-10T14:40:02.3940268Z [36;1mfor file in "${REQUIRED_FILES[@]}"; do[0m
+2026-02-10T14:40:02.3941574Z [36;1m  if [[ ! -f "$file" ]]; then[0m
+2026-02-10T14:40:02.3942869Z [36;1m    echo "❌ Missing required file: $file"[0m
+2026-02-10T14:40:02.3944173Z [36;1m    exit 1[0m
+2026-02-10T14:40:02.3945062Z [36;1m  fi[0m
+2026-02-10T14:40:02.3945881Z [36;1m  [0m
+2026-02-10T14:40:02.3946967Z [36;1m  SIZE=$(stat -c%s "$file")[0m
+2026-02-10T14:40:02.3948192Z [36;1m  LINES=$(wc -l < "$file")[0m
+2026-02-10T14:40:02.3949475Z [36;1m  echo "✓ $file: $SIZE bytes, $LINES lines"[0m
+2026-02-10T14:40:02.3950745Z [36;1m  [0m
+2026-02-10T14:40:02.3951619Z [36;1m  # Fail if suspiciously small[0m
+2026-02-10T14:40:02.3952833Z [36;1m  if [[ $LINES -lt 10 ]]; then[0m
+2026-02-10T14:40:02.3954254Z [36;1m    echo "❌ $file appears to be empty or placeholder"[0m
+2026-02-10T14:40:02.3955675Z [36;1m    exit 1[0m
+2026-02-10T14:40:02.3956673Z [36;1m  fi[0m
+2026-02-10T14:40:02.3957502Z [36;1mdone[0m
+2026-02-10T14:40:02.3958315Z [36;1m[0m
+2026-02-10T14:40:02.3959199Z [36;1mecho "✅ All SSOT files validated"[0m
+2026-02-10T14:40:02.3998429Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:02.3999491Z ##[endgroup]
+2026-02-10T14:40:02.4082211Z Validating SSOT structure...
+2026-02-10T14:40:02.4120291Z ✓ docs/blueprint.md: 10829 bytes, 259 lines
+2026-02-10T14:40:02.4149086Z ✓ docs/runbook.md: 8550 bytes, 187 lines
+2026-02-10T14:40:02.4177497Z ✓ docs/work_instructions.md: 5275 bytes, 134 lines
+2026-02-10T14:40:02.4179690Z ✅ All SSOT files validated
+2026-02-10T14:40:02.4251781Z ##[group]Run if [[ -d "evidence/_local" ]]; then
+2026-02-10T14:40:02.4253146Z [36;1mif [[ -d "evidence/_local" ]]; then[0m
+2026-02-10T14:40:02.4254495Z [36;1m  echo "✓ Evidence directory exists"[0m
+2026-02-10T14:40:02.4255944Z [36;1m  ls -lh evidence/_local/ | head -n 10[0m
+2026-02-10T14:40:02.4257358Z [36;1melse[0m
+2026-02-10T14:40:02.4258488Z [36;1m  echo "⚠ No evidence directory (OK for initial commits)"[0m
+2026-02-10T14:40:02.4260003Z [36;1mfi[0m
+2026-02-10T14:40:02.4292125Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:02.4293106Z ##[endgroup]
+2026-02-10T14:40:02.4353388Z ⚠ No evidence directory (OK for initial commits)
+2026-02-10T14:40:02.4559121Z Post job cleanup.
+2026-02-10T14:40:02.5512828Z [command]/usr/bin/git version
+2026-02-10T14:40:02.5548765Z git version 2.52.0
+2026-02-10T14:40:02.5599605Z Temporarily overriding HOME='/home/runner/work/_temp/8dc5079b-142e-4485-b324-bbcaf25aa80d' before making global git config changes
+2026-02-10T14:40:02.5603680Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:02.5607286Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:02.5639547Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:02.5672127Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:02.5899589Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:02.5921366Z http.https://github.com/.extraheader
+2026-02-10T14:40:02.5935422Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-02-10T14:40:02.5974617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:02.6209884Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-10T14:40:02.6245172Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-10T14:40:02.6608671Z Cleaning up orphan processes

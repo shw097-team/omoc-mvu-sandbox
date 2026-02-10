@@ -1,0 +1,25 @@
+Archive:  evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/run_21869304647_logs_from_logs_url.zip
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/0_skills-supplychain _ zizmor.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/system.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/1_Set up job.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/2_Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/3_Install zizmor CLI.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/4_Run zizmor.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/8_Post Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ zizmor/9_Complete job.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/1_skills-supplychain _ scorecard.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/system.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/1_Set up job.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/2_Pull ghcr.io_ossf_scorecard-actionv2.4.3.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/3_Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/4_Run scorecard (ossf_scorecard-action).txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/8_Post Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ scorecard/9_Complete job.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/2_skills-supplychain _ pinact.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/system.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/1_Set up job.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/2_Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/3_Install pinact CLI.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/4_Run pinact.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/8_Post Checkout.txt  
+  inflating: evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/run_21869304647/unzipped/skills-supplychain _ pinact/9_Complete job.txt  

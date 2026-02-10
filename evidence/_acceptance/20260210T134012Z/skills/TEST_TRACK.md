@@ -33,3 +33,27 @@ Commands for maintainers to run (exact):
 
 Notes:
 - We will not proceed to further automated remediation until logs are available for diagnosis. All attempted evidence and API outputs are preserved in this evidence directory.
+
+## Actions attempted
+
+- Attempted to download run logs via gh api and curl; initial downloads returned JSON error/invalid zip. Recorded gh_api.stderr and no_zip markers.
+- Added verbose diagnostics to pinact and zizmor run steps (set -x), ensured $HOME/.local/bin is added to $GITHUB_PATH before pip installs.
+- Switched pip fallback to python3 -m pip with --no-cache-dir and prerequisites upgrade.
+- Added python -m fallback for pinact execution.
+- Attempted git+https pip installs for pinact and zizmor when PyPI distribution not found.
+- Pushed changes and polled check-runs multiple times; recorded snapshots pr_checkruns_poll_*.json and .jq.txt
+- Attempted to request rerun via API; received 403 Resource not accessible by integration (insufficient token permissions).
+
+## Observations
+- The pinact job fails with message: "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." and pip reports: "ERROR: Could not find a version that satisfies the requirement pinact (from versions: none)".
+- Fallback to running via python -m pinact also failed: package not found in site-packages.
+- In at least one run (run 21869304647) we were able to successfully download and extract job logs; pinact stdout content shows the failure reasons above.
+
+## Next steps (manual/admin required if we cannot get success via further conservative changes)
+1. If runners are restricted from outbound internet access (private runner), install pinact/zizmor artifacts as repository artifacts or provide a wheel file via an artifact accessible in runner.
+2. Provide a PAT with actions:read + repo scopes (GH_TOKEN) in this environment so I can re-run and download logs and/or trigger reruns programmatically.
+3. Alternatively, repository admin may manually download run logs and upload them to evidence/_acceptance/20260210T134012Z/skills/logs_runs_downloads/ using the commands below.
+
+Commands used and recommended (already present in this repo's TEST_TRACK):
+- gh api "/repos/<owner>/<repo>/actions/runs/<run_id>/logs" -H "Accept: application/zip" > run_<run_id>_logs.zip
+- curl -L -H "Authorization: Bearer ${GITHUB_TOKEN}" "<logs_url>" -o run_<run_id>_logs.zip

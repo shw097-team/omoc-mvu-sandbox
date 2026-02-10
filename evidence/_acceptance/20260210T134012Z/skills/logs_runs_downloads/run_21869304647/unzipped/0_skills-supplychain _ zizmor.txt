@@ -1,0 +1,938 @@
+﻿2026-02-10T14:39:59.6997842Z Current runner version: '2.331.0'
+2026-02-10T14:39:59.7031701Z ##[group]Runner Image Provisioner
+2026-02-10T14:39:59.7033136Z Hosted Compute Agent
+2026-02-10T14:39:59.7034295Z Version: 20260123.484
+2026-02-10T14:39:59.7035389Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:39:59.7036784Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:39:59.7038016Z Worker ID: {9f0612c7-2b4a-41d6-92f5-558c8d1f87bb}
+2026-02-10T14:39:59.7039164Z Azure Region: eastus2
+2026-02-10T14:39:59.7039934Z ##[endgroup]
+2026-02-10T14:39:59.7042631Z ##[group]Operating System
+2026-02-10T14:39:59.7043551Z Ubuntu
+2026-02-10T14:39:59.7044212Z 24.04.3
+2026-02-10T14:39:59.7044969Z LTS
+2026-02-10T14:39:59.7045719Z ##[endgroup]
+2026-02-10T14:39:59.7046493Z ##[group]Runner Image
+2026-02-10T14:39:59.7047340Z Image: ubuntu-24.04
+2026-02-10T14:39:59.7048233Z Version: 20260201.15.1
+2026-02-10T14:39:59.7050079Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:39:59.7052955Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:39:59.7054430Z ##[endgroup]
+2026-02-10T14:39:59.7059134Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:39:59.7062383Z Actions: write
+2026-02-10T14:39:59.7063328Z ArtifactMetadata: write
+2026-02-10T14:39:59.7064124Z Attestations: write
+2026-02-10T14:39:59.7064903Z Checks: write
+2026-02-10T14:39:59.7065780Z Contents: write
+2026-02-10T14:39:59.7066567Z Deployments: write
+2026-02-10T14:39:59.7067338Z Discussions: write
+2026-02-10T14:39:59.7068241Z Issues: write
+2026-02-10T14:39:59.7069021Z Metadata: read
+2026-02-10T14:39:59.7069717Z Models: read
+2026-02-10T14:39:59.7070529Z Packages: write
+2026-02-10T14:39:59.7071301Z Pages: write
+2026-02-10T14:39:59.7072488Z PullRequests: write
+2026-02-10T14:39:59.7073330Z RepositoryProjects: write
+2026-02-10T14:39:59.7074264Z SecurityEvents: write
+2026-02-10T14:39:59.7075100Z Statuses: write
+2026-02-10T14:39:59.7075954Z ##[endgroup]
+2026-02-10T14:39:59.7079197Z Secret source: Actions
+2026-02-10T14:39:59.7080205Z Prepare workflow directory
+2026-02-10T14:39:59.7539677Z Prepare all required actions
+2026-02-10T14:39:59.7594765Z Getting action download info
+2026-02-10T14:40:00.0619400Z Download action repository 'actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2026-02-10T14:40:00.3122625Z Complete job name: skills-supplychain / zizmor
+2026-02-10T14:40:00.3779800Z ##[group]Run actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+2026-02-10T14:40:00.3780806Z with:
+2026-02-10T14:40:00.3781301Z   repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.3782281Z   token: ***
+2026-02-10T14:40:00.3782666Z   ssh-strict: true
+2026-02-10T14:40:00.3783077Z   persist-credentials: true
+2026-02-10T14:40:00.3783516Z   clean: true
+2026-02-10T14:40:00.3783911Z   sparse-checkout-cone-mode: true
+2026-02-10T14:40:00.3784386Z   fetch-depth: 1
+2026-02-10T14:40:00.3784772Z   fetch-tags: false
+2026-02-10T14:40:00.3785183Z   lfs: false
+2026-02-10T14:40:00.3785555Z   submodules: false
+2026-02-10T14:40:00.3785963Z   set-safe-directory: true
+2026-02-10T14:40:00.3786648Z ##[endgroup]
+2026-02-10T14:40:00.4635116Z Syncing repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.4636982Z ##[group]Getting Git version info
+2026-02-10T14:40:00.4637734Z Working directory is '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:00.4638998Z [command]/usr/bin/git version
+2026-02-10T14:40:00.4702095Z git version 2.52.0
+2026-02-10T14:40:00.4729526Z ##[endgroup]
+2026-02-10T14:40:00.4744558Z Temporarily overriding HOME='/home/runner/work/_temp/0b6ac01e-62c0-41c3-a1a6-a147cb4fffde' before making global git config changes
+2026-02-10T14:40:00.4746843Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:00.4748797Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:00.4788268Z Deleting the contents of '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:40:00.4791614Z ##[group]Initializing the repository
+2026-02-10T14:40:00.4794820Z [command]/usr/bin/git init /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:00.4898483Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-02-10T14:40:00.4899767Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-02-10T14:40:00.4900970Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-02-10T14:40:00.4902011Z hint: call:
+2026-02-10T14:40:00.4902518Z hint:
+2026-02-10T14:40:00.4903356Z hint: 	git config --global init.defaultBranch <name>
+2026-02-10T14:40:00.4904413Z hint:
+2026-02-10T14:40:00.4905400Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-02-10T14:40:00.4906839Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-02-10T14:40:00.4907870Z hint:
+2026-02-10T14:40:00.4908492Z hint: 	git branch -m <name>
+2026-02-10T14:40:00.4909168Z hint:
+2026-02-10T14:40:00.4909864Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-02-10T14:40:00.4911144Z Initialized empty Git repository in /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox/.git/
+2026-02-10T14:40:00.4913730Z [command]/usr/bin/git remote add origin https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.4944389Z ##[endgroup]
+2026-02-10T14:40:00.4945090Z ##[group]Disabling automatic garbage collection
+2026-02-10T14:40:00.4947016Z [command]/usr/bin/git config --local gc.auto 0
+2026-02-10T14:40:00.4972578Z ##[endgroup]
+2026-02-10T14:40:00.4973250Z ##[group]Setting up auth
+2026-02-10T14:40:00.4977461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:00.5003559Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:00.5338190Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:00.5365572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:00.5581078Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-02-10T14:40:00.5613467Z ##[endgroup]
+2026-02-10T14:40:00.5614317Z ##[group]Fetching the repository
+2026-02-10T14:40:00.5620777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +8014255399565e0e8e6d14a99b780583d14cf23f:refs/remotes/pull/23/merge
+2026-02-10T14:40:00.7915269Z remote: Enumerating objects: 324, done.        
+2026-02-10T14:40:00.7916859Z remote: Counting objects:   0% (1/324)        
+2026-02-10T14:40:00.7918115Z remote: Counting objects:   1% (4/324)        
+2026-02-10T14:40:00.7919121Z remote: Counting objects:   2% (7/324)        
+2026-02-10T14:40:00.7920237Z remote: Counting objects:   3% (10/324)        
+2026-02-10T14:40:00.7921309Z remote: Counting objects:   4% (13/324)        
+2026-02-10T14:40:00.7922634Z remote: Counting objects:   5% (17/324)        
+2026-02-10T14:40:00.7923798Z remote: Counting objects:   6% (20/324)        
+2026-02-10T14:40:00.7924887Z remote: Counting objects:   7% (23/324)        
+2026-02-10T14:40:00.7925964Z remote: Counting objects:   8% (26/324)        
+2026-02-10T14:40:00.7927055Z remote: Counting objects:   9% (30/324)        
+2026-02-10T14:40:00.7928141Z remote: Counting objects:  10% (33/324)        
+2026-02-10T14:40:00.7929196Z remote: Counting objects:  11% (36/324)        
+2026-02-10T14:40:00.7930284Z remote: Counting objects:  12% (39/324)        
+2026-02-10T14:40:00.7931329Z remote: Counting objects:  13% (43/324)        
+2026-02-10T14:40:00.7933157Z remote: Counting objects:  14% (46/324)        
+2026-02-10T14:40:00.7934222Z remote: Counting objects:  15% (49/324)        
+2026-02-10T14:40:00.7935294Z remote: Counting objects:  16% (52/324)        
+2026-02-10T14:40:00.7936406Z remote: Counting objects:  17% (56/324)        
+2026-02-10T14:40:00.7937491Z remote: Counting objects:  18% (59/324)        
+2026-02-10T14:40:00.7938543Z remote: Counting objects:  19% (62/324)        
+2026-02-10T14:40:00.7939630Z remote: Counting objects:  20% (65/324)        
+2026-02-10T14:40:00.7940741Z remote: Counting objects:  21% (69/324)        
+2026-02-10T14:40:00.7941980Z remote: Counting objects:  22% (72/324)        
+2026-02-10T14:40:00.7943000Z remote: Counting objects:  23% (75/324)        
+2026-02-10T14:40:00.7943991Z remote: Counting objects:  24% (78/324)        
+2026-02-10T14:40:00.7945210Z remote: Counting objects:  25% (81/324)        
+2026-02-10T14:40:00.7946221Z remote: Counting objects:  26% (85/324)        
+2026-02-10T14:40:00.7947250Z remote: Counting objects:  27% (88/324)        
+2026-02-10T14:40:00.7948335Z remote: Counting objects:  28% (91/324)        
+2026-02-10T14:40:00.7949389Z remote: Counting objects:  29% (94/324)        
+2026-02-10T14:40:00.7950430Z remote: Counting objects:  30% (98/324)        
+2026-02-10T14:40:00.7951494Z remote: Counting objects:  31% (101/324)        
+2026-02-10T14:40:00.7952805Z remote: Counting objects:  32% (104/324)        
+2026-02-10T14:40:00.7953863Z remote: Counting objects:  33% (107/324)        
+2026-02-10T14:40:00.7954963Z remote: Counting objects:  34% (111/324)        
+2026-02-10T14:40:00.7956019Z remote: Counting objects:  35% (114/324)        
+2026-02-10T14:40:00.7957054Z remote: Counting objects:  36% (117/324)        
+2026-02-10T14:40:00.7958205Z remote: Counting objects:  37% (120/324)        
+2026-02-10T14:40:00.7959274Z remote: Counting objects:  38% (124/324)        
+2026-02-10T14:40:00.7960390Z remote: Counting objects:  39% (127/324)        
+2026-02-10T14:40:00.7961420Z remote: Counting objects:  40% (130/324)        
+2026-02-10T14:40:00.7962790Z remote: Counting objects:  41% (133/324)        
+2026-02-10T14:40:00.7963838Z remote: Counting objects:  42% (137/324)        
+2026-02-10T14:40:00.7964874Z remote: Counting objects:  43% (140/324)        
+2026-02-10T14:40:00.7965956Z remote: Counting objects:  44% (143/324)        
+2026-02-10T14:40:00.7967036Z remote: Counting objects:  45% (146/324)        
+2026-02-10T14:40:00.7968403Z remote: Counting objects:  46% (150/324)        
+2026-02-10T14:40:00.7969545Z remote: Counting objects:  47% (153/324)        
+2026-02-10T14:40:00.7970650Z remote: Counting objects:  48% (156/324)        
+2026-02-10T14:40:00.7971909Z remote: Counting objects:  49% (159/324)        
+2026-02-10T14:40:00.7973031Z remote: Counting objects:  50% (162/324)        
+2026-02-10T14:40:00.7974144Z remote: Counting objects:  51% (166/324)        
+2026-02-10T14:40:00.7975247Z remote: Counting objects:  52% (169/324)        
+2026-02-10T14:40:00.7976334Z remote: Counting objects:  53% (172/324)        
+2026-02-10T14:40:00.7977435Z remote: Counting objects:  54% (175/324)        
+2026-02-10T14:40:00.7978471Z remote: Counting objects:  55% (179/324)        
+2026-02-10T14:40:00.7979602Z remote: Counting objects:  56% (182/324)        
+2026-02-10T14:40:00.7980705Z remote: Counting objects:  57% (185/324)        
+2026-02-10T14:40:00.7981940Z remote: Counting objects:  58% (188/324)        
+2026-02-10T14:40:00.7983019Z remote: Counting objects:  59% (192/324)        
+2026-02-10T14:40:00.7984103Z remote: Counting objects:  60% (195/324)        
+2026-02-10T14:40:00.7985197Z remote: Counting objects:  61% (198/324)        
+2026-02-10T14:40:00.7986279Z remote: Counting objects:  62% (201/324)        
+2026-02-10T14:40:00.7987321Z remote: Counting objects:  63% (205/324)        
+2026-02-10T14:40:00.7988404Z remote: Counting objects:  64% (208/324)        
+2026-02-10T14:40:00.7989481Z remote: Counting objects:  65% (211/324)        
+2026-02-10T14:40:00.7990515Z remote: Counting objects:  66% (214/324)        
+2026-02-10T14:40:00.7992105Z remote: Counting objects:  67% (218/324)        
+2026-02-10T14:40:00.7993192Z remote: Counting objects:  68% (221/324)        
+2026-02-10T14:40:00.7994301Z remote: Counting objects:  69% (224/324)        
+2026-02-10T14:40:00.7995374Z remote: Counting objects:  70% (227/324)        
+2026-02-10T14:40:00.7996463Z remote: Counting objects:  71% (231/324)        
+2026-02-10T14:40:00.7997538Z remote: Counting objects:  72% (234/324)        
+2026-02-10T14:40:00.7998609Z remote: Counting objects:  73% (237/324)        
+2026-02-10T14:40:00.7999539Z remote: Counting objects:  74% (240/324)        
+2026-02-10T14:40:00.8000593Z remote: Counting objects:  75% (243/324)        
+2026-02-10T14:40:00.8001664Z remote: Counting objects:  76% (247/324)        
+2026-02-10T14:40:00.8002982Z remote: Counting objects:  77% (250/324)        
+2026-02-10T14:40:00.8004008Z remote: Counting objects:  78% (253/324)        
+2026-02-10T14:40:00.8004983Z remote: Counting objects:  79% (256/324)        
+2026-02-10T14:40:00.8006001Z remote: Counting objects:  80% (260/324)        
+2026-02-10T14:40:00.8006969Z remote: Counting objects:  81% (263/324)        
+2026-02-10T14:40:00.8007945Z remote: Counting objects:  82% (266/324)        
+2026-02-10T14:40:00.8008873Z remote: Counting objects:  83% (269/324)        
+2026-02-10T14:40:00.8009748Z remote: Counting objects:  84% (273/324)        
+2026-02-10T14:40:00.8010626Z remote: Counting objects:  85% (276/324)        
+2026-02-10T14:40:00.8011554Z remote: Counting objects:  86% (279/324)        
+2026-02-10T14:40:00.8012710Z remote: Counting objects:  87% (282/324)        
+2026-02-10T14:40:00.8013659Z remote: Counting objects:  88% (286/324)        
+2026-02-10T14:40:00.8014657Z remote: Counting objects:  89% (289/324)        
+2026-02-10T14:40:00.8015650Z remote: Counting objects:  90% (292/324)        
+2026-02-10T14:40:00.8016508Z remote: Counting objects:  91% (295/324)        
+2026-02-10T14:40:00.8017458Z remote: Counting objects:  92% (299/324)        
+2026-02-10T14:40:00.8018435Z remote: Counting objects:  93% (302/324)        
+2026-02-10T14:40:00.8019521Z remote: Counting objects:  94% (305/324)        
+2026-02-10T14:40:00.8020612Z remote: Counting objects:  95% (308/324)        
+2026-02-10T14:40:00.8021687Z remote: Counting objects:  96% (312/324)        
+2026-02-10T14:40:00.8022964Z remote: Counting objects:  97% (315/324)        
+2026-02-10T14:40:00.8024290Z remote: Counting objects:  98% (318/324)        
+2026-02-10T14:40:00.8025440Z remote: Counting objects:  99% (321/324)        
+2026-02-10T14:40:00.8026408Z remote: Counting objects: 100% (324/324)        
+2026-02-10T14:40:00.8027519Z remote: Counting objects: 100% (324/324), done.        
+2026-02-10T14:40:00.8028661Z remote: Compressing objects:   0% (1/224)        
+2026-02-10T14:40:00.8029754Z remote: Compressing objects:   1% (3/224)        
+2026-02-10T14:40:00.8030806Z remote: Compressing objects:   2% (5/224)        
+2026-02-10T14:40:00.8032139Z remote: Compressing objects:   3% (7/224)        
+2026-02-10T14:40:00.8033313Z remote: Compressing objects:   4% (9/224)        
+2026-02-10T14:40:00.8034409Z remote: Compressing objects:   5% (12/224)        
+2026-02-10T14:40:00.8035572Z remote: Compressing objects:   6% (14/224)        
+2026-02-10T14:40:00.8036722Z remote: Compressing objects:   7% (16/224)        
+2026-02-10T14:40:00.8037840Z remote: Compressing objects:   8% (18/224)        
+2026-02-10T14:40:00.8038965Z remote: Compressing objects:   9% (21/224)        
+2026-02-10T14:40:00.8040137Z remote: Compressing objects:  10% (23/224)        
+2026-02-10T14:40:00.8041156Z remote: Compressing objects:  11% (25/224)        
+2026-02-10T14:40:00.8042330Z remote: Compressing objects:  12% (27/224)        
+2026-02-10T14:40:00.8043281Z remote: Compressing objects:  13% (30/224)        
+2026-02-10T14:40:00.8044228Z remote: Compressing objects:  14% (32/224)        
+2026-02-10T14:40:00.8045245Z remote: Compressing objects:  15% (34/224)        
+2026-02-10T14:40:00.8046293Z remote: Compressing objects:  16% (36/224)        
+2026-02-10T14:40:00.8047547Z remote: Compressing objects:  17% (39/224)        
+2026-02-10T14:40:00.8048452Z remote: Compressing objects:  18% (41/224)        
+2026-02-10T14:40:00.8049318Z remote: Compressing objects:  19% (43/224)        
+2026-02-10T14:40:00.8050043Z remote: Compressing objects:  20% (45/224)        
+2026-02-10T14:40:00.8050630Z remote: Compressing objects:  21% (48/224)        
+2026-02-10T14:40:00.8051232Z remote: Compressing objects:  22% (50/224)        
+2026-02-10T14:40:00.8052031Z remote: Compressing objects:  23% (52/224)        
+2026-02-10T14:40:00.8052798Z remote: Compressing objects:  24% (54/224)        
+2026-02-10T14:40:00.8053618Z remote: Compressing objects:  25% (56/224)        
+2026-02-10T14:40:00.8054386Z remote: Compressing objects:  26% (59/224)        
+2026-02-10T14:40:00.8055085Z remote: Compressing objects:  27% (61/224)        
+2026-02-10T14:40:00.8055883Z remote: Compressing objects:  28% (63/224)        
+2026-02-10T14:40:00.8056575Z remote: Compressing objects:  29% (65/224)        
+2026-02-10T14:40:00.8057282Z remote: Compressing objects:  30% (68/224)        
+2026-02-10T14:40:00.8057924Z remote: Compressing objects:  31% (70/224)        
+2026-02-10T14:40:00.8058564Z remote: Compressing objects:  32% (72/224)        
+2026-02-10T14:40:00.8059464Z remote: Compressing objects:  33% (74/224)        
+2026-02-10T14:40:00.8060598Z remote: Compressing objects:  34% (77/224)        
+2026-02-10T14:40:00.8061641Z remote: Compressing objects:  35% (79/224)        
+2026-02-10T14:40:00.8062776Z remote: Compressing objects:  36% (81/224)        
+2026-02-10T14:40:00.8063369Z remote: Compressing objects:  37% (83/224)        
+2026-02-10T14:40:00.8064273Z remote: Compressing objects:  38% (86/224)        
+2026-02-10T14:40:00.8065207Z remote: Compressing objects:  39% (88/224)        
+2026-02-10T14:40:00.8065942Z remote: Compressing objects:  40% (90/224)        
+2026-02-10T14:40:00.8066648Z remote: Compressing objects:  41% (92/224)        
+2026-02-10T14:40:00.8067341Z remote: Compressing objects:  42% (95/224)        
+2026-02-10T14:40:00.8068042Z remote: Compressing objects:  43% (97/224)        
+2026-02-10T14:40:00.8068770Z remote: Compressing objects:  44% (99/224)        
+2026-02-10T14:40:00.8069425Z remote: Compressing objects:  45% (101/224)        
+2026-02-10T14:40:00.8070414Z remote: Compressing objects:  46% (104/224)        
+2026-02-10T14:40:00.8071140Z remote: Compressing objects:  47% (106/224)        
+2026-02-10T14:40:00.8072216Z remote: Compressing objects:  48% (108/224)        
+2026-02-10T14:40:00.8073147Z remote: Compressing objects:  49% (110/224)        
+2026-02-10T14:40:00.8074165Z remote: Compressing objects:  50% (112/224)        
+2026-02-10T14:40:00.8075170Z remote: Compressing objects:  51% (115/224)        
+2026-02-10T14:40:00.8076151Z remote: Compressing objects:  52% (117/224)        
+2026-02-10T14:40:00.8076860Z remote: Compressing objects:  53% (119/224)        
+2026-02-10T14:40:00.8077451Z remote: Compressing objects:  54% (121/224)        
+2026-02-10T14:40:00.8078038Z remote: Compressing objects:  55% (124/224)        
+2026-02-10T14:40:00.8078647Z remote: Compressing objects:  56% (126/224)        
+2026-02-10T14:40:00.8079230Z remote: Compressing objects:  57% (128/224)        
+2026-02-10T14:40:00.8079813Z remote: Compressing objects:  58% (130/224)        
+2026-02-10T14:40:00.8080393Z remote: Compressing objects:  59% (133/224)        
+2026-02-10T14:40:00.8080977Z remote: Compressing objects:  60% (135/224)        
+2026-02-10T14:40:00.8081565Z remote: Compressing objects:  61% (137/224)        
+2026-02-10T14:40:00.8082354Z remote: Compressing objects:  62% (139/224)        
+2026-02-10T14:40:00.8083095Z remote: Compressing objects:  63% (142/224)        
+2026-02-10T14:40:00.8084039Z remote: Compressing objects:  64% (144/224)        
+2026-02-10T14:40:00.8085043Z remote: Compressing objects:  65% (146/224)        
+2026-02-10T14:40:00.8085780Z remote: Compressing objects:  66% (148/224)        
+2026-02-10T14:40:00.8086517Z remote: Compressing objects:  67% (151/224)        
+2026-02-10T14:40:00.8087657Z remote: Compressing objects:  68% (153/224)        
+2026-02-10T14:40:00.8088622Z remote: Compressing objects:  69% (155/224)        
+2026-02-10T14:40:00.8089465Z remote: Compressing objects:  70% (157/224)        
+2026-02-10T14:40:00.8090215Z remote: Compressing objects:  71% (160/224)        
+2026-02-10T14:40:00.8091123Z remote: Compressing objects:  72% (162/224)        
+2026-02-10T14:40:00.8092060Z remote: Compressing objects:  73% (164/224)        
+2026-02-10T14:40:00.8092908Z remote: Compressing objects:  74% (166/224)        
+2026-02-10T14:40:00.8093871Z remote: Compressing objects:  75% (168/224)        
+2026-02-10T14:40:00.8094639Z remote: Compressing objects:  76% (171/224)        
+2026-02-10T14:40:00.8095505Z remote: Compressing objects:  77% (173/224)        
+2026-02-10T14:40:00.8096090Z remote: Compressing objects:  78% (175/224)        
+2026-02-10T14:40:00.8096671Z remote: Compressing objects:  79% (177/224)        
+2026-02-10T14:40:00.8097246Z remote: Compressing objects:  80% (180/224)        
+2026-02-10T14:40:00.8097832Z remote: Compressing objects:  81% (182/224)        
+2026-02-10T14:40:00.8098560Z remote: Compressing objects:  82% (184/224)        
+2026-02-10T14:40:00.8099264Z remote: Compressing objects:  83% (186/224)        
+2026-02-10T14:40:00.8099889Z remote: Compressing objects:  84% (189/224)        
+2026-02-10T14:40:00.8100472Z remote: Compressing objects:  85% (191/224)        
+2026-02-10T14:40:00.8101057Z remote: Compressing objects:  86% (193/224)        
+2026-02-10T14:40:00.8101631Z remote: Compressing objects:  87% (195/224)        
+2026-02-10T14:40:00.8102449Z remote: Compressing objects:  88% (198/224)        
+2026-02-10T14:40:00.8103030Z remote: Compressing objects:  89% (200/224)        
+2026-02-10T14:40:00.8103618Z remote: Compressing objects:  90% (202/224)        
+2026-02-10T14:40:00.8104185Z remote: Compressing objects:  91% (204/224)        
+2026-02-10T14:40:00.8104764Z remote: Compressing objects:  92% (207/224)        
+2026-02-10T14:40:00.8105348Z remote: Compressing objects:  93% (209/224)        
+2026-02-10T14:40:00.8105919Z remote: Compressing objects:  94% (211/224)        
+2026-02-10T14:40:00.8106491Z remote: Compressing objects:  95% (213/224)        
+2026-02-10T14:40:00.8107053Z remote: Compressing objects:  96% (216/224)        
+2026-02-10T14:40:00.8107626Z remote: Compressing objects:  97% (218/224)        
+2026-02-10T14:40:00.8108349Z remote: Compressing objects:  98% (220/224)        
+2026-02-10T14:40:00.8108939Z remote: Compressing objects:  99% (222/224)        
+2026-02-10T14:40:00.8109508Z remote: Compressing objects: 100% (224/224)        
+2026-02-10T14:40:00.8110132Z remote: Compressing objects: 100% (224/224), done.        
+2026-02-10T14:40:00.8137558Z Receiving objects:   0% (1/324)
+2026-02-10T14:40:00.8139621Z Receiving objects:   1% (4/324)
+2026-02-10T14:40:00.8141697Z Receiving objects:   2% (7/324)
+2026-02-10T14:40:00.8143272Z Receiving objects:   3% (10/324)
+2026-02-10T14:40:00.8144646Z Receiving objects:   4% (13/324)
+2026-02-10T14:40:00.8145721Z Receiving objects:   5% (17/324)
+2026-02-10T14:40:00.8147179Z Receiving objects:   6% (20/324)
+2026-02-10T14:40:00.8148735Z Receiving objects:   7% (23/324)
+2026-02-10T14:40:00.8149818Z Receiving objects:   8% (26/324)
+2026-02-10T14:40:00.8150338Z Receiving objects:   9% (30/324)
+2026-02-10T14:40:00.8150857Z Receiving objects:  10% (33/324)
+2026-02-10T14:40:00.8361364Z Receiving objects:  11% (36/324)
+2026-02-10T14:40:00.8362450Z Receiving objects:  12% (39/324)
+2026-02-10T14:40:00.8365900Z Receiving objects:  13% (43/324)
+2026-02-10T14:40:00.8366749Z Receiving objects:  14% (46/324)
+2026-02-10T14:40:00.8367537Z Receiving objects:  15% (49/324)
+2026-02-10T14:40:00.8369966Z Receiving objects:  16% (52/324)
+2026-02-10T14:40:00.8370540Z Receiving objects:  17% (56/324)
+2026-02-10T14:40:00.8525651Z Receiving objects:  18% (59/324)
+2026-02-10T14:40:00.8526655Z Receiving objects:  19% (62/324)
+2026-02-10T14:40:00.8530815Z Receiving objects:  20% (65/324)
+2026-02-10T14:40:00.8532038Z Receiving objects:  21% (69/324)
+2026-02-10T14:40:00.8533377Z Receiving objects:  22% (72/324)
+2026-02-10T14:40:00.8534223Z Receiving objects:  23% (75/324)
+2026-02-10T14:40:00.8535139Z Receiving objects:  24% (78/324)
+2026-02-10T14:40:00.8535969Z Receiving objects:  25% (81/324)
+2026-02-10T14:40:00.8536813Z Receiving objects:  26% (85/324)
+2026-02-10T14:40:00.8542191Z Receiving objects:  27% (88/324)
+2026-02-10T14:40:00.8543415Z Receiving objects:  28% (91/324)
+2026-02-10T14:40:00.8544832Z Receiving objects:  29% (94/324)
+2026-02-10T14:40:00.8576073Z Receiving objects:  30% (98/324)
+2026-02-10T14:40:00.8577796Z Receiving objects:  31% (101/324)
+2026-02-10T14:40:00.8578785Z Receiving objects:  32% (104/324)
+2026-02-10T14:40:00.8579783Z Receiving objects:  33% (107/324)
+2026-02-10T14:40:00.8580731Z Receiving objects:  34% (111/324)
+2026-02-10T14:40:00.8581945Z Receiving objects:  35% (114/324)
+2026-02-10T14:40:00.8582929Z Receiving objects:  36% (117/324)
+2026-02-10T14:40:00.8584551Z Receiving objects:  37% (120/324)
+2026-02-10T14:40:00.8585381Z Receiving objects:  38% (124/324)
+2026-02-10T14:40:00.8586178Z Receiving objects:  39% (127/324)
+2026-02-10T14:40:00.8586970Z Receiving objects:  40% (130/324)
+2026-02-10T14:40:00.8587760Z Receiving objects:  41% (133/324)
+2026-02-10T14:40:00.8588533Z Receiving objects:  42% (137/324)
+2026-02-10T14:40:00.8589328Z Receiving objects:  43% (140/324)
+2026-02-10T14:40:00.8590123Z Receiving objects:  44% (143/324)
+2026-02-10T14:40:00.8590906Z Receiving objects:  45% (146/324)
+2026-02-10T14:40:00.8591659Z Receiving objects:  46% (150/324)
+2026-02-10T14:40:00.8592664Z Receiving objects:  47% (153/324)
+2026-02-10T14:40:00.8593457Z Receiving objects:  48% (156/324)
+2026-02-10T14:40:00.8594261Z Receiving objects:  49% (159/324)
+2026-02-10T14:40:00.8595028Z Receiving objects:  50% (162/324)
+2026-02-10T14:40:00.8595809Z Receiving objects:  51% (166/324)
+2026-02-10T14:40:00.8596613Z Receiving objects:  52% (169/324)
+2026-02-10T14:40:00.8597398Z Receiving objects:  53% (172/324)
+2026-02-10T14:40:00.8598195Z Receiving objects:  54% (175/324)
+2026-02-10T14:40:00.8598969Z Receiving objects:  55% (179/324)
+2026-02-10T14:40:00.8599737Z Receiving objects:  56% (182/324)
+2026-02-10T14:40:00.8600481Z Receiving objects:  57% (185/324)
+2026-02-10T14:40:00.8601229Z Receiving objects:  58% (188/324)
+2026-02-10T14:40:00.8602152Z Receiving objects:  59% (192/324)
+2026-02-10T14:40:00.8602911Z Receiving objects:  60% (195/324)
+2026-02-10T14:40:00.8603878Z Receiving objects:  61% (198/324)
+2026-02-10T14:40:00.8604630Z Receiving objects:  62% (201/324)
+2026-02-10T14:40:00.8605368Z Receiving objects:  63% (205/324)
+2026-02-10T14:40:00.8606148Z Receiving objects:  64% (208/324)
+2026-02-10T14:40:00.8606901Z Receiving objects:  65% (211/324)
+2026-02-10T14:40:00.8615935Z Receiving objects:  66% (214/324)
+2026-02-10T14:40:00.8616769Z Receiving objects:  67% (218/324)
+2026-02-10T14:40:00.8617563Z Receiving objects:  68% (221/324)
+2026-02-10T14:40:00.8618310Z Receiving objects:  69% (224/324)
+2026-02-10T14:40:00.8618845Z Receiving objects:  70% (227/324)
+2026-02-10T14:40:00.8619330Z Receiving objects:  71% (231/324)
+2026-02-10T14:40:00.8619796Z Receiving objects:  72% (234/324)
+2026-02-10T14:40:00.8620245Z Receiving objects:  73% (237/324)
+2026-02-10T14:40:00.8620710Z Receiving objects:  74% (240/324)
+2026-02-10T14:40:00.8621191Z Receiving objects:  75% (243/324)
+2026-02-10T14:40:00.8621670Z Receiving objects:  76% (247/324)
+2026-02-10T14:40:00.8622337Z Receiving objects:  77% (250/324)
+2026-02-10T14:40:00.8622803Z Receiving objects:  78% (253/324)
+2026-02-10T14:40:00.8630846Z Receiving objects:  79% (256/324)
+2026-02-10T14:40:00.8633132Z Receiving objects:  80% (260/324)
+2026-02-10T14:40:00.8633961Z Receiving objects:  81% (263/324)
+2026-02-10T14:40:00.8634720Z Receiving objects:  82% (266/324)
+2026-02-10T14:40:00.8635471Z Receiving objects:  83% (269/324)
+2026-02-10T14:40:00.8636212Z Receiving objects:  84% (273/324)
+2026-02-10T14:40:00.8636956Z Receiving objects:  85% (276/324)
+2026-02-10T14:40:00.8637696Z Receiving objects:  86% (279/324)
+2026-02-10T14:40:00.8638659Z Receiving objects:  87% (282/324)
+2026-02-10T14:40:00.8639423Z Receiving objects:  88% (286/324)
+2026-02-10T14:40:00.8640185Z Receiving objects:  89% (289/324)
+2026-02-10T14:40:00.8641316Z remote: Total 324 (delta 76), reused 293 (delta 60), pack-reused 0 (from 0)        
+2026-02-10T14:40:00.8669344Z Receiving objects:  90% (292/324)
+2026-02-10T14:40:00.8670128Z Receiving objects:  91% (295/324)
+2026-02-10T14:40:00.8670650Z Receiving objects:  92% (299/324)
+2026-02-10T14:40:00.8671907Z Receiving objects:  93% (302/324)
+2026-02-10T14:40:00.8673278Z Receiving objects:  94% (305/324)
+2026-02-10T14:40:00.8674300Z Receiving objects:  95% (308/324)
+2026-02-10T14:40:00.8675665Z Receiving objects:  96% (312/324)
+2026-02-10T14:40:00.8676792Z Receiving objects:  97% (315/324)
+2026-02-10T14:40:00.8677724Z Receiving objects:  98% (318/324)
+2026-02-10T14:40:00.8678716Z Receiving objects:  99% (321/324)
+2026-02-10T14:40:00.8679493Z Receiving objects: 100% (324/324)
+2026-02-10T14:40:00.8680574Z Receiving objects: 100% (324/324), 573.70 KiB | 10.24 MiB/s, done.
+2026-02-10T14:40:00.8684818Z Resolving deltas:   0% (0/76)
+2026-02-10T14:40:00.8685667Z Resolving deltas:   1% (1/76)
+2026-02-10T14:40:00.8686405Z Resolving deltas:   2% (2/76)
+2026-02-10T14:40:00.8687157Z Resolving deltas:   3% (3/76)
+2026-02-10T14:40:00.8687989Z Resolving deltas:   5% (4/76)
+2026-02-10T14:40:00.8688780Z Resolving deltas:   6% (5/76)
+2026-02-10T14:40:00.8689853Z Resolving deltas:   7% (6/76)
+2026-02-10T14:40:00.8690943Z Resolving deltas:   9% (7/76)
+2026-02-10T14:40:00.8694273Z Resolving deltas:  10% (8/76)
+2026-02-10T14:40:00.8695423Z Resolving deltas:  11% (9/76)
+2026-02-10T14:40:00.8696340Z Resolving deltas:  13% (10/76)
+2026-02-10T14:40:00.8697202Z Resolving deltas:  14% (11/76)
+2026-02-10T14:40:00.8698074Z Resolving deltas:  15% (12/76)
+2026-02-10T14:40:00.8698931Z Resolving deltas:  17% (13/76)
+2026-02-10T14:40:00.8699806Z Resolving deltas:  18% (14/76)
+2026-02-10T14:40:00.8700686Z Resolving deltas:  19% (15/76)
+2026-02-10T14:40:00.8701598Z Resolving deltas:  21% (16/76)
+2026-02-10T14:40:00.8702732Z Resolving deltas:  22% (17/76)
+2026-02-10T14:40:00.8707621Z Resolving deltas:  23% (18/76)
+2026-02-10T14:40:00.8708712Z Resolving deltas:  25% (19/76)
+2026-02-10T14:40:00.8709700Z Resolving deltas:  26% (20/76)
+2026-02-10T14:40:00.8710912Z Resolving deltas:  27% (21/76)
+2026-02-10T14:40:00.8714475Z Resolving deltas:  28% (22/76)
+2026-02-10T14:40:00.8715867Z Resolving deltas:  30% (23/76)
+2026-02-10T14:40:00.8716679Z Resolving deltas:  31% (24/76)
+2026-02-10T14:40:00.8717148Z Resolving deltas:  32% (25/76)
+2026-02-10T14:40:00.8717608Z Resolving deltas:  34% (26/76)
+2026-02-10T14:40:00.8718364Z Resolving deltas:  35% (27/76)
+2026-02-10T14:40:00.8719087Z Resolving deltas:  36% (28/76)
+2026-02-10T14:40:00.8719806Z Resolving deltas:  38% (29/76)
+2026-02-10T14:40:00.8720514Z Resolving deltas:  39% (30/76)
+2026-02-10T14:40:00.8721225Z Resolving deltas:  40% (31/76)
+2026-02-10T14:40:00.8722330Z Resolving deltas:  42% (32/76)
+2026-02-10T14:40:00.8722864Z Resolving deltas:  43% (33/76)
+2026-02-10T14:40:00.8723313Z Resolving deltas:  44% (34/76)
+2026-02-10T14:40:00.8723759Z Resolving deltas:  46% (35/76)
+2026-02-10T14:40:00.8724207Z Resolving deltas:  47% (36/76)
+2026-02-10T14:40:00.8724657Z Resolving deltas:  48% (37/76)
+2026-02-10T14:40:00.8725095Z Resolving deltas:  50% (38/76)
+2026-02-10T14:40:00.8725534Z Resolving deltas:  51% (39/76)
+2026-02-10T14:40:00.8725986Z Resolving deltas:  52% (40/76)
+2026-02-10T14:40:00.8726430Z Resolving deltas:  53% (41/76)
+2026-02-10T14:40:00.8726874Z Resolving deltas:  55% (42/76)
+2026-02-10T14:40:00.8727315Z Resolving deltas:  56% (43/76)
+2026-02-10T14:40:00.8727759Z Resolving deltas:  57% (44/76)
+2026-02-10T14:40:00.8728198Z Resolving deltas:  59% (45/76)
+2026-02-10T14:40:00.8728651Z Resolving deltas:  60% (46/76)
+2026-02-10T14:40:00.8729134Z Resolving deltas:  61% (47/76)
+2026-02-10T14:40:00.8729578Z Resolving deltas:  63% (48/76)
+2026-02-10T14:40:00.8730032Z Resolving deltas:  64% (49/76)
+2026-02-10T14:40:00.8730645Z Resolving deltas:  65% (50/76)
+2026-02-10T14:40:00.8731088Z Resolving deltas:  67% (51/76)
+2026-02-10T14:40:00.8731522Z Resolving deltas:  68% (52/76)
+2026-02-10T14:40:00.8732255Z Resolving deltas:  69% (53/76)
+2026-02-10T14:40:00.8732712Z Resolving deltas:  71% (54/76)
+2026-02-10T14:40:00.8733152Z Resolving deltas:  72% (55/76)
+2026-02-10T14:40:00.8733591Z Resolving deltas:  73% (56/76)
+2026-02-10T14:40:00.8734034Z Resolving deltas:  75% (57/76)
+2026-02-10T14:40:00.8734482Z Resolving deltas:  76% (58/76)
+2026-02-10T14:40:00.8734925Z Resolving deltas:  77% (59/76)
+2026-02-10T14:40:00.8742813Z Resolving deltas:  78% (60/76)
+2026-02-10T14:40:00.8745941Z Resolving deltas:  81% (62/76)
+2026-02-10T14:40:00.8746704Z Resolving deltas:  82% (63/76)
+2026-02-10T14:40:00.8747431Z Resolving deltas:  84% (64/76)
+2026-02-10T14:40:00.8748156Z Resolving deltas:  85% (65/76)
+2026-02-10T14:40:00.8748870Z Resolving deltas:  86% (66/76)
+2026-02-10T14:40:00.8749573Z Resolving deltas:  88% (67/76)
+2026-02-10T14:40:00.8750301Z Resolving deltas:  89% (68/76)
+2026-02-10T14:40:00.8751001Z Resolving deltas:  90% (69/76)
+2026-02-10T14:40:00.8751713Z Resolving deltas:  92% (70/76)
+2026-02-10T14:40:00.8761017Z Resolving deltas:  93% (71/76)
+2026-02-10T14:40:00.8762093Z Resolving deltas:  94% (72/76)
+2026-02-10T14:40:00.8762797Z Resolving deltas:  96% (73/76)
+2026-02-10T14:40:00.8777220Z Resolving deltas:  97% (74/76)
+2026-02-10T14:40:00.8811343Z Resolving deltas:  98% (75/76)
+2026-02-10T14:40:00.8812349Z Resolving deltas: 100% (76/76)
+2026-02-10T14:40:00.8812954Z Resolving deltas: 100% (76/76), done.
+2026-02-10T14:40:00.8876669Z From https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.8878161Z  * [new ref]         8014255399565e0e8e6d14a99b780583d14cf23f -> pull/23/merge
+2026-02-10T14:40:00.8913746Z ##[endgroup]
+2026-02-10T14:40:00.8914850Z ##[group]Determining the checkout info
+2026-02-10T14:40:00.8917381Z ##[endgroup]
+2026-02-10T14:40:00.8918864Z ##[group]Checking out the ref
+2026-02-10T14:40:00.8921465Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+2026-02-10T14:40:00.9260264Z Note: switching to 'refs/remotes/pull/23/merge'.
+2026-02-10T14:40:00.9263046Z 
+2026-02-10T14:40:00.9263823Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-02-10T14:40:00.9265283Z changes and commit them, and you can discard any commits you make in this
+2026-02-10T14:40:00.9267482Z state without impacting any branches by switching back to a branch.
+2026-02-10T14:40:00.9268724Z 
+2026-02-10T14:40:00.9269283Z If you want to create a new branch to retain commits you create, you may
+2026-02-10T14:40:00.9270557Z do so (now or later) by using -c with the switch command. Example:
+2026-02-10T14:40:00.9271330Z 
+2026-02-10T14:40:00.9271695Z   git switch -c <new-branch-name>
+2026-02-10T14:40:00.9272653Z 
+2026-02-10T14:40:00.9272949Z Or undo this operation with:
+2026-02-10T14:40:00.9273459Z 
+2026-02-10T14:40:00.9273745Z   git switch -
+2026-02-10T14:40:00.9274120Z 
+2026-02-10T14:40:00.9274764Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-02-10T14:40:00.9275631Z 
+2026-02-10T14:40:00.9276255Z HEAD is now at 8014255 Merge a3c50b58ccd16dd68e05290fad3f185bd350892e into 81549e084cdcac892f8beba0e2a38d2fe24a8610
+2026-02-10T14:40:00.9278167Z ##[endgroup]
+2026-02-10T14:40:00.9290638Z [command]/usr/bin/git log -1 --format='%H'
+2026-02-10T14:40:00.9314913Z '8014255399565e0e8e6d14a99b780583d14cf23f'
+2026-02-10T14:40:00.9516798Z ##[group]Run set -euo pipefail
+2026-02-10T14:40:00.9517475Z [36;1mset -euo pipefail[0m
+2026-02-10T14:40:00.9517933Z [36;1mset -x[0m
+2026-02-10T14:40:00.9518624Z [36;1m# Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary[0m
+2026-02-10T14:40:00.9519460Z [36;1mif command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9520062Z [36;1m  echo "zizmor already installed"[0m
+2026-02-10T14:40:00.9520554Z [36;1melse[0m
+2026-02-10T14:40:00.9520949Z [36;1m  # Try GitHub releases first[0m
+2026-02-10T14:40:00.9521670Z [36;1m  REPO_OWNER="zizmorcore"[0m
+2026-02-10T14:40:00.9522348Z [36;1m  REPO_NAME="zizmor"[0m
+2026-02-10T14:40:00.9523343Z [36;1m  LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)[0m
+2026-02-10T14:40:00.9524382Z [36;1m  if [ -n "$LATEST_URL" ]; then[0m
+2026-02-10T14:40:00.9524872Z [36;1m    TMP=$(mktemp -d)[0m
+2026-02-10T14:40:00.9525461Z [36;1m    curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz" || true[0m
+2026-02-10T14:40:00.9526085Z [36;1m    if [ -f "$TMP/zizmor.tgz" ]; then[0m
+2026-02-10T14:40:00.9526940Z [36;1m      tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true[0m
+2026-02-10T14:40:00.9527648Z [36;1m      if [ -f "$TMP/zizmor" ]; then[0m
+2026-02-10T14:40:00.9528334Z [36;1m        sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor || true[0m
+2026-02-10T14:40:00.9528971Z [36;1m      fi[0m
+2026-02-10T14:40:00.9529328Z [36;1m    fi[0m
+2026-02-10T14:40:00.9529708Z [36;1m    rm -rf "$TMP"[0m
+2026-02-10T14:40:00.9530113Z [36;1m  fi[0m
+2026-02-10T14:40:00.9530588Z [36;1m  # Ensure python3 and pip exist; install if possible[0m
+2026-02-10T14:40:00.9531407Z [36;1m  if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9532424Z [36;1m    sudo apt-get update -y || true[0m
+2026-02-10T14:40:00.9533061Z [36;1m    sudo apt-get install -y python3 python3-pip || true[0m
+2026-02-10T14:40:00.9533642Z [36;1m  fi[0m
+2026-02-10T14:40:00.9534222Z [36;1m  # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs[0m
+2026-02-10T14:40:00.9535032Z [36;1m  echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true[0m
+2026-02-10T14:40:00.9535670Z [36;1m  if ! command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9536350Z [36;1m    echo "Falling back to pip install zizmor (user install)"[0m
+2026-02-10T14:40:00.9537211Z [36;1m    python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true[0m
+2026-02-10T14:40:00.9538314Z [36;1m    python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check || true[0m
+2026-02-10T14:40:00.9539124Z [36;1m  fi[0m
+2026-02-10T14:40:00.9539478Z [36;1mfi[0m
+2026-02-10T14:40:00.9575130Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:00.9575613Z ##[endgroup]
+2026-02-10T14:40:00.9653900Z + command -v zizmor
+2026-02-10T14:40:00.9654747Z + REPO_OWNER=zizmorcore
+2026-02-10T14:40:00.9655435Z + REPO_NAME=zizmor
+2026-02-10T14:40:00.9660737Z ++ gh api repos/zizmorcore/zizmor/releases/latest --jq '.assets[]?.browser_download_url'
+2026-02-10T14:40:00.9662331Z ++ head -n1
+2026-02-10T14:40:04.1168235Z ++ true
+2026-02-10T14:40:04.1169308Z + LATEST_URL=
+2026-02-10T14:40:04.1170021Z + '[' -n '' ']'
+2026-02-10T14:40:04.1170478Z + command -v python3
+2026-02-10T14:40:04.1171310Z + command -v pip3
+2026-02-10T14:40:04.1172405Z + echo /home/runner/.local/bin
+2026-02-10T14:40:04.1173471Z + command -v zizmor
+2026-02-10T14:40:04.1174184Z + echo 'Falling back to pip install zizmor (user install)'
+2026-02-10T14:40:04.1175037Z Falling back to pip install zizmor (user install)
+2026-02-10T14:40:04.1177364Z + python3 -m pip install --user --upgrade pip setuptools wheel --no-input
+2026-02-10T14:40:07.2184278Z Requirement already satisfied: pip in /usr/lib/python3/dist-packages (24.0)
+2026-02-10T14:40:07.3358187Z Collecting pip
+2026-02-10T14:40:07.3816934Z   Downloading pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+2026-02-10T14:40:07.3860014Z Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (68.1.2)
+2026-02-10T14:40:07.5779376Z Collecting setuptools
+2026-02-10T14:40:07.5860704Z   Downloading setuptools-82.0.0-py3-none-any.whl.metadata (6.6 kB)
+2026-02-10T14:40:07.5911233Z Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.42.0)
+2026-02-10T14:40:07.6257218Z Collecting wheel
+2026-02-10T14:40:07.6326881Z   Downloading wheel-0.46.3-py3-none-any.whl.metadata (2.4 kB)
+2026-02-10T14:40:07.6730849Z Requirement already satisfied: packaging>=24.0 in /usr/lib/python3/dist-packages (from wheel) (24.0)
+2026-02-10T14:40:07.6826558Z Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+2026-02-10T14:40:07.7220401Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 48.8 MB/s eta 0:00:00
+2026-02-10T14:40:07.7297155Z Downloading setuptools-82.0.0-py3-none-any.whl (1.0 MB)
+2026-02-10T14:40:07.7398254Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 123.7 MB/s eta 0:00:00
+2026-02-10T14:40:07.7477996Z Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+2026-02-10T14:40:08.0837348Z Installing collected packages: wheel, setuptools, pip
+2026-02-10T14:40:09.4092268Z Successfully installed pip-26.0.1 setuptools-82.0.0 wheel-0.46.3
+2026-02-10T14:40:09.4782694Z + python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check
+2026-02-10T14:40:09.9221201Z Collecting zizmor
+2026-02-10T14:40:09.9897464Z   Downloading zizmor-1.22.0-py3-none-manylinux_2_28_x86_64.whl.metadata (4.3 kB)
+2026-02-10T14:40:10.0011075Z Downloading zizmor-1.22.0-py3-none-manylinux_2_28_x86_64.whl (8.0 MB)
+2026-02-10T14:40:10.2785915Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 32.7 MB/s  0:00:00
+2026-02-10T14:40:10.3492359Z Installing collected packages: zizmor
+2026-02-10T14:40:10.4510988Z Successfully installed zizmor-1.22.0
+2026-02-10T14:40:10.4984255Z ##[group]Run set -e
+2026-02-10T14:40:10.4984541Z [36;1mset -e[0m
+2026-02-10T14:40:10.4984747Z [36;1mset -x[0m
+2026-02-10T14:40:10.4985015Z [36;1mmkdir -p evidence/_acceptance/20260210T053239Z/skills/[0m
+2026-02-10T14:40:10.4985387Z [36;1mif command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:10.4985871Z [36;1m  zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4986318Z [36;1m  rc=${PIPESTATUS[0]}[0m
+2026-02-10T14:40:10.4986546Z [36;1m  if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T14:40:10.4986952Z [36;1m    echo "zizmor exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4987390Z [36;1m    exit $rc[0m
+2026-02-10T14:40:10.4987583Z [36;1m  fi[0m
+2026-02-10T14:40:10.4987741Z [36;1melse[0m
+2026-02-10T14:40:10.4988347Z [36;1m  echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4988996Z [36;1m  exit 1[0m
+2026-02-10T14:40:10.4989165Z [36;1mfi[0m
+2026-02-10T14:40:10.5023971Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:10.5024211Z env:
+2026-02-10T14:40:10.5024804Z   GITHUB_TOKEN: ***
+2026-02-10T14:40:10.5025002Z ##[endgroup]
+2026-02-10T14:40:10.5076559Z + mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+2026-02-10T14:40:10.5089567Z + command -v zizmor
+2026-02-10T14:40:10.5092388Z + zizmor .github/workflows
+2026-02-10T14:40:10.5094365Z + tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+2026-02-10T14:40:10.5117672Z 🌈 zizmor v1.22.0
+2026-02-10T14:40:10.5477576Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/ci.yml
+2026-02-10T14:40:10.5494541Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/omoc-mvu-quality-gates-ssot.yml
+2026-02-10T14:40:10.5511616Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/skills_supplychain.yml
+2026-02-10T14:40:10.5513602Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5514737Z   [1m[94m--> [0m.github/workflows/ci.yml:16:9
+2026-02-10T14:40:10.5515332Z    [1m[94m|[0m
+2026-02-10T14:40:10.5516202Z [1m[94m16[0m [1m[94m|[0m       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5517681Z    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5518640Z    [1m[94m|[0m
+2026-02-10T14:40:10.5519235Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5520371Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5521585Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5522590Z 
+2026-02-10T14:40:10.5523759Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5524861Z   [1m[94m--> [0m.github/workflows/ci.yml:62:9
+2026-02-10T14:40:10.5525417Z    [1m[94m|[0m
+2026-02-10T14:40:10.5526125Z [1m[94m62[0m [1m[94m|[0m       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5527324Z    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5528097Z    [1m[94m|[0m
+2026-02-10T14:40:10.5528567Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5529301Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5530238Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5530637Z 
+2026-02-10T14:40:10.5531185Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5531655Z   [1m[94m--> [0m.github/workflows/ci.yml:1:1
+2026-02-10T14:40:10.5532184Z    [1m[94m|[0m
+2026-02-10T14:40:10.5532471Z [1m[94m 1[0m [1m[94m|[0m [1m[33m/[0m name: OMOC-MVU CI
+2026-02-10T14:40:10.5532810Z [1m[94m 2[0m [1m[94m|[0m [1m[33m|[0m
+2026-02-10T14:40:10.5533103Z [1m[94m 3[0m [1m[94m|[0m [1m[33m|[0m on:
+2026-02-10T14:40:10.5533422Z [1m[94m 4[0m [1m[94m|[0m [1m[33m|[0m   push:
+2026-02-10T14:40:10.5533718Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5534013Z [1m[94m68[0m [1m[94m|[0m [1m[33m|[0m         run: |
+2026-02-10T14:40:10.5534583Z [1m[94m69[0m [1m[94m|[0m [1m[33m|[0m           find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:10.5535499Z    [1m[94m|[0m [1m[33m|_________________________________________________________________________________^[0m [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5536081Z    [1m[94m|[0m
+2026-02-10T14:40:10.5536338Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5536952Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5537363Z 
+2026-02-10T14:40:10.5537623Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5538048Z   [1m[94m--> [0m.github/workflows/ci.yml:11:3
+2026-02-10T14:40:10.5538325Z    [1m[94m|[0m
+2026-02-10T14:40:10.5538598Z [1m[94m11[0m [1m[94m|[0m [1m[33m/[0m   ssot-validation:
+2026-02-10T14:40:10.5539006Z [1m[94m12[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5539448Z [1m[94m13[0m [1m[94m|[0m [1m[33m|[0m     name: Validate SSOT Structure
+2026-02-10T14:40:10.5539798Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5540245Z [1m[94m54[0m [1m[94m|[0m [1m[33m|[0m             echo "⚠ No evidence directory (OK for initial commits)"
+2026-02-10T14:40:10.5540743Z [1m[94m55[0m [1m[94m|[0m [1m[33m|[0m           fi
+2026-02-10T14:40:10.5541317Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m^[0m
+2026-02-10T14:40:10.5541660Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m|[0m
+2026-02-10T14:40:10.5542245Z    [1m[94m|[0m [1m[33m|____________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5542728Z    [1m[94m|[0m              [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5543376Z    [1m[94m|[0m
+2026-02-10T14:40:10.5543825Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5544880Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5545829Z 
+2026-02-10T14:40:10.5546069Z + rc=14
+2026-02-10T14:40:10.5546393Z + '[' 14 -ne 0 ']'
+2026-02-10T14:40:10.5546698Z + echo 'zizmor exited with 14'
+2026-02-10T14:40:10.5547053Z + exit 14
+2026-02-10T14:40:10.5547904Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5548718Z   [1m[94m--> [0m.github/workflows/ci.yml:57:3
+2026-02-10T14:40:10.5549038Z    [1m[94m|[0m
+2026-02-10T14:40:10.5549315Z [1m[94m57[0m [1m[94m|[0m [1m[33m/[0m   link-check:
+2026-02-10T14:40:10.5549730Z [1m[94m58[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5550179Z [1m[94m59[0m [1m[94m|[0m [1m[33m|[0m     name: Check Documentation Links
+2026-02-10T14:40:10.5550539Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5550836Z [1m[94m68[0m [1m[94m|[0m [1m[33m|[0m         run: |
+2026-02-10T14:40:10.5551398Z [1m[94m69[0m [1m[94m|[0m [1m[33m|[0m           find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:10.5552280Z    [1m[94m|[0m [1m[33m|[0m                                                                                 [1m[33m^[0m
+2026-02-10T14:40:10.5553019Z    [1m[94m|[0m [1m[33m|[0m                                                                                 [1m[33m|[0m
+2026-02-10T14:40:10.5553679Z    [1m[94m|[0m [1m[33m|_________________________________________________________________________________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5554419Z    [1m[94m|[0m                                                                                   [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5554892Z    [1m[94m|[0m
+2026-02-10T14:40:10.5555159Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5555751Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5556185Z 
+2026-02-10T14:40:10.5556504Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5557069Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:37:9
+2026-02-10T14:40:10.5557430Z    [1m[94m|[0m
+2026-02-10T14:40:10.5557692Z [1m[94m37[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5558000Z    [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5558495Z [1m[94m38[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5559254Z    [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5559759Z    [1m[94m|[0m
+2026-02-10T14:40:10.5560008Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5560366Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5560911Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5561266Z 
+2026-02-10T14:40:10.5561578Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5562372Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:134:9
+2026-02-10T14:40:10.5562726Z     [1m[94m|[0m
+2026-02-10T14:40:10.5562991Z [1m[94m134[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5563304Z     [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5563790Z [1m[94m135[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5564561Z     [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5565065Z     [1m[94m|[0m
+2026-02-10T14:40:10.5565322Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5565825Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5566363Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5566730Z 
+2026-02-10T14:40:10.5567051Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5567613Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:177:9
+2026-02-10T14:40:10.5567965Z     [1m[94m|[0m
+2026-02-10T14:40:10.5568215Z [1m[94m177[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5568523Z     [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5569020Z [1m[94m178[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5569784Z     [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5570297Z     [1m[94m|[0m
+2026-02-10T14:40:10.5570542Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5570896Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5571530Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5572133Z 
+2026-02-10T14:40:10.5572410Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5572928Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:21:3
+2026-02-10T14:40:10.5573273Z    [1m[94m|[0m
+2026-02-10T14:40:10.5573511Z [1m[94m21[0m [1m[94m|[0m   checks: write
+2026-02-10T14:40:10.5573982Z    [1m[94m|[0m   [1m[33m^^^^^^^^^^^^^[0m [1m[33mchecks: write is overly broad at the workflow level[0m
+2026-02-10T14:40:10.5574389Z    [1m[94m|[0m
+2026-02-10T14:40:10.5574652Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5575246Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5575653Z 
+2026-02-10T14:40:10.5575905Z [1m[91merror[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5576410Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:22:3
+2026-02-10T14:40:10.5576747Z    [1m[94m|[0m
+2026-02-10T14:40:10.5576993Z [1m[94m22[0m [1m[94m|[0m   deployments: write
+2026-02-10T14:40:10.5577507Z    [1m[94m|[0m   [1m[91m^^^^^^^^^^^^^^^^^^[0m [1m[91mdeployments: write is overly broad at the workflow level[0m
+2026-02-10T14:40:10.5577936Z    [1m[94m|[0m
+2026-02-10T14:40:10.5578180Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5578773Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5579164Z 
+2026-02-10T14:40:10.5579443Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5579981Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:47:32
+2026-02-10T14:40:10.5580333Z    [1m[94m|[0m
+2026-02-10T14:40:10.5580556Z [1m[94m42[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5580907Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5581207Z [1m[94m...[0m
+2026-02-10T14:40:10.5581644Z [1m[94m47[0m [1m[94m|[0m             echo "HEAD_SHA=${{ github.event.merge_group.head_sha }}" >> $GITHUB_OUTPUT
+2026-02-10T14:40:10.5582530Z    [1m[94m|[0m                                [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5582966Z    [1m[94m|[0m
+2026-02-10T14:40:10.5583217Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5583568Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5584292Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5584687Z 
+2026-02-10T14:40:10.5584960Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5585499Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:65:28
+2026-02-10T14:40:10.5585846Z    [1m[94m|[0m
+2026-02-10T14:40:10.5586066Z [1m[94m63[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5586409Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5586955Z [1m[94m64[0m [1m[94m|[0m           # Read workflow_dispatch inputs (if any) and echo to logs for traceability
+2026-02-10T14:40:10.5587617Z [1m[94m65[0m [1m[94m|[0m           FORCE_NEEDS='${{ github.event.inputs.force_needs_upgrade_gate }}'
+2026-02-10T14:40:10.5588327Z    [1m[94m|[0m                            [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5588775Z    [1m[94m|[0m
+2026-02-10T14:40:10.5589032Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5589382Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5590071Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5590462Z 
+2026-02-10T14:40:10.5590737Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5591271Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:66:29
+2026-02-10T14:40:10.5591618Z    [1m[94m|[0m
+2026-02-10T14:40:10.5592139Z [1m[94m63[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5592577Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5592882Z [1m[94m...[0m
+2026-02-10T14:40:10.5593297Z [1m[94m66[0m [1m[94m|[0m           FORCE_TARGET='${{ github.event.inputs.force_target_environment }}'
+2026-02-10T14:40:10.5594013Z    [1m[94m|[0m                             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5594465Z    [1m[94m|[0m
+2026-02-10T14:40:10.5594725Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5595079Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5595654Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5596038Z 
+2026-02-10T14:40:10.5596309Z [1m[94minfo[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5596847Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:141:41
+2026-02-10T14:40:10.5597204Z     [1m[94m|[0m
+2026-02-10T14:40:10.5597432Z [1m[94m138[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5597784Z     [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5598094Z [1m[94m...[0m
+2026-02-10T14:40:10.5598539Z [1m[94m141[0m [1m[94m|[0m           echo "target_environment: ${{ needs.router.outputs.target_environment }}"
+2026-02-10T14:40:10.5599289Z     [1m[94m|[0m                                         [1m[94m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[94mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5599754Z     [1m[94m|[0m
+2026-02-10T14:40:10.5600006Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5600355Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5600918Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5601301Z 
+2026-02-10T14:40:10.5601566Z [1m[94minfo[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5602454Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:182:62
+2026-02-10T14:40:10.5602982Z     [1m[94m|[0m
+2026-02-10T14:40:10.5603218Z [1m[94m181[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5603565Z     [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5604210Z [1m[94m182[0m [1m[94m|[0m           echo "Upgrade gate entered: needs_upgrade_gate=${{ needs.router.outputs.needs_upgrade_gate }}"
+2026-02-10T14:40:10.5605059Z     [1m[94m|[0m                                                              [1m[94m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[94mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5605540Z     [1m[94m|[0m
+2026-02-10T14:40:10.5605795Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5606150Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5606714Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5607107Z 
+2026-02-10T14:40:10.5607374Z [1m[94minfo[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5607899Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:183:41
+2026-02-10T14:40:10.5608255Z     [1m[94m|[0m
+2026-02-10T14:40:10.5608593Z [1m[94m181[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5608952Z     [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5609590Z [1m[94m182[0m [1m[94m|[0m           echo "Upgrade gate entered: needs_upgrade_gate=${{ needs.router.outputs.needs_upgrade_gate }}"
+2026-02-10T14:40:10.5610353Z [1m[94m183[0m [1m[94m|[0m           echo "Target environment: ${{ needs.router.outputs.target_environment }}"
+2026-02-10T14:40:10.5611091Z     [1m[94m|[0m                                         [1m[94m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[94mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5611547Z     [1m[94m|[0m
+2026-02-10T14:40:10.5612038Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5612418Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5613012Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5613411Z 
+2026-02-10T14:40:10.5613737Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5614280Z   [1m[94m--> [0m.github/workflows/skills_supplychain.yml:13:9
+2026-02-10T14:40:10.5614603Z    [1m[94m|[0m
+2026-02-10T14:40:10.5614856Z [1m[94m13[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5615164Z    [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5615666Z [1m[94m14[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+2026-02-10T14:40:10.5616436Z    [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5616957Z    [1m[94m|[0m
+2026-02-10T14:40:10.5617205Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5617561Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5618101Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5618468Z 
+2026-02-10T14:40:10.5618785Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5619322Z   [1m[94m--> [0m.github/workflows/skills_supplychain.yml:92:9
+2026-02-10T14:40:10.5619633Z    [1m[94m|[0m
+2026-02-10T14:40:10.5619888Z [1m[94m92[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5620186Z    [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5620685Z [1m[94m93[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+2026-02-10T14:40:10.5621615Z    [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5622352Z    [1m[94m|[0m
+2026-02-10T14:40:10.5622635Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5622994Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5623543Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5623917Z 
+2026-02-10T14:40:10.5624233Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5624777Z    [1m[94m--> [0m.github/workflows/skills_supplychain.yml:155:9
+2026-02-10T14:40:10.5625100Z     [1m[94m|[0m
+2026-02-10T14:40:10.5625354Z [1m[94m155[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5625666Z     [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5626167Z [1m[94m156[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5627070Z     [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5627595Z     [1m[94m|[0m
+2026-02-10T14:40:10.5627848Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5628210Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5628741Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5629105Z 
+2026-02-10T14:40:10.5629357Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5629829Z    [1m[94m--> [0m.github/workflows/skills_supplychain.yml:2:1
+2026-02-10T14:40:10.5630142Z     [1m[94m|[0m
+2026-02-10T14:40:10.5630438Z [1m[94m  2[0m [1m[94m|[0m [1m[33m/[0m name: skills-supplychain
+2026-02-10T14:40:10.5630796Z [1m[94m  3[0m [1m[94m|[0m [1m[33m|[0m
+2026-02-10T14:40:10.5631096Z [1m[94m  4[0m [1m[94m|[0m [1m[33m|[0m on:
+2026-02-10T14:40:10.5631439Z [1m[94m  5[0m [1m[94m|[0m [1m[33m|[0m   pull_request: {}
+2026-02-10T14:40:10.5631953Z [1m[94m...[0m   [1m[33m|[0m
+2026-02-10T14:40:10.5632292Z [1m[94m163[0m [1m[94m|[0m [1m[33m|[0m         env:
+2026-02-10T14:40:10.5632823Z [1m[94m164[0m [1m[94m|[0m [1m[33m|[0m           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+2026-02-10T14:40:10.5633539Z     [1m[94m|[0m [1m[33m|____________________________________________________^[0m [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5634050Z     [1m[94m|[0m
+2026-02-10T14:40:10.5634314Z     [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5634893Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5635306Z 
+2026-02-10T14:40:10.5635555Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5636030Z   [1m[94m--> [0m.github/workflows/skills_supplychain.yml:9:3
+2026-02-10T14:40:10.5636343Z    [1m[94m|[0m
+2026-02-10T14:40:10.5636603Z [1m[94m 9[0m [1m[94m|[0m [1m[33m/[0m   pinact:
+2026-02-10T14:40:10.5637015Z [1m[94m10[0m [1m[94m|[0m [1m[33m|[0m     name: skills-supplychain / pinact
+2026-02-10T14:40:10.5637469Z [1m[94m11[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5637844Z [1m[94m12[0m [1m[94m|[0m [1m[33m|[0m     steps:
+2026-02-10T14:40:10.5638142Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5638437Z [1m[94m85[0m [1m[94m|[0m [1m[33m|[0m             fi
+2026-02-10T14:40:10.5638796Z [1m[94m86[0m [1m[94m|[0m [1m[33m|[0m           fi
+2026-02-10T14:40:10.5639137Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m^[0m
+2026-02-10T14:40:10.5639605Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m|[0m
+2026-02-10T14:40:10.5639949Z    [1m[94m|[0m [1m[33m|____________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5640410Z    [1m[94m|[0m              [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5640802Z    [1m[94m|[0m
+2026-02-10T14:40:10.5641057Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5641636Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5642212Z 
+2026-02-10T14:40:10.5642476Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5642955Z    [1m[94m--> [0m.github/workflows/skills_supplychain.yml:88:3
+2026-02-10T14:40:10.5643273Z     [1m[94m|[0m
+2026-02-10T14:40:10.5643523Z [1m[94m 88[0m [1m[94m|[0m [1m[33m/[0m   zizmor:
+2026-02-10T14:40:10.5643935Z [1m[94m 89[0m [1m[94m|[0m [1m[33m|[0m     name: skills-supplychain / zizmor
+2026-02-10T14:40:10.5644387Z [1m[94m 90[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5644764Z [1m[94m 91[0m [1m[94m|[0m [1m[33m|[0m     steps:
+2026-02-10T14:40:10.5645065Z [1m[94m...[0m   [1m[33m|[0m
+2026-02-10T14:40:10.5645498Z [1m[94m148[0m [1m[94m|[0m [1m[33m|[0m             exit 1
+2026-02-10T14:40:10.5645876Z [1m[94m149[0m [1m[94m|[0m [1m[33m|[0m           fi
+2026-02-10T14:40:10.5646214Z     [1m[94m|[0m [1m[33m|[0m            [1m[33m^[0m
+2026-02-10T14:40:10.5646581Z     [1m[94m|[0m [1m[33m|[0m            [1m[33m|[0m
+2026-02-10T14:40:10.5646928Z     [1m[94m|[0m [1m[33m|____________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5647399Z     [1m[94m|[0m              [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5647785Z     [1m[94m|[0m
+2026-02-10T14:40:10.5648038Z     [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5648617Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5649024Z 
+2026-02-10T14:40:10.5649273Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5649764Z    [1m[94m--> [0m.github/workflows/skills_supplychain.yml:151:3
+2026-02-10T14:40:10.5650073Z     [1m[94m|[0m
+2026-02-10T14:40:10.5650334Z [1m[94m151[0m [1m[94m|[0m [1m[33m/[0m   scorecard:
+2026-02-10T14:40:10.5650764Z [1m[94m152[0m [1m[94m|[0m [1m[33m|[0m     name: skills-supplychain / scorecard
+2026-02-10T14:40:10.5651219Z [1m[94m153[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5651598Z [1m[94m154[0m [1m[94m|[0m [1m[33m|[0m     steps:
+2026-02-10T14:40:10.5652125Z [1m[94m...[0m   [1m[33m|[0m
+2026-02-10T14:40:10.5652431Z [1m[94m163[0m [1m[94m|[0m [1m[33m|[0m         env:
+2026-02-10T14:40:10.5652870Z [1m[94m164[0m [1m[94m|[0m [1m[33m|[0m           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+2026-02-10T14:40:10.5653385Z     [1m[94m|[0m [1m[33m|[0m                                                    [1m[33m^[0m
+2026-02-10T14:40:10.5653856Z     [1m[94m|[0m [1m[33m|[0m                                                    [1m[33m|[0m
+2026-02-10T14:40:10.5654362Z     [1m[94m|[0m [1m[33m|____________________________________________________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5654988Z     [1m[94m|[0m                                                      [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5655420Z     [1m[94m|[0m
+2026-02-10T14:40:10.5655677Z     [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5656254Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5656656Z 
+2026-02-10T14:40:10.5657172Z [32m36[39m findings ([1m[93m13[39m suppressed, [92m14[39m fixable[0m): [35m3[39m informational, [36m0[39m low, [33m16[39m medium, [31m4[39m high
+2026-02-10T14:40:10.5668711Z ##[error]Process completed with exit code 14.
+2026-02-10T14:40:10.5766004Z Post job cleanup.
+2026-02-10T14:40:10.6478061Z [command]/usr/bin/git version
+2026-02-10T14:40:10.6512524Z git version 2.52.0
+2026-02-10T14:40:10.6555077Z Temporarily overriding HOME='/home/runner/work/_temp/c7857206-5d67-423a-ad17-f3c345b90a00' before making global git config changes
+2026-02-10T14:40:10.6556452Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:10.6559899Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:10.6590613Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:10.6619189Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:10.6841047Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:10.6860092Z http.https://github.com/.extraheader
+2026-02-10T14:40:10.6871045Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-02-10T14:40:10.6902450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:10.7220745Z Cleaning up orphan processes

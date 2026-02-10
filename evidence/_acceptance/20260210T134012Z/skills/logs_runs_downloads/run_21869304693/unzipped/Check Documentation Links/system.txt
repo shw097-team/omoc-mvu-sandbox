@@ -1,0 +1,8 @@
+2026-02-10T14:39:56.7660000Z Evaluating link-check.if
+2026-02-10T14:39:56.7660000Z Evaluating: success()
+2026-02-10T14:39:56.7660000Z Result: true
+2026-02-10T14:39:56.9540000Z Requested labels: ubuntu-latest
+2026-02-10T14:39:56.9540000Z Job defined at: Spartoi-development-team/omoc-mvu-sandbox/.github/workflows/ci.yml@refs/pull/23/merge
+2026-02-10T14:39:56.9540000Z Waiting for a runner to pick up this job...
+2026-02-10T14:39:57.2500000Z Job is about to start running on the hosted runner: GitHub Actions 1000000634
+2026-02-10T14:39:57.2490000Z Job is waiting for a hosted runner to come online.

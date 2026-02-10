@@ -1,0 +1,10 @@
+﻿2026-02-10T14:40:01.7618720Z ##[group]Run npm install -g markdown-link-check
+2026-02-10T14:40:01.7620507Z [36;1mnpm install -g markdown-link-check[0m
+2026-02-10T14:40:01.7657253Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:01.7658334Z ##[endgroup]
+2026-02-10T14:40:04.9344053Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-02-10T14:40:05.4245221Z 
+2026-02-10T14:40:05.4245911Z added 72 packages in 3s
+2026-02-10T14:40:05.4246378Z 
+2026-02-10T14:40:05.4246633Z 20 packages are looking for funding
+2026-02-10T14:40:05.4247359Z   run `npm fund` for details

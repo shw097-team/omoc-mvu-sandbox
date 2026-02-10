@@ -1,0 +1,10 @@
+﻿2026-02-10T14:40:02.4251763Z ##[group]Run if [[ -d "evidence/_local" ]]; then
+2026-02-10T14:40:02.4253141Z [36;1mif [[ -d "evidence/_local" ]]; then[0m
+2026-02-10T14:40:02.4254490Z [36;1m  echo "✓ Evidence directory exists"[0m
+2026-02-10T14:40:02.4255937Z [36;1m  ls -lh evidence/_local/ | head -n 10[0m
+2026-02-10T14:40:02.4257350Z [36;1melse[0m
+2026-02-10T14:40:02.4258481Z [36;1m  echo "⚠ No evidence directory (OK for initial commits)"[0m
+2026-02-10T14:40:02.4259999Z [36;1mfi[0m
+2026-02-10T14:40:02.4292110Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:02.4293102Z ##[endgroup]
+2026-02-10T14:40:02.4353361Z ⚠ No evidence directory (OK for initial commits)

@@ -1,0 +1,13 @@
+﻿2026-02-10T14:40:03.5914631Z ##[group]Run find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:03.5915238Z [36;1mfind docs -name '*.md' -exec markdown-link-check --quiet {} \; || true[0m
+2026-02-10T14:40:03.5935831Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:03.5936136Z ##[endgroup]
+2026-02-10T14:40:08.8934469Z 
+2026-02-10T14:40:08.8935236Z   ERROR: 2 dead links found in docs/reference/Web_Evidence_Appendix.md !
+2026-02-10T14:40:08.8940363Z   [✖] https://docs.github.com/en/actions/deployment/managing-environments-for-deployment → Status: 404
+2026-02-10T14:40:08.8941557Z   [✖] https://docs.github.com/en/actions/deployment/reviewing-deployments → Status: 404
+2026-02-10T14:40:11.4962436Z 
+2026-02-10T14:40:11.4964509Z   ERROR: 3 dead links found in docs/reference/SOURCE_OMOC-MVU_Package_v0.2.0-r1_VERBATIM.md !
+2026-02-10T14:40:11.4966282Z   [✖] https://docs.github.com/en/actions/deployment/managing-environments-for-deployment → Status: 404
+2026-02-10T14:40:11.4967695Z   [✖] https://docs.github.com/en/actions/deployment/reviewing-deployments → Status: 404
+2026-02-10T14:40:11.4968831Z   [✖] https://example.local/omoc-mvu/router%5C_decision.schema.json → Status: 0

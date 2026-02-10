@@ -1,0 +1,68 @@
+﻿2026-02-10T14:40:01.3712729Z ##[group]Run # Read workflow_dispatch inputs (if any) and echo to logs for traceability
+2026-02-10T14:40:01.3713939Z [36;1m# Read workflow_dispatch inputs (if any) and echo to logs for traceability[0m
+2026-02-10T14:40:01.3714740Z [36;1mFORCE_NEEDS=''[0m
+2026-02-10T14:40:01.3715209Z [36;1mFORCE_TARGET=''[0m
+2026-02-10T14:40:01.3715825Z [36;1mecho "FORCE_NEEDS_INPUT=$FORCE_NEEDS"[0m
+2026-02-10T14:40:01.3716575Z [36;1mecho "FORCE_TARGET_INPUT=$FORCE_TARGET"[0m
+2026-02-10T14:40:01.3717275Z [36;1m[0m
+2026-02-10T14:40:01.3717779Z [36;1m# Default outputs[0m
+2026-02-10T14:40:01.3718307Z [36;1mneeds_upgrade_gate=false[0m
+2026-02-10T14:40:01.3718915Z [36;1mtarget_environment=omoc-default[0m
+2026-02-10T14:40:01.3719704Z [36;1mdispatch_profile=default[0m
+2026-02-10T14:40:01.3720306Z [36;1m[0m
+2026-02-10T14:40:01.3720836Z [36;1mif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then[0m
+2026-02-10T14:40:01.3721675Z [36;1m  # Example: use PR labels to decide (safe default)[0m
+2026-02-10T14:40:01.3722692Z [36;1m  if jq -e '.rules' .omoc/router_decision.json >/dev/null 2>&1; then[0m
+2026-02-10T14:40:01.3723830Z [36;1m    target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)[0m
+2026-02-10T14:40:01.3724784Z [36;1m  fi[0m
+2026-02-10T14:40:01.3725283Z [36;1mfi[0m
+2026-02-10T14:40:01.3725666Z [36;1m[0m
+2026-02-10T14:40:01.3726600Z [36;1mif [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then[0m
+2026-02-10T14:40:01.3727739Z [36;1m  # For merge_group we require .omoc/router_decision.json when omoc-advanced is expected[0m
+2026-02-10T14:40:01.3728655Z [36;1m  if [ -f .omoc/router_decision.json ]; then[0m
+2026-02-10T14:40:01.3729774Z [36;1m    # parse simple rule: if any rule targets omoc-advanced for branch main[0m
+2026-02-10T14:40:01.3730841Z [36;1m    target_environment=$(jq -r '.default.target_environment' .omoc/router_decision.json)[0m
+2026-02-10T14:40:01.3731664Z [36;1m  else[0m
+2026-02-10T14:40:01.3732151Z [36;1m    echo "REQUIRE_ROUTER_DECISION_MISSING" >&2[0m
+2026-02-10T14:40:01.3732745Z [36;1m    exit 1[0m
+2026-02-10T14:40:01.3733156Z [36;1m  fi[0m
+2026-02-10T14:40:01.3733532Z [36;1mfi[0m
+2026-02-10T14:40:01.3733908Z [36;1m[0m
+2026-02-10T14:40:01.3734560Z [36;1m# Validate workflow_dispatch input for force_needs_upgrade_gate (if provided)[0m
+2026-02-10T14:40:01.3735375Z [36;1mif [ -n "$FORCE_NEEDS" ]; then[0m
+2026-02-10T14:40:01.3735922Z [36;1m  # normalize to lowercase[0m
+2026-02-10T14:40:01.3736605Z [36;1m  l=$(echo "$FORCE_NEEDS" | tr '[:upper:]' '[:lower:]')[0m
+2026-02-10T14:40:01.3737303Z [36;1m  if [ "$l" != "true" ] && [ "$l" != "false" ]; then[0m
+2026-02-10T14:40:01.3738393Z [36;1m    echo "Invalid input: force_needs_upgrade_gate must be true or false (case-insensitive). Received: '$FORCE_NEEDS'" >&2[0m
+2026-02-10T14:40:01.3739575Z [36;1m    exit 1[0m
+2026-02-10T14:40:01.3739991Z [36;1m  fi[0m
+2026-02-10T14:40:01.3740401Z [36;1m  if [ "$l" = "true" ]; then[0m
+2026-02-10T14:40:01.3740939Z [36;1m    needs_upgrade_gate=true[0m
+2026-02-10T14:40:01.3741455Z [36;1m  else[0m
+2026-02-10T14:40:01.3741878Z [36;1m    needs_upgrade_gate=false[0m
+2026-02-10T14:40:01.3742384Z [36;1m  fi[0m
+2026-02-10T14:40:01.3742763Z [36;1mfi[0m
+2026-02-10T14:40:01.3743141Z [36;1m[0m
+2026-02-10T14:40:01.3743723Z [36;1m# If force_target_environment provided, override target_environment[0m
+2026-02-10T14:40:01.3744472Z [36;1mif [ -n "$FORCE_TARGET" ]; then[0m
+2026-02-10T14:40:01.3745036Z [36;1m  target_environment="$FORCE_TARGET"[0m
+2026-02-10T14:40:01.3745582Z [36;1mfi[0m
+2026-02-10T14:40:01.3745946Z [36;1m[0m
+2026-02-10T14:40:01.3746641Z [36;1m# If target_environment indicates omoc-advanced, default to requiring upgrade gate[0m
+2026-02-10T14:40:01.3747584Z [36;1mif [ "$target_environment" = "omoc-advanced" ]; then[0m
+2026-02-10T14:40:01.3748217Z [36;1m  needs_upgrade_gate=true[0m
+2026-02-10T14:40:01.3748708Z [36;1mfi[0m
+2026-02-10T14:40:01.3749192Z [36;1m[0m
+2026-02-10T14:40:01.3749741Z [36;1m# Echo computed router decisions to logs for traceability[0m
+2026-02-10T14:40:01.3750802Z [36;1mecho "ROUTER_COMPUTED_NEEDS_UPGRADE_GATE=$needs_upgrade_gate"[0m
+2026-02-10T14:40:01.3751678Z [36;1mecho "ROUTER_COMPUTED_TARGET_ENVIRONMENT=$target_environment"[0m
+2026-02-10T14:40:01.3752355Z [36;1m[0m
+2026-02-10T14:40:01.3752911Z [36;1mecho "needs_upgrade_gate=$needs_upgrade_gate" >> $GITHUB_OUTPUT[0m
+2026-02-10T14:40:01.3753805Z [36;1mecho "target_environment=$target_environment" >> $GITHUB_OUTPUT[0m
+2026-02-10T14:40:01.3754693Z [36;1mecho "dispatch_profile=$dispatch_profile" >> $GITHUB_OUTPUT[0m
+2026-02-10T14:40:01.3785126Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:01.3785636Z ##[endgroup]
+2026-02-10T14:40:01.3837443Z FORCE_NEEDS_INPUT=
+2026-02-10T14:40:01.3838221Z FORCE_TARGET_INPUT=
+2026-02-10T14:40:01.3892478Z ROUTER_COMPUTED_NEEDS_UPGRADE_GATE=false
+2026-02-10T14:40:01.3893491Z ROUTER_COMPUTED_TARGET_ENVIRONMENT=omoc-default

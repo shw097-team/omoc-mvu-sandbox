@@ -1,0 +1,76 @@
+﻿2026-02-10T14:40:00.9516766Z ##[group]Run set -euo pipefail
+2026-02-10T14:40:00.9517468Z [36;1mset -euo pipefail[0m
+2026-02-10T14:40:00.9517930Z [36;1mset -x[0m
+2026-02-10T14:40:00.9518619Z [36;1m# Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary[0m
+2026-02-10T14:40:00.9519456Z [36;1mif command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9520058Z [36;1m  echo "zizmor already installed"[0m
+2026-02-10T14:40:00.9520551Z [36;1melse[0m
+2026-02-10T14:40:00.9520946Z [36;1m  # Try GitHub releases first[0m
+2026-02-10T14:40:00.9521660Z [36;1m  REPO_OWNER="zizmorcore"[0m
+2026-02-10T14:40:00.9522343Z [36;1m  REPO_NAME="zizmor"[0m
+2026-02-10T14:40:00.9523339Z [36;1m  LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)[0m
+2026-02-10T14:40:00.9524379Z [36;1m  if [ -n "$LATEST_URL" ]; then[0m
+2026-02-10T14:40:00.9524869Z [36;1m    TMP=$(mktemp -d)[0m
+2026-02-10T14:40:00.9525413Z [36;1m    curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz" || true[0m
+2026-02-10T14:40:00.9526082Z [36;1m    if [ -f "$TMP/zizmor.tgz" ]; then[0m
+2026-02-10T14:40:00.9526932Z [36;1m      tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true[0m
+2026-02-10T14:40:00.9527644Z [36;1m      if [ -f "$TMP/zizmor" ]; then[0m
+2026-02-10T14:40:00.9528330Z [36;1m        sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor || true[0m
+2026-02-10T14:40:00.9528968Z [36;1m      fi[0m
+2026-02-10T14:40:00.9529325Z [36;1m    fi[0m
+2026-02-10T14:40:00.9529705Z [36;1m    rm -rf "$TMP"[0m
+2026-02-10T14:40:00.9530111Z [36;1m  fi[0m
+2026-02-10T14:40:00.9530584Z [36;1m  # Ensure python3 and pip exist; install if possible[0m
+2026-02-10T14:40:00.9531404Z [36;1m  if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9532419Z [36;1m    sudo apt-get update -y || true[0m
+2026-02-10T14:40:00.9533058Z [36;1m    sudo apt-get install -y python3 python3-pip || true[0m
+2026-02-10T14:40:00.9533631Z [36;1m  fi[0m
+2026-02-10T14:40:00.9534219Z [36;1m  # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs[0m
+2026-02-10T14:40:00.9535029Z [36;1m  echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true[0m
+2026-02-10T14:40:00.9535667Z [36;1m  if ! command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:00.9536339Z [36;1m    echo "Falling back to pip install zizmor (user install)"[0m
+2026-02-10T14:40:00.9537208Z [36;1m    python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true[0m
+2026-02-10T14:40:00.9538311Z [36;1m    python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check || true[0m
+2026-02-10T14:40:00.9539121Z [36;1m  fi[0m
+2026-02-10T14:40:00.9539475Z [36;1mfi[0m
+2026-02-10T14:40:00.9575112Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:00.9575610Z ##[endgroup]
+2026-02-10T14:40:00.9653870Z + command -v zizmor
+2026-02-10T14:40:00.9654736Z + REPO_OWNER=zizmorcore
+2026-02-10T14:40:00.9655407Z + REPO_NAME=zizmor
+2026-02-10T14:40:00.9660710Z ++ gh api repos/zizmorcore/zizmor/releases/latest --jq '.assets[]?.browser_download_url'
+2026-02-10T14:40:00.9662317Z ++ head -n1
+2026-02-10T14:40:04.1168058Z ++ true
+2026-02-10T14:40:04.1169291Z + LATEST_URL=
+2026-02-10T14:40:04.1169996Z + '[' -n '' ']'
+2026-02-10T14:40:04.1170467Z + command -v python3
+2026-02-10T14:40:04.1171262Z + command -v pip3
+2026-02-10T14:40:04.1172383Z + echo /home/runner/.local/bin
+2026-02-10T14:40:04.1173431Z + command -v zizmor
+2026-02-10T14:40:04.1174163Z + echo 'Falling back to pip install zizmor (user install)'
+2026-02-10T14:40:04.1175028Z Falling back to pip install zizmor (user install)
+2026-02-10T14:40:04.1177333Z + python3 -m pip install --user --upgrade pip setuptools wheel --no-input
+2026-02-10T14:40:07.2184139Z Requirement already satisfied: pip in /usr/lib/python3/dist-packages (24.0)
+2026-02-10T14:40:07.3358094Z Collecting pip
+2026-02-10T14:40:07.3816836Z   Downloading pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+2026-02-10T14:40:07.3859519Z Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (68.1.2)
+2026-02-10T14:40:07.5779300Z Collecting setuptools
+2026-02-10T14:40:07.5860675Z   Downloading setuptools-82.0.0-py3-none-any.whl.metadata (6.6 kB)
+2026-02-10T14:40:07.5911215Z Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.42.0)
+2026-02-10T14:40:07.6257178Z Collecting wheel
+2026-02-10T14:40:07.6326861Z   Downloading wheel-0.46.3-py3-none-any.whl.metadata (2.4 kB)
+2026-02-10T14:40:07.6730756Z Requirement already satisfied: packaging>=24.0 in /usr/lib/python3/dist-packages (from wheel) (24.0)
+2026-02-10T14:40:07.6826531Z Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+2026-02-10T14:40:07.7220338Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 48.8 MB/s eta 0:00:00
+2026-02-10T14:40:07.7297116Z Downloading setuptools-82.0.0-py3-none-any.whl (1.0 MB)
+2026-02-10T14:40:07.7398204Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 123.7 MB/s eta 0:00:00
+2026-02-10T14:40:07.7477838Z Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+2026-02-10T14:40:08.0837284Z Installing collected packages: wheel, setuptools, pip
+2026-02-10T14:40:09.4092211Z Successfully installed pip-26.0.1 setuptools-82.0.0 wheel-0.46.3
+2026-02-10T14:40:09.4782628Z + python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check
+2026-02-10T14:40:09.9221143Z Collecting zizmor
+2026-02-10T14:40:09.9897397Z   Downloading zizmor-1.22.0-py3-none-manylinux_2_28_x86_64.whl.metadata (4.3 kB)
+2026-02-10T14:40:10.0011041Z Downloading zizmor-1.22.0-py3-none-manylinux_2_28_x86_64.whl (8.0 MB)
+2026-02-10T14:40:10.2785854Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 32.7 MB/s  0:00:00
+2026-02-10T14:40:10.3492316Z Installing collected packages: zizmor
+2026-02-10T14:40:10.4510946Z Successfully installed zizmor-1.22.0

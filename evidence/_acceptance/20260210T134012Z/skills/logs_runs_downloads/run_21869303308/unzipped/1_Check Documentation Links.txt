@@ -1,0 +1,154 @@
+﻿2026-02-10T14:39:58.4965447Z Current runner version: '2.331.0'
+2026-02-10T14:39:58.4987628Z ##[group]Runner Image Provisioner
+2026-02-10T14:39:58.4988685Z Hosted Compute Agent
+2026-02-10T14:39:58.4989257Z Version: 20260123.484
+2026-02-10T14:39:58.4989773Z Commit: 6bd6555ca37d84114959e1c76d2c01448ff61c5d
+2026-02-10T14:39:58.4990390Z Build Date: 2026-01-23T19:41:17Z
+2026-02-10T14:39:58.4991002Z Worker ID: {d60e824c-fa85-4645-8d28-690ae82c274d}
+2026-02-10T14:39:58.4991612Z Azure Region: westus3
+2026-02-10T14:39:58.4992097Z ##[endgroup]
+2026-02-10T14:39:58.4993430Z ##[group]Operating System
+2026-02-10T14:39:58.4993975Z Ubuntu
+2026-02-10T14:39:58.4994364Z 24.04.3
+2026-02-10T14:39:58.4994787Z LTS
+2026-02-10T14:39:58.4995201Z ##[endgroup]
+2026-02-10T14:39:58.4995636Z ##[group]Runner Image
+2026-02-10T14:39:58.4996130Z Image: ubuntu-24.04
+2026-02-10T14:39:58.4996557Z Version: 20260201.15.1
+2026-02-10T14:39:58.4997553Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260201.15/images/ubuntu/Ubuntu2404-Readme.md
+2026-02-10T14:39:58.4999049Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260201.15
+2026-02-10T14:39:58.4999833Z ##[endgroup]
+2026-02-10T14:39:58.5002211Z ##[group]GITHUB_TOKEN Permissions
+2026-02-10T14:39:58.5004058Z Actions: write
+2026-02-10T14:39:58.5004523Z ArtifactMetadata: write
+2026-02-10T14:39:58.5005112Z Attestations: write
+2026-02-10T14:39:58.5005546Z Checks: write
+2026-02-10T14:39:58.5005974Z Contents: write
+2026-02-10T14:39:58.5006436Z Deployments: write
+2026-02-10T14:39:58.5006895Z Discussions: write
+2026-02-10T14:39:58.5007313Z Issues: write
+2026-02-10T14:39:58.5007799Z Metadata: read
+2026-02-10T14:39:58.5008375Z Models: read
+2026-02-10T14:39:58.5008928Z Packages: write
+2026-02-10T14:39:58.5009365Z Pages: write
+2026-02-10T14:39:58.5009895Z PullRequests: write
+2026-02-10T14:39:58.5010373Z RepositoryProjects: write
+2026-02-10T14:39:58.5010888Z SecurityEvents: write
+2026-02-10T14:39:58.5011371Z Statuses: write
+2026-02-10T14:39:58.5011809Z ##[endgroup]
+2026-02-10T14:39:58.5013779Z Secret source: Actions
+2026-02-10T14:39:58.5014366Z Prepare workflow directory
+2026-02-10T14:39:58.5304586Z Prepare all required actions
+2026-02-10T14:39:58.5344711Z Getting action download info
+2026-02-10T14:39:58.9676053Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-02-10T14:39:59.1705737Z Complete job name: Check Documentation Links
+2026-02-10T14:39:59.2319827Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:39:59.2320989Z with:
+2026-02-10T14:39:59.2321629Z   repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:39:59.2322514Z   token: ***
+2026-02-10T14:39:59.2323046Z   ssh-strict: true
+2026-02-10T14:39:59.2323582Z   ssh-user: git
+2026-02-10T14:39:59.2324061Z   persist-credentials: true
+2026-02-10T14:39:59.2324631Z   clean: true
+2026-02-10T14:39:59.2325124Z   sparse-checkout-cone-mode: true
+2026-02-10T14:39:59.2325716Z   fetch-depth: 1
+2026-02-10T14:39:59.2326192Z   fetch-tags: false
+2026-02-10T14:39:59.2326761Z   show-progress: true
+2026-02-10T14:39:59.2327242Z   lfs: false
+2026-02-10T14:39:59.2327719Z   submodules: false
+2026-02-10T14:39:59.2328413Z   set-safe-directory: true
+2026-02-10T14:39:59.2329218Z ##[endgroup]
+2026-02-10T14:39:59.3328277Z Syncing repository: Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:39:59.3330314Z ##[group]Getting Git version info
+2026-02-10T14:39:59.3331367Z Working directory is '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:39:59.3332696Z [command]/usr/bin/git version
+2026-02-10T14:39:59.3394121Z git version 2.52.0
+2026-02-10T14:39:59.3415809Z ##[endgroup]
+2026-02-10T14:39:59.3428651Z Temporarily overriding HOME='/home/runner/work/_temp/f7ba0ebf-a03a-4fc1-9d8b-9a541b19a37b' before making global git config changes
+2026-02-10T14:39:59.3430104Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:39:59.3441252Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:39:59.3475936Z Deleting the contents of '/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox'
+2026-02-10T14:39:59.3479051Z ##[group]Initializing the repository
+2026-02-10T14:39:59.3482777Z [command]/usr/bin/git init /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:39:59.3585473Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-02-10T14:39:59.3587683Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-02-10T14:39:59.3589496Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-02-10T14:39:59.3590359Z hint: call:
+2026-02-10T14:39:59.3590843Z hint:
+2026-02-10T14:39:59.3591441Z hint: 	git config --global init.defaultBranch <name>
+2026-02-10T14:39:59.3592126Z hint:
+2026-02-10T14:39:59.3593059Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-02-10T14:39:59.3594205Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-02-10T14:39:59.3595051Z hint:
+2026-02-10T14:39:59.3595506Z hint: 	git branch -m <name>
+2026-02-10T14:39:59.3596084Z hint:
+2026-02-10T14:39:59.3596728Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-02-10T14:39:59.3598551Z Initialized empty Git repository in /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox/.git/
+2026-02-10T14:39:59.3600586Z [command]/usr/bin/git remote add origin https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:39:59.3629872Z ##[endgroup]
+2026-02-10T14:39:59.3631764Z ##[group]Disabling automatic garbage collection
+2026-02-10T14:39:59.3633304Z [command]/usr/bin/git config --local gc.auto 0
+2026-02-10T14:39:59.3656861Z ##[endgroup]
+2026-02-10T14:39:59.3658719Z ##[group]Setting up auth
+2026-02-10T14:39:59.3664161Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:39:59.3689858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:39:59.4038515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:39:59.4064600Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:39:59.4231400Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-10T14:39:59.4255881Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-10T14:39:59.4435676Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-02-10T14:39:59.4464700Z ##[endgroup]
+2026-02-10T14:39:59.4465630Z ##[group]Fetching the repository
+2026-02-10T14:39:59.4473910Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a3c50b58ccd16dd68e05290fad3f185bd350892e:refs/remotes/origin/feat/phase36-skills-supplychain-clean
+2026-02-10T14:40:00.1585959Z From https://github.com/Spartoi-development-team/omoc-mvu-sandbox
+2026-02-10T14:40:00.1588636Z  * [new ref]         a3c50b58ccd16dd68e05290fad3f185bd350892e -> origin/feat/phase36-skills-supplychain-clean
+2026-02-10T14:40:00.1612384Z ##[endgroup]
+2026-02-10T14:40:00.1614587Z ##[group]Determining the checkout info
+2026-02-10T14:40:00.1616885Z ##[endgroup]
+2026-02-10T14:40:00.1619056Z [command]/usr/bin/git sparse-checkout disable
+2026-02-10T14:40:00.1656167Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-02-10T14:40:00.1677094Z ##[group]Checking out the ref
+2026-02-10T14:40:00.1686539Z [command]/usr/bin/git checkout --progress --force -B feat/phase36-skills-supplychain-clean refs/remotes/origin/feat/phase36-skills-supplychain-clean
+2026-02-10T14:40:00.1910445Z Switched to a new branch 'feat/phase36-skills-supplychain-clean'
+2026-02-10T14:40:00.1914661Z branch 'feat/phase36-skills-supplychain-clean' set up to track 'origin/feat/phase36-skills-supplychain-clean'.
+2026-02-10T14:40:00.1921982Z ##[endgroup]
+2026-02-10T14:40:00.1951477Z [command]/usr/bin/git log -1 --format=%H
+2026-02-10T14:40:00.1970335Z a3c50b58ccd16dd68e05290fad3f185bd350892e
+2026-02-10T14:40:00.2170308Z ##[group]Run npm install -g markdown-link-check
+2026-02-10T14:40:00.2171898Z [36;1mnpm install -g markdown-link-check[0m
+2026-02-10T14:40:00.2195974Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:00.2197121Z ##[endgroup]
+2026-02-10T14:40:03.1689617Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-02-10T14:40:03.5797383Z 
+2026-02-10T14:40:03.5798146Z added 72 packages in 3s
+2026-02-10T14:40:03.5798518Z 
+2026-02-10T14:40:03.5798840Z 20 packages are looking for funding
+2026-02-10T14:40:03.5799289Z   run `npm fund` for details
+2026-02-10T14:40:03.5914653Z ##[group]Run find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:03.5915243Z [36;1mfind docs -name '*.md' -exec markdown-link-check --quiet {} \; || true[0m
+2026-02-10T14:40:03.5935847Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:03.5936141Z ##[endgroup]
+2026-02-10T14:40:08.8934535Z 
+2026-02-10T14:40:08.8935248Z   ERROR: 2 dead links found in docs/reference/Web_Evidence_Appendix.md !
+2026-02-10T14:40:08.8940406Z   [✖] https://docs.github.com/en/actions/deployment/managing-environments-for-deployment → Status: 404
+2026-02-10T14:40:08.8941563Z   [✖] https://docs.github.com/en/actions/deployment/reviewing-deployments → Status: 404
+2026-02-10T14:40:11.4962569Z 
+2026-02-10T14:40:11.4964538Z   ERROR: 3 dead links found in docs/reference/SOURCE_OMOC-MVU_Package_v0.2.0-r1_VERBATIM.md !
+2026-02-10T14:40:11.4966295Z   [✖] https://docs.github.com/en/actions/deployment/managing-environments-for-deployment → Status: 404
+2026-02-10T14:40:11.4967777Z   [✖] https://docs.github.com/en/actions/deployment/reviewing-deployments → Status: 404
+2026-02-10T14:40:11.4968838Z   [✖] https://example.local/omoc-mvu/router%5C_decision.schema.json → Status: 0
+2026-02-10T14:40:13.4679803Z Post job cleanup.
+2026-02-10T14:40:13.5533959Z [command]/usr/bin/git version
+2026-02-10T14:40:13.5565390Z git version 2.52.0
+2026-02-10T14:40:13.5602759Z Temporarily overriding HOME='/home/runner/work/_temp/eeeb809e-0fef-43bb-b3d5-2b5fda972e3e' before making global git config changes
+2026-02-10T14:40:13.5603670Z Adding repository directory to the temporary git global config as a safe directory
+2026-02-10T14:40:13.5607747Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox
+2026-02-10T14:40:13.5638650Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-02-10T14:40:13.5671850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-02-10T14:40:13.5850811Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-02-10T14:40:13.5867847Z http.https://github.com/.extraheader
+2026-02-10T14:40:13.5879444Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-02-10T14:40:13.5904409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-02-10T14:40:13.6070775Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-02-10T14:40:13.6095713Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-02-10T14:40:13.6349540Z Cleaning up orphan processes

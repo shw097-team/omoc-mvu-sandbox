@@ -1,0 +1,1222 @@
+﻿2026-02-10T14:40:04.1807874Z ##[group]Run ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
+2026-02-10T14:40:04.1808305Z with:
+2026-02-10T14:40:04.1808637Z   results_file: evidence/_acceptance/20260210T053239Z/skills/scorecard/results.sarif
+2026-02-10T14:40:04.1809036Z   results_format: sarif
+2026-02-10T14:40:04.1809390Z   repo_token: ***
+2026-02-10T14:40:04.1809597Z   publish_results: false
+2026-02-10T14:40:04.1809806Z   file_mode: archive
+2026-02-10T14:40:04.1810070Z   internal_publish_base_url: https://api.scorecard.dev
+2026-02-10T14:40:04.1810519Z   internal_default_token: ***
+2026-02-10T14:40:04.1810745Z env:
+2026-02-10T14:40:04.1811009Z   GITHUB_TOKEN: ***
+2026-02-10T14:40:04.1811196Z ##[endgroup]
+2026-02-10T14:40:04.1902106Z ##[command]/usr/bin/docker run --name ghcrioossfscorecardactionv243_a0e151 --label f47f06 --workdir /github/workspace --rm -e "GITHUB_TOKEN" -e "INPUT_RESULTS_FILE" -e "INPUT_RESULTS_FORMAT" -e "INPUT_REPO_TOKEN" -e "INPUT_PUBLISH_RESULTS" -e "INPUT_FILE_MODE" -e "INPUT_INTERNAL_PUBLISH_BASE_URL" -e "INPUT_INTERNAL_DEFAULT_TOKEN" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/omoc-mvu-sandbox/omoc-mvu-sandbox":"/github/workspace" ghcr.io/ossf/scorecard-action:v2.4.3
+2026-02-10T14:40:04.4012747Z 2026/02/10 14:40:04 getting repo info from file: /github/workflow/event.json
+2026-02-10T14:40:04.4046360Z 2026/02/10 14:40:04 {
+2026-02-10T14:40:04.4047279Z EnvGithubAuthToken: GITHUB_AUTH_TOKEN ***
+2026-02-10T14:40:04.4047782Z Scorecard options:
+2026-02-10T14:40:04.4048119Z   Ref: HEAD
+2026-02-10T14:40:04.4048459Z   Repository: 
+2026-02-10T14:40:04.4048766Z   Local: .
+2026-02-10T14:40:04.4049052Z   Format: sarif
+2026-02-10T14:40:04.4049373Z   Policy file: /policy.yml
+2026-02-10T14:40:04.4049653Z 
+2026-02-10T14:40:04.4049802Z Event / repo information:
+2026-02-10T14:40:04.4050200Z   Event file: /github/workflow/event.json
+2026-02-10T14:40:04.4050648Z   Event name: pull_request
+2026-02-10T14:40:04.4051005Z   Fork repository: false
+2026-02-10T14:40:04.4051366Z   Private repository: false
+2026-02-10T14:40:04.4051735Z   Publication enabled: false
+2026-02-10T14:40:04.4052117Z   Default branch: main
+2026-02-10T14:40:04.4052882Z "action": "synchronize",
+2026-02-10T14:40:04.4053487Z "after": "a3c50b58ccd16dd68e05290fad3f185bd350892e",
+2026-02-10T14:40:04.4054179Z "before": "590289fa805725b90e93d0566e8f79cf51fe3ce8",
+2026-02-10T14:40:04.4055194Z "number": 23,
+2026-02-10T14:40:04.4055638Z "organization": {
+2026-02-10T14:40:04.4056273Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4059526Z "description": "",
+2026-02-10T14:40:04.4060112Z "events_url": "https://api.github.com/orgs/Spartoi-development-team/events",
+2026-02-10T14:40:04.4061174Z "hooks_url": "https://api.github.com/orgs/Spartoi-development-team/hooks",
+2026-02-10T14:40:04.4061739Z "id": 257693764,
+2026-02-10T14:40:04.4062229Z "issues_url": "https://api.github.com/orgs/Spartoi-development-team/issues",
+2026-02-10T14:40:04.4062967Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4063945Z "members_url": "https://api.github.com/orgs/Spartoi-development-team/members{/member}",
+2026-02-10T14:40:04.4139162Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4140045Z "public_members_url": "https://api.github.com/orgs/Spartoi-development-team/public_members{/member}",
+2026-02-10T14:40:04.4141256Z "repos_url": "https://api.github.com/orgs/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4142099Z "url": "https://api.github.com/orgs/Spartoi-development-team"
+2026-02-10T14:40:04.4142640Z },
+2026-02-10T14:40:04.4142947Z "pull_request": {
+2026-02-10T14:40:04.4143286Z "_links": {
+2026-02-10T14:40:04.4143607Z "comments": {
+2026-02-10T14:40:04.4144277Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/23/comments"
+2026-02-10T14:40:04.4145314Z },
+2026-02-10T14:40:04.4145627Z "commits": {
+2026-02-10T14:40:04.4146313Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23/commits"
+2026-02-10T14:40:04.4147145Z },
+2026-02-10T14:40:04.4147453Z "html": {
+2026-02-10T14:40:04.4148005Z "href": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/23"
+2026-02-10T14:40:04.4148849Z },
+2026-02-10T14:40:04.4149156Z "issue": {
+2026-02-10T14:40:04.4149787Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/23"
+2026-02-10T14:40:04.4150534Z },
+2026-02-10T14:40:04.4150854Z "review_comment": {
+2026-02-10T14:40:04.4151615Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/comments{/number}"
+2026-02-10T14:40:04.4152461Z },
+2026-02-10T14:40:04.4152784Z "review_comments": {
+2026-02-10T14:40:04.4153516Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23/comments"
+2026-02-10T14:40:04.4154338Z },
+2026-02-10T14:40:04.4155185Z "self": {
+2026-02-10T14:40:04.4155802Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23"
+2026-02-10T14:40:04.4156591Z },
+2026-02-10T14:40:04.4156935Z "statuses": {
+2026-02-10T14:40:04.4157802Z "href": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/statuses/a3c50b58ccd16dd68e05290fad3f185bd350892e"
+2026-02-10T14:40:04.4158414Z }
+2026-02-10T14:40:04.4158627Z },
+2026-02-10T14:40:04.4158852Z "active_lock_reason": null,
+2026-02-10T14:40:04.4159137Z "additions": 890,
+2026-02-10T14:40:04.4159377Z "assignee": null,
+2026-02-10T14:40:04.4159861Z "assignees": [],
+2026-02-10T14:40:04.4160143Z "author_association": "CONTRIBUTOR",
+2026-02-10T14:40:04.4160480Z "auto_merge": null,
+2026-02-10T14:40:04.4160716Z "base": {
+2026-02-10T14:40:04.4160965Z "label": "Spartoi-development-team:main",
+2026-02-10T14:40:04.4161277Z "ref": "main",
+2026-02-10T14:40:04.4161511Z "repo": {
+2026-02-10T14:40:04.4161747Z "allow_auto_merge": false,
+2026-02-10T14:40:04.4162017Z "allow_forking": true,
+2026-02-10T14:40:04.4162273Z "allow_merge_commit": true,
+2026-02-10T14:40:04.4162542Z "allow_rebase_merge": true,
+2026-02-10T14:40:04.4162807Z "allow_squash_merge": true,
+2026-02-10T14:40:04.4163087Z "allow_update_branch": false,
+2026-02-10T14:40:04.4163632Z "archive_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/{archive_format}{/ref}",
+2026-02-10T14:40:04.4164194Z "archived": false,
+2026-02-10T14:40:04.4165057Z "assignees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/assignees{/user}",
+2026-02-10T14:40:04.4166343Z "blobs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/blobs{/sha}",
+2026-02-10T14:40:04.4167604Z "branches_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/branches{/branch}",
+2026-02-10T14:40:04.4168718Z "clone_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4170233Z "collaborators_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/collaborators{/collaborator}",
+2026-02-10T14:40:04.4171648Z "comments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/comments{/number}",
+2026-02-10T14:40:04.4172893Z "commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/commits{/sha}",
+2026-02-10T14:40:04.4174156Z "compare_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/compare/{base}...{head}",
+2026-02-10T14:40:04.4175818Z "contents_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contents/{+path}",
+2026-02-10T14:40:04.4177099Z "contributors_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contributors",
+2026-02-10T14:40:04.4177982Z "created_at": "2026-02-07T12:12:42Z",
+2026-02-10T14:40:04.4178437Z "default_branch": "main",
+2026-02-10T14:40:04.4178841Z "delete_branch_on_merge": false,
+2026-02-10T14:40:04.4179658Z "deployments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/deployments",
+2026-02-10T14:40:04.4180522Z "description": null,
+2026-02-10T14:40:04.4180858Z "disabled": false,
+2026-02-10T14:40:04.4181566Z "downloads_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/downloads",
+2026-02-10T14:40:04.4182746Z "events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/events",
+2026-02-10T14:40:04.4183531Z "fork": false,
+2026-02-10T14:40:04.4183845Z "forks": 0,
+2026-02-10T14:40:04.4184157Z "forks_count": 0,
+2026-02-10T14:40:04.4184972Z "forks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/forks",
+2026-02-10T14:40:04.4185852Z "full_name": "Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4186845Z "git_commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/commits{/sha}",
+2026-02-10T14:40:04.4188133Z "git_refs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/refs{/sha}",
+2026-02-10T14:40:04.4189608Z "git_tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/tags{/sha}",
+2026-02-10T14:40:04.4190662Z "git_url": "git://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4191325Z "has_discussions": false,
+2026-02-10T14:40:04.4191693Z "has_downloads": true,
+2026-02-10T14:40:04.4192031Z "has_issues": true,
+2026-02-10T14:40:04.4192393Z "has_pages": false,
+2026-02-10T14:40:04.4192752Z "has_projects": true,
+2026-02-10T14:40:04.4193129Z "has_wiki": true,
+2026-02-10T14:40:04.4193477Z "homepage": null,
+2026-02-10T14:40:04.4194139Z "hooks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/hooks",
+2026-02-10T14:40:04.4195290Z "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4195959Z "id": 1152131254,
+2026-02-10T14:40:04.4196308Z "is_template": false,
+2026-02-10T14:40:04.4197177Z "issue_comment_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/comments{/number}",
+2026-02-10T14:40:04.4198592Z "issue_events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/events{/number}",
+2026-02-10T14:40:04.4199887Z "issues_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues{/number}",
+2026-02-10T14:40:04.4201057Z "keys_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/keys{/key_id}",
+2026-02-10T14:40:04.4202205Z "labels_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/labels{/name}",
+2026-02-10T14:40:04.4203033Z "language": "Shell",
+2026-02-10T14:40:04.4203754Z "languages_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/languages",
+2026-02-10T14:40:04.4205274Z "license": null,
+2026-02-10T14:40:04.4205679Z "merge_commit_message": "PR_TITLE",
+2026-02-10T14:40:04.4206151Z "merge_commit_title": "MERGE_MESSAGE",
+2026-02-10T14:40:04.4207159Z "merges_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/merges",
+2026-02-10T14:40:04.4208390Z "milestones_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/milestones{/number}",
+2026-02-10T14:40:04.4209310Z "mirror_url": null,
+2026-02-10T14:40:04.4209688Z "name": "omoc-mvu-sandbox",
+2026-02-10T14:40:04.4210098Z "node_id": "R_kgDORKwgtg",
+2026-02-10T14:40:04.4210942Z "notifications_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/notifications{?since,all,participating}",
+2026-02-10T14:40:04.4211964Z "open_issues": 1,
+2026-02-10T14:40:04.4212314Z "open_issues_count": 1,
+2026-02-10T14:40:04.4212742Z "owner": {
+2026-02-10T14:40:04.4213278Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4214209Z "events_url": "https://api.github.com/users/Spartoi-development-team/events{/privacy}",
+2026-02-10T14:40:04.4215412Z "followers_url": "https://api.github.com/users/Spartoi-development-team/followers",
+2026-02-10T14:40:04.4216517Z "following_url": "https://api.github.com/users/Spartoi-development-team/following{/other_user}",
+2026-02-10T14:40:04.4217625Z "gists_url": "https://api.github.com/users/Spartoi-development-team/gists{/gist_id}",
+2026-02-10T14:40:04.4218344Z "gravatar_id": "",
+2026-02-10T14:40:04.4218820Z "html_url": "https://github.com/Spartoi-development-team",
+2026-02-10T14:40:04.4219391Z "id": 257693764,
+2026-02-10T14:40:04.4219751Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4220190Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4220811Z "organizations_url": "https://api.github.com/users/Spartoi-development-team/orgs",
+2026-02-10T14:40:04.4221852Z "received_events_url": "https://api.github.com/users/Spartoi-development-team/received_events",
+2026-02-10T14:40:04.4222850Z "repos_url": "https://api.github.com/users/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4223508Z "site_admin": false,
+2026-02-10T14:40:04.4224175Z "starred_url": "https://api.github.com/users/Spartoi-development-team/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4225701Z "subscriptions_url": "https://api.github.com/users/Spartoi-development-team/subscriptions",
+2026-02-10T14:40:04.4226317Z "type": "Organization",
+2026-02-10T14:40:04.4226829Z "url": "https://api.github.com/users/Spartoi-development-team",
+2026-02-10T14:40:04.4227413Z "user_view_type": "public"
+2026-02-10T14:40:04.4227771Z },
+2026-02-10T14:40:04.4228051Z "private": false,
+2026-02-10T14:40:04.4228763Z "pulls_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls{/number}",
+2026-02-10T14:40:04.4229611Z "pushed_at": "2026-02-10T14:39:50Z",
+2026-02-10T14:40:04.4230437Z "releases_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/releases{/id}",
+2026-02-10T14:40:04.4231270Z "size": 926,
+2026-02-10T14:40:04.4231676Z "squash_merge_commit_message": "COMMIT_MESSAGES",
+2026-02-10T14:40:04.4232250Z "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+2026-02-10T14:40:04.4232973Z "ssh_url": "git@github.com:Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4233641Z "stargazers_count": 0,
+2026-02-10T14:40:04.4234559Z "stargazers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/stargazers",
+2026-02-10T14:40:04.4235804Z "statuses_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/statuses/{sha}",
+2026-02-10T14:40:04.4237021Z "subscribers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscribers",
+2026-02-10T14:40:04.4238273Z "subscription_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscription",
+2026-02-10T14:40:04.4239342Z "svn_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4240299Z "tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/tags",
+2026-02-10T14:40:04.4241349Z "teams_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/teams",
+2026-02-10T14:40:04.4242325Z "topics": [],
+2026-02-10T14:40:04.4243036Z "trees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/trees{/sha}",
+2026-02-10T14:40:04.4243867Z "updated_at": "2026-02-10T07:07:33Z",
+2026-02-10T14:40:04.4244815Z "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4245563Z "use_squash_pr_title_as_default": false,
+2026-02-10T14:40:04.4246029Z "visibility": "public",
+2026-02-10T14:40:04.4246419Z "watchers": 0,
+2026-02-10T14:40:04.4246769Z "watchers_count": 0,
+2026-02-10T14:40:04.4247139Z "web_commit_signoff_required": false
+2026-02-10T14:40:04.4247543Z },
+2026-02-10T14:40:04.4247917Z "sha": "81549e084cdcac892f8beba0e2a38d2fe24a8610",
+2026-02-10T14:40:04.4248448Z "user": {
+2026-02-10T14:40:04.4248936Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4249841Z "events_url": "https://api.github.com/users/Spartoi-development-team/events{/privacy}",
+2026-02-10T14:40:04.4250840Z "followers_url": "https://api.github.com/users/Spartoi-development-team/followers",
+2026-02-10T14:40:04.4251864Z "following_url": "https://api.github.com/users/Spartoi-development-team/following{/other_user}",
+2026-02-10T14:40:04.4252921Z "gists_url": "https://api.github.com/users/Spartoi-development-team/gists{/gist_id}",
+2026-02-10T14:40:04.4253622Z "gravatar_id": "",
+2026-02-10T14:40:04.4254149Z "html_url": "https://github.com/Spartoi-development-team",
+2026-02-10T14:40:04.4254907Z "id": 257693764,
+2026-02-10T14:40:04.4255295Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4255800Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4256443Z "organizations_url": "https://api.github.com/users/Spartoi-development-team/orgs",
+2026-02-10T14:40:04.4257430Z "received_events_url": "https://api.github.com/users/Spartoi-development-team/received_events",
+2026-02-10T14:40:04.4258396Z "repos_url": "https://api.github.com/users/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4259055Z "site_admin": false,
+2026-02-10T14:40:04.4259745Z "starred_url": "https://api.github.com/users/Spartoi-development-team/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4261336Z "subscriptions_url": "https://api.github.com/users/Spartoi-development-team/subscriptions",
+2026-02-10T14:40:04.4262132Z "type": "Organization",
+2026-02-10T14:40:04.4262663Z "url": "https://api.github.com/users/Spartoi-development-team",
+2026-02-10T14:40:04.4263255Z "user_view_type": "public"
+2026-02-10T14:40:04.4263634Z }
+2026-02-10T14:40:04.4263919Z },
+2026-02-10T14:40:04.4265504Z "body": "Set job display names to required 'skills-supplychain / pinact|zizmor|scorecard' and ensure on: includes pull_request and merge_group. Evidence stored under evidence/_acceptance/20260210T130603Z/phase36_skills_supplychain.",
+2026-02-10T14:40:04.4267122Z "changed_files": 114,
+2026-02-10T14:40:04.4267491Z "closed_at": null,
+2026-02-10T14:40:04.4267838Z "comments": 0,
+2026-02-10T14:40:04.4268585Z "comments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/23/comments",
+2026-02-10T14:40:04.4269471Z "commits": 10,
+2026-02-10T14:40:04.4270200Z "commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23/commits",
+2026-02-10T14:40:04.4271057Z "created_at": "2026-02-10T13:06:10Z",
+2026-02-10T14:40:04.4271486Z "deletions": 18,
+2026-02-10T14:40:04.4272109Z "diff_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/23.diff",
+2026-02-10T14:40:04.4272838Z "draft": false,
+2026-02-10T14:40:04.4273163Z "head": {
+2026-02-10T14:40:04.4273704Z "label": "Spartoi-development-team:feat/phase36-skills-supplychain-clean",
+2026-02-10T14:40:04.4274579Z "ref": "feat/phase36-skills-supplychain-clean",
+2026-02-10T14:40:04.4275085Z "repo": {
+2026-02-10T14:40:04.4275415Z "allow_auto_merge": false,
+2026-02-10T14:40:04.4275807Z "allow_forking": true,
+2026-02-10T14:40:04.4276179Z "allow_merge_commit": true,
+2026-02-10T14:40:04.4276585Z "allow_rebase_merge": true,
+2026-02-10T14:40:04.4276994Z "allow_squash_merge": true,
+2026-02-10T14:40:04.4277607Z "allow_update_branch": false,
+2026-02-10T14:40:04.4278454Z "archive_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/{archive_format}{/ref}",
+2026-02-10T14:40:04.4279355Z "archived": false,
+2026-02-10T14:40:04.4280107Z "assignees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/assignees{/user}",
+2026-02-10T14:40:04.4281324Z "blobs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/blobs{/sha}",
+2026-02-10T14:40:04.4282547Z "branches_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/branches{/branch}",
+2026-02-10T14:40:04.4283635Z "clone_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4285114Z "collaborators_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/collaborators{/collaborator}",
+2026-02-10T14:40:04.4286522Z "comments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/comments{/number}",
+2026-02-10T14:40:04.4287756Z "commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/commits{/sha}",
+2026-02-10T14:40:04.4289011Z "compare_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/compare/{base}...{head}",
+2026-02-10T14:40:04.4290259Z "contents_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contents/{+path}",
+2026-02-10T14:40:04.4291478Z "contributors_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contributors",
+2026-02-10T14:40:04.4292321Z "created_at": "2026-02-07T12:12:42Z",
+2026-02-10T14:40:04.4292733Z "default_branch": "main",
+2026-02-10T14:40:04.4293118Z "delete_branch_on_merge": false,
+2026-02-10T14:40:04.4293940Z "deployments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/deployments",
+2026-02-10T14:40:04.4294980Z "description": null,
+2026-02-10T14:40:04.4295348Z "disabled": false,
+2026-02-10T14:40:04.4296073Z "downloads_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/downloads",
+2026-02-10T14:40:04.4297407Z "events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/events",
+2026-02-10T14:40:04.4298170Z "fork": false,
+2026-02-10T14:40:04.4298502Z "forks": 0,
+2026-02-10T14:40:04.4298814Z "forks_count": 0,
+2026-02-10T14:40:04.4299457Z "forks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/forks",
+2026-02-10T14:40:04.4300324Z "full_name": "Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4301292Z "git_commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/commits{/sha}",
+2026-02-10T14:40:04.4302527Z "git_refs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/refs{/sha}",
+2026-02-10T14:40:04.4303731Z "git_tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/tags{/sha}",
+2026-02-10T14:40:04.4304911Z "git_url": "git://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4305608Z "has_discussions": false,
+2026-02-10T14:40:04.4306003Z "has_downloads": true,
+2026-02-10T14:40:04.4306362Z "has_issues": true,
+2026-02-10T14:40:04.4306710Z "has_pages": false,
+2026-02-10T14:40:04.4307057Z "has_projects": true,
+2026-02-10T14:40:04.4307419Z "has_wiki": true,
+2026-02-10T14:40:04.4307759Z "homepage": null,
+2026-02-10T14:40:04.4308400Z "hooks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/hooks",
+2026-02-10T14:40:04.4309361Z "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4310004Z "id": 1152131254,
+2026-02-10T14:40:04.4310348Z "is_template": false,
+2026-02-10T14:40:04.4311189Z "issue_comment_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/comments{/number}",
+2026-02-10T14:40:04.4312583Z "issue_events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/events{/number}",
+2026-02-10T14:40:04.4314052Z "issues_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues{/number}",
+2026-02-10T14:40:04.4315495Z "keys_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/keys{/key_id}",
+2026-02-10T14:40:04.4316664Z "labels_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/labels{/name}",
+2026-02-10T14:40:04.4317484Z "language": "Shell",
+2026-02-10T14:40:04.4318206Z "languages_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/languages",
+2026-02-10T14:40:04.4319016Z "license": null,
+2026-02-10T14:40:04.4319385Z "merge_commit_message": "PR_TITLE",
+2026-02-10T14:40:04.4319842Z "merge_commit_title": "MERGE_MESSAGE",
+2026-02-10T14:40:04.4320607Z "merges_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/merges",
+2026-02-10T14:40:04.4321813Z "milestones_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/milestones{/number}",
+2026-02-10T14:40:04.4322715Z "mirror_url": null,
+2026-02-10T14:40:04.4323091Z "name": "omoc-mvu-sandbox",
+2026-02-10T14:40:04.4323493Z "node_id": "R_kgDORKwgtg",
+2026-02-10T14:40:04.4324823Z "notifications_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/notifications{?since,all,participating}",
+2026-02-10T14:40:04.4325889Z "open_issues": 1,
+2026-02-10T14:40:04.4326258Z "open_issues_count": 1,
+2026-02-10T14:40:04.4326628Z "owner": {
+2026-02-10T14:40:04.4327082Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4327927Z "events_url": "https://api.github.com/users/Spartoi-development-team/events{/privacy}",
+2026-02-10T14:40:04.4328895Z "followers_url": "https://api.github.com/users/Spartoi-development-team/followers",
+2026-02-10T14:40:04.4329905Z "following_url": "https://api.github.com/users/Spartoi-development-team/following{/other_user}",
+2026-02-10T14:40:04.4330957Z "gists_url": "https://api.github.com/users/Spartoi-development-team/gists{/gist_id}",
+2026-02-10T14:40:04.4331670Z "gravatar_id": "",
+2026-02-10T14:40:04.4332344Z "html_url": "https://github.com/Spartoi-development-team",
+2026-02-10T14:40:04.4332890Z "id": 257693764,
+2026-02-10T14:40:04.4333272Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4333733Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4334527Z "organizations_url": "https://api.github.com/users/Spartoi-development-team/orgs",
+2026-02-10T14:40:04.4335614Z "received_events_url": "https://api.github.com/users/Spartoi-development-team/received_events",
+2026-02-10T14:40:04.4336621Z "repos_url": "https://api.github.com/users/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4337279Z "site_admin": false,
+2026-02-10T14:40:04.4337957Z "starred_url": "https://api.github.com/users/Spartoi-development-team/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4339036Z "subscriptions_url": "https://api.github.com/users/Spartoi-development-team/subscriptions",
+2026-02-10T14:40:04.4339809Z "type": "Organization",
+2026-02-10T14:40:04.4340347Z "url": "https://api.github.com/users/Spartoi-development-team",
+2026-02-10T14:40:04.4340950Z "user_view_type": "public"
+2026-02-10T14:40:04.4341335Z },
+2026-02-10T14:40:04.4341632Z "private": false,
+2026-02-10T14:40:04.4342353Z "pulls_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls{/number}",
+2026-02-10T14:40:04.4343189Z "pushed_at": "2026-02-10T14:39:50Z",
+2026-02-10T14:40:04.4344005Z "releases_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/releases{/id}",
+2026-02-10T14:40:04.4344971Z "size": 926,
+2026-02-10T14:40:04.4345342Z "squash_merge_commit_message": "COMMIT_MESSAGES",
+2026-02-10T14:40:04.4345889Z "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+2026-02-10T14:40:04.4346552Z "ssh_url": "git@github.com:Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4347173Z "stargazers_count": 0,
+2026-02-10T14:40:04.4347886Z "stargazers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/stargazers",
+2026-02-10T14:40:04.4349333Z "statuses_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/statuses/{sha}",
+2026-02-10T14:40:04.4350566Z "subscribers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscribers",
+2026-02-10T14:40:04.4351803Z "subscription_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscription",
+2026-02-10T14:40:04.4352855Z "svn_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4353773Z "tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/tags",
+2026-02-10T14:40:04.4354979Z "teams_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/teams",
+2026-02-10T14:40:04.4355716Z "topics": [],
+2026-02-10T14:40:04.4356381Z "trees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/trees{/sha}",
+2026-02-10T14:40:04.4357155Z "updated_at": "2026-02-10T07:07:33Z",
+2026-02-10T14:40:04.4357761Z "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4358406Z "use_squash_pr_title_as_default": false,
+2026-02-10T14:40:04.4358825Z "visibility": "public",
+2026-02-10T14:40:04.4359169Z "watchers": 0,
+2026-02-10T14:40:04.4359481Z "watchers_count": 0,
+2026-02-10T14:40:04.4359836Z "web_commit_signoff_required": false
+2026-02-10T14:40:04.4360224Z },
+2026-02-10T14:40:04.4360559Z "sha": "a3c50b58ccd16dd68e05290fad3f185bd350892e",
+2026-02-10T14:40:04.4361203Z "user": {
+2026-02-10T14:40:04.4361653Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4362442Z "events_url": "https://api.github.com/users/Spartoi-development-team/events{/privacy}",
+2026-02-10T14:40:04.4363295Z "followers_url": "https://api.github.com/users/Spartoi-development-team/followers",
+2026-02-10T14:40:04.4364199Z "following_url": "https://api.github.com/users/Spartoi-development-team/following{/other_user}",
+2026-02-10T14:40:04.4365311Z "gists_url": "https://api.github.com/users/Spartoi-development-team/gists{/gist_id}",
+2026-02-10T14:40:04.4366206Z "gravatar_id": "",
+2026-02-10T14:40:04.4366659Z "html_url": "https://github.com/Spartoi-development-team",
+2026-02-10T14:40:04.4367185Z "id": 257693764,
+2026-02-10T14:40:04.4367536Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4367971Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4368594Z "organizations_url": "https://api.github.com/users/Spartoi-development-team/orgs",
+2026-02-10T14:40:04.4369596Z "received_events_url": "https://api.github.com/users/Spartoi-development-team/received_events",
+2026-02-10T14:40:04.4370565Z "repos_url": "https://api.github.com/users/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4371199Z "site_admin": false,
+2026-02-10T14:40:04.4371842Z "starred_url": "https://api.github.com/users/Spartoi-development-team/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4372884Z "subscriptions_url": "https://api.github.com/users/Spartoi-development-team/subscriptions",
+2026-02-10T14:40:04.4373639Z "type": "Organization",
+2026-02-10T14:40:04.4374141Z "url": "https://api.github.com/users/Spartoi-development-team",
+2026-02-10T14:40:04.4374860Z "user_view_type": "public"
+2026-02-10T14:40:04.4375220Z }
+2026-02-10T14:40:04.4375482Z },
+2026-02-10T14:40:04.4376029Z "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/23",
+2026-02-10T14:40:04.4376723Z "id": 3267143722,
+2026-02-10T14:40:04.4377419Z "issue_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/23",
+2026-02-10T14:40:04.4378229Z "labels": [],
+2026-02-10T14:40:04.4378558Z "locked": false,
+2026-02-10T14:40:04.4378920Z "maintainer_can_modify": false,
+2026-02-10T14:40:04.4379458Z "merge_commit_sha": "5839ab58aef1f9290be6fa36a176a35fbf4fc776",
+2026-02-10T14:40:04.4380031Z "mergeable": null,
+2026-02-10T14:40:04.4380394Z "mergeable_state": "unknown",
+2026-02-10T14:40:04.4380797Z "merged": false,
+2026-02-10T14:40:04.4381134Z "merged_at": null,
+2026-02-10T14:40:04.4381484Z "merged_by": null,
+2026-02-10T14:40:04.4382102Z "milestone": null,
+2026-02-10T14:40:04.4382482Z "node_id": "PR_kwDORKwgts7CvKgq",
+2026-02-10T14:40:04.4382916Z "number": 23,
+2026-02-10T14:40:04.4383556Z "patch_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/23.patch",
+2026-02-10T14:40:04.4384320Z "rebaseable": null,
+2026-02-10T14:40:04.4384834Z "requested_reviewers": [],
+2026-02-10T14:40:04.4385248Z "requested_teams": [],
+2026-02-10T14:40:04.4386108Z "review_comment_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/comments{/number}",
+2026-02-10T14:40:04.4387068Z "review_comments": 0,
+2026-02-10T14:40:04.4387875Z "review_comments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23/comments",
+2026-02-10T14:40:04.4388768Z "state": "open",
+2026-02-10T14:40:04.4389741Z "statuses_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/statuses/a3c50b58ccd16dd68e05290fad3f185bd350892e",
+2026-02-10T14:40:04.4390945Z "title": "feat: Phase 3.6 skills_supplychain minimal fixes",
+2026-02-10T14:40:04.4391530Z "updated_at": "2026-02-10T14:39:51Z",
+2026-02-10T14:40:04.4392248Z "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls/23",
+2026-02-10T14:40:04.4392984Z "user": {
+2026-02-10T14:40:04.4393499Z "avatar_url": "https://avatars.githubusercontent.com/u/260175766?v=4",
+2026-02-10T14:40:04.4394352Z "events_url": "https://api.github.com/users/shw0968098-cloud/events{/privacy}",
+2026-02-10T14:40:04.4395399Z "followers_url": "https://api.github.com/users/shw0968098-cloud/followers",
+2026-02-10T14:40:04.4396310Z "following_url": "https://api.github.com/users/shw0968098-cloud/following{/other_user}",
+2026-02-10T14:40:04.4397230Z "gists_url": "https://api.github.com/users/shw0968098-cloud/gists{/gist_id}",
+2026-02-10T14:40:04.4397883Z "gravatar_id": "",
+2026-02-10T14:40:04.4398341Z "html_url": "https://github.com/shw0968098-cloud",
+2026-02-10T14:40:04.4398873Z "id": 260175766,
+2026-02-10T14:40:04.4399245Z "login": "shw0968098-cloud",
+2026-02-10T14:40:04.4399672Z "node_id": "U_kgDOD4H3lg",
+2026-02-10T14:40:04.4400532Z "organizations_url": "https://api.github.com/users/shw0968098-cloud/orgs",
+2026-02-10T14:40:04.4401450Z "received_events_url": "https://api.github.com/users/shw0968098-cloud/received_events",
+2026-02-10T14:40:04.4402321Z "repos_url": "https://api.github.com/users/shw0968098-cloud/repos",
+2026-02-10T14:40:04.4402944Z "site_admin": false,
+2026-02-10T14:40:04.4403573Z "starred_url": "https://api.github.com/users/shw0968098-cloud/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4404704Z "subscriptions_url": "https://api.github.com/users/shw0968098-cloud/subscriptions",
+2026-02-10T14:40:04.4405448Z "type": "User",
+2026-02-10T14:40:04.4405890Z "url": "https://api.github.com/users/shw0968098-cloud",
+2026-02-10T14:40:04.4406440Z "user_view_type": "public"
+2026-02-10T14:40:04.4406820Z }
+2026-02-10T14:40:04.4407115Z },
+2026-02-10T14:40:04.4407431Z "repository": {
+2026-02-10T14:40:04.4407818Z "allow_forking": true,
+2026-02-10T14:40:04.4408663Z "archive_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/{archive_format}{/ref}",
+2026-02-10T14:40:04.4409582Z "archived": false,
+2026-02-10T14:40:04.4410345Z "assignees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/assignees{/user}",
+2026-02-10T14:40:04.4411586Z "blobs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/blobs{/sha}",
+2026-02-10T14:40:04.4412815Z "branches_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/branches{/branch}",
+2026-02-10T14:40:04.4413911Z "clone_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4415303Z "collaborators_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/collaborators{/collaborator}",
+2026-02-10T14:40:04.4416698Z "comments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/comments{/number}",
+2026-02-10T14:40:04.4418171Z "commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/commits{/sha}",
+2026-02-10T14:40:04.4419461Z "compare_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/compare/{base}...{head}",
+2026-02-10T14:40:04.4420782Z "contents_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contents/{+path}",
+2026-02-10T14:40:04.4422058Z "contributors_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/contributors",
+2026-02-10T14:40:04.4422952Z "created_at": "2026-02-07T12:12:42Z",
+2026-02-10T14:40:04.4423406Z "custom_properties": {},
+2026-02-10T14:40:04.4423817Z "default_branch": "main",
+2026-02-10T14:40:04.4424745Z "deployments_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/deployments",
+2026-02-10T14:40:04.4425613Z "description": null,
+2026-02-10T14:40:04.4425980Z "disabled": false,
+2026-02-10T14:40:04.4426697Z "downloads_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/downloads",
+2026-02-10T14:40:04.4427853Z "events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/events",
+2026-02-10T14:40:04.4428650Z "fork": false,
+2026-02-10T14:40:04.4429009Z "forks": 0,
+2026-02-10T14:40:04.4429350Z "forks_count": 0,
+2026-02-10T14:40:04.4430002Z "forks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/forks",
+2026-02-10T14:40:04.4430829Z "full_name": "Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4431765Z "git_commits_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/commits{/sha}",
+2026-02-10T14:40:04.4432984Z "git_refs_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/refs{/sha}",
+2026-02-10T14:40:04.4434121Z "git_tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/tags{/sha}",
+2026-02-10T14:40:04.4435284Z "git_url": "git://github.com/Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4435947Z "has_discussions": false,
+2026-02-10T14:40:04.4436321Z "has_downloads": true,
+2026-02-10T14:40:04.4436873Z "has_issues": true,
+2026-02-10T14:40:04.4437202Z "has_pages": false,
+2026-02-10T14:40:04.4437538Z "has_projects": true,
+2026-02-10T14:40:04.4437872Z "has_wiki": true,
+2026-02-10T14:40:04.4438188Z "homepage": null,
+2026-02-10T14:40:04.4438802Z "hooks_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/hooks",
+2026-02-10T14:40:04.4439738Z "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4440363Z "id": 1152131254,
+2026-02-10T14:40:04.4440694Z "is_template": false,
+2026-02-10T14:40:04.4441521Z "issue_comment_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/comments{/number}",
+2026-02-10T14:40:04.4442922Z "issue_events_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues/events{/number}",
+2026-02-10T14:40:04.4444115Z "issues_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/issues{/number}",
+2026-02-10T14:40:04.4445052Z "keys_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/keys{/key_id}",
+2026-02-10T14:40:04.4445967Z "labels_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/labels{/name}",
+2026-02-10T14:40:04.4446481Z "language": "Shell",
+2026-02-10T14:40:04.4446940Z "languages_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/languages",
+2026-02-10T14:40:04.4447770Z "license": null,
+2026-02-10T14:40:04.4448484Z "merges_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/merges",
+2026-02-10T14:40:04.4449735Z "milestones_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/milestones{/number}",
+2026-02-10T14:40:04.4450619Z "mirror_url": null,
+2026-02-10T14:40:04.4450967Z "name": "omoc-mvu-sandbox",
+2026-02-10T14:40:04.4451361Z "node_id": "R_kgDORKwgtg",
+2026-02-10T14:40:04.4452325Z "notifications_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/notifications{?since,all,participating}",
+2026-02-10T14:40:04.4453616Z "open_issues": 1,
+2026-02-10T14:40:04.4453969Z "open_issues_count": 1,
+2026-02-10T14:40:04.4454340Z "owner": {
+2026-02-10T14:40:04.4455024Z "avatar_url": "https://avatars.githubusercontent.com/u/257693764?v=4",
+2026-02-10T14:40:04.4455628Z "events_url": "https://api.github.com/users/Spartoi-development-team/events{/privacy}",
+2026-02-10T14:40:04.4456311Z "followers_url": "https://api.github.com/users/Spartoi-development-team/followers",
+2026-02-10T14:40:04.4457336Z "following_url": "https://api.github.com/users/Spartoi-development-team/following{/other_user}",
+2026-02-10T14:40:04.4458372Z "gists_url": "https://api.github.com/users/Spartoi-development-team/gists{/gist_id}",
+2026-02-10T14:40:04.4459102Z "gravatar_id": "",
+2026-02-10T14:40:04.4459567Z "html_url": "https://github.com/Spartoi-development-team",
+2026-02-10T14:40:04.4460098Z "id": 257693764,
+2026-02-10T14:40:04.4460486Z "login": "Spartoi-development-team",
+2026-02-10T14:40:04.4461021Z "node_id": "O_kgDOD1wYRA",
+2026-02-10T14:40:04.4461980Z "organizations_url": "https://api.github.com/users/Spartoi-development-team/orgs",
+2026-02-10T14:40:04.4463095Z "received_events_url": "https://api.github.com/users/Spartoi-development-team/received_events",
+2026-02-10T14:40:04.4464110Z "repos_url": "https://api.github.com/users/Spartoi-development-team/repos",
+2026-02-10T14:40:04.4464963Z "site_admin": false,
+2026-02-10T14:40:04.4465669Z "starred_url": "https://api.github.com/users/Spartoi-development-team/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4466802Z "subscriptions_url": "https://api.github.com/users/Spartoi-development-team/subscriptions",
+2026-02-10T14:40:04.4467626Z "type": "Organization",
+2026-02-10T14:40:04.4468173Z "url": "https://api.github.com/users/Spartoi-development-team",
+2026-02-10T14:40:04.4468791Z "user_view_type": "public"
+2026-02-10T14:40:04.4469170Z },
+2026-02-10T14:40:04.4469496Z "private": false,
+2026-02-10T14:40:04.4470215Z "pulls_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/pulls{/number}",
+2026-02-10T14:40:04.4471318Z "pushed_at": "2026-02-10T14:39:50Z",
+2026-02-10T14:40:04.4472141Z "releases_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/releases{/id}",
+2026-02-10T14:40:04.4472980Z "size": 926,
+2026-02-10T14:40:04.4473478Z "ssh_url": "git@github.com:Spartoi-development-team/omoc-mvu-sandbox.git",
+2026-02-10T14:40:04.4474140Z "stargazers_count": 0,
+2026-02-10T14:40:04.4475060Z "stargazers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/stargazers",
+2026-02-10T14:40:04.4476300Z "statuses_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/statuses/{sha}",
+2026-02-10T14:40:04.4477526Z "subscribers_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscribers",
+2026-02-10T14:40:04.4478758Z "subscription_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/subscription",
+2026-02-10T14:40:04.4479835Z "svn_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4480781Z "tags_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/tags",
+2026-02-10T14:40:04.4481807Z "teams_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/teams",
+2026-02-10T14:40:04.4482556Z "topics": [],
+2026-02-10T14:40:04.4483240Z "trees_url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox/git/trees{/sha}",
+2026-02-10T14:40:04.4484079Z "updated_at": "2026-02-10T07:07:33Z",
+2026-02-10T14:40:04.4484893Z "url": "https://api.github.com/repos/Spartoi-development-team/omoc-mvu-sandbox",
+2026-02-10T14:40:04.4485603Z "visibility": "public",
+2026-02-10T14:40:04.4485990Z "watchers": 0,
+2026-02-10T14:40:04.4486327Z "watchers_count": 0,
+2026-02-10T14:40:04.4486718Z "web_commit_signoff_required": false
+2026-02-10T14:40:04.4487144Z },
+2026-02-10T14:40:04.4487679Z "sender": {
+2026-02-10T14:40:04.4488198Z "avatar_url": "https://avatars.githubusercontent.com/u/260175766?v=4",
+2026-02-10T14:40:04.4489062Z "events_url": "https://api.github.com/users/shw0968098-cloud/events{/privacy}",
+2026-02-10T14:40:04.4489933Z "followers_url": "https://api.github.com/users/shw0968098-cloud/followers",
+2026-02-10T14:40:04.4490839Z "following_url": "https://api.github.com/users/shw0968098-cloud/following{/other_user}",
+2026-02-10T14:40:04.4491798Z "gists_url": "https://api.github.com/users/shw0968098-cloud/gists{/gist_id}",
+2026-02-10T14:40:04.4492455Z "gravatar_id": "",
+2026-02-10T14:40:04.4492888Z "html_url": "https://github.com/shw0968098-cloud",
+2026-02-10T14:40:04.4493388Z "id": 260175766,
+2026-02-10T14:40:04.4493809Z "login": "shw0968098-cloud",
+2026-02-10T14:40:04.4494214Z "node_id": "U_kgDOD4H3lg",
+2026-02-10T14:40:04.4494990Z "organizations_url": "https://api.github.com/users/shw0968098-cloud/orgs",
+2026-02-10T14:40:04.4495892Z "received_events_url": "https://api.github.com/users/shw0968098-cloud/received_events",
+2026-02-10T14:40:04.4496791Z "repos_url": "https://api.github.com/users/shw0968098-cloud/repos",
+2026-02-10T14:40:04.4497401Z "site_admin": false,
+2026-02-10T14:40:04.4498006Z "starred_url": "https://api.github.com/users/shw0968098-cloud/starred{/owner}{/repo}",
+2026-02-10T14:40:04.4498967Z "subscriptions_url": "https://api.github.com/users/shw0968098-cloud/subscriptions",
+2026-02-10T14:40:04.4499658Z "type": "User",
+2026-02-10T14:40:04.4500090Z "url": "https://api.github.com/users/shw0968098-cloud",
+2026-02-10T14:40:04.4500629Z "user_view_type": "public"
+2026-02-10T14:40:04.4501006Z }
+2026-02-10T14:40:04.4501288Z }
+2026-02-10T14:40:04.5444077Z {
+2026-02-10T14:40:04.5445477Z    "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+2026-02-10T14:40:04.5446977Z    "version": "2.1.0",
+2026-02-10T14:40:04.5447394Z    "runs": [
+2026-02-10T14:40:04.5447753Z       {
+2026-02-10T14:40:04.5448143Z          "automationDetails": {
+2026-02-10T14:40:04.5449100Z             "id": "supply-chain/local/c22063e786c11f9dd714d777a687ff7c4599b600-10 Feb 26 14:40 +0000"
+2026-02-10T14:40:04.5450188Z          },
+2026-02-10T14:40:04.5450524Z          "tool": {
+2026-02-10T14:40:04.5450887Z             "driver": {
+2026-02-10T14:40:04.5451917Z                "name": "Scorecard",
+2026-02-10T14:40:04.5452543Z                "informationUri": "https://github.com/ossf/scorecard",
+2026-02-10T14:40:04.5453205Z                "semanticVersion": "v5.3.0",
+2026-02-10T14:40:04.5453704Z                "rules": [
+2026-02-10T14:40:04.5454090Z                   {
+2026-02-10T14:40:04.5454615Z                      "id": "LicenseID",
+2026-02-10T14:40:04.5455104Z                      "name": "License",
+2026-02-10T14:40:04.5456184Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#license",
+2026-02-10T14:40:04.5457309Z                      "shortDescription": {
+2026-02-10T14:40:04.5457819Z                         "text": "License"
+2026-02-10T14:40:04.5458286Z                      },
+2026-02-10T14:40:04.5458695Z                      "fullDescription": {
+2026-02-10T14:40:04.5459344Z                         "text": "Determines if the project has defined a license."
+2026-02-10T14:40:04.5459942Z                      },
+2026-02-10T14:40:04.5460311Z                      "help": {
+2026-02-10T14:40:04.5460843Z                         "text": "Determines if the project has defined a license.",
+2026-02-10T14:40:04.5472247Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Determine [which license](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) to apply to your project. For GitHub hosted projects, follow those instructions to establish a license for your project.\n\n- For other hosting environments, create the license in a `.adoc`, `.asc`, `.docx`, `.doc`, `.ext`, `.html`, `.markdown`, `.md`, `.rst`, `.txt`, or `.xml`, named `LICENSE`, `COPYRIGHT`, or `COPYING`, and place it in the top-level directory. To identify a specific license, use an [SPDX license identifier](https://spdx.org/licenses/) in the filename. Examples include `LICENSE.md`, `Apache-2.0-LICENSE.md` or `LICENSE-Apache-2.0`.\n\n- Alternately, create a `LICENSES` directory and add a license file(s) with a name that matches your [SPDX license identifier](https://spdx.org/licenses/). such as `LICENSES/Apache-2.0.txt`.\n\n\n\n**Severity**: Low\n\n\n\n**Details**:\n\nRisk: `Low` (possible impediment to security review)\n\n\n\nThis check tries to determine if the project has published a license. It\n\nworks by using either hosting APIs or by checking standard locations\n\nfor a file named according to common conventions for licenses.\n\n\n\nA license can give users information about how the source code may or may\n\nnot be used. The lack of a license will impede any kind of security review\n\nor audit and creates a legal risk for potential users.\n\n\n\nScorecard uses the\n\n[GitHub License API](https://docs.github.com/en/rest/licenses#get-the-license-for-a-repository)\n\nfor GitHub hosted projects. Otherwise, Scorecard uses its own heuristics to\n\ndetect a published license file.\n\n\n\nOn its own, this check will detect files in the top-level directory with\n\nany combination of the following names and extensions:`LICENSE`, `LICENCE`,\n\n`COPYING`, `COPYRIGHT` and having common extensions such as `.html`, `.txt`,\n\nor `.md`. It will also detect these files in a directory named `LICENSES`.\n\n(Files in a `LICENSES` directory are typically named as their\n\n[SPDX](https://spdx.org/licenses/) license identifier followed by an\n\nappropriate file extension, as described in the [REUSE Specification](https://reuse.software/spec/).)\n\n\n\nLicense Requirements:\n\n  - A detected `LICENSE`, `COPYRIGHT`, or `COPYING` filename, or license\n\n    files in a `LICENSES` directory (6/10 points)\n\n  - The detected file is at the top-level directory (3/10 points)\n\n  - A [FSF or OSI](https://spdx.org/licenses/) license is specified (1/10 points)\n\n"
+2026-02-10T14:40:04.5485802Z                      },
+2026-02-10T14:40:04.5486065Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5486441Z                         "level": "error"
+2026-02-10T14:40:04.5486737Z                      },
+2026-02-10T14:40:04.5487012Z                      "properties": {
+2026-02-10T14:40:04.5487390Z                         "precision": "high",
+2026-02-10T14:40:04.5487752Z                         "problem.severity": "recommendation",
+2026-02-10T14:40:04.5488186Z                         "security-severity": "1.0",
+2026-02-10T14:40:04.5488512Z                         "tags": [
+2026-02-10T14:40:04.5488833Z                            "license"
+2026-02-10T14:40:04.5489109Z                         ]
+2026-02-10T14:40:04.5489349Z                      }
+2026-02-10T14:40:04.5489636Z                   },
+2026-02-10T14:40:04.5489854Z                   {
+2026-02-10T14:40:04.5490211Z                      "id": "DependencyUpdateToolID",
+2026-02-10T14:40:04.5490662Z                      "name": "Dependency-Update-Tool",
+2026-02-10T14:40:04.5491614Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#dependency-update-tool",
+2026-02-10T14:40:04.5492634Z                      "shortDescription": {
+2026-02-10T14:40:04.5493109Z                         "text": "Dependency-Update-Tool"
+2026-02-10T14:40:04.5493571Z                      },
+2026-02-10T14:40:04.5493949Z                      "fullDescription": {
+2026-02-10T14:40:04.5494814Z                         "text": "Determines if the project uses a dependency update tool."
+2026-02-10T14:40:04.5495439Z                      },
+2026-02-10T14:40:04.5495787Z                      "help": {
+2026-02-10T14:40:04.5496342Z                         "text": "Determines if the project uses a dependency update tool.",
+2026-02-10T14:40:04.5506586Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Sign up for automatic dependency updates with one of the previously listed dependency update tools and place the config file in the locations that are recommended by these tools. Due to https://github.com/dependabot/dependabot-core/issues/2804 Dependabot can be enabled for forks where security updates have ever been turned on so projects maintaining stable forks should evaluate whether this behavior is satisfactory before turning it on.\n\n- Unlike Dependabot, Renovate bot has support to migrate dockerfiles' dependencies from version pinning to hash pinning via the [pinDigests setting](https://docs.renovatebot.com/configuration-options/#pindigests) without additional manual effort.\n\n\n\n**Severity**: High\n\n\n\n**Details**:\n\nRisk: `High` (possibly vulnerable to attacks on known flaws)\n\n\n\nThis check tries to determine if the project uses a dependency update tool,\n\nspecifically one of:\n\n- [Dependabot](https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/configuration-options-for-dependency-updates)\n\n- [Renovate bot](https://docs.renovatebot.com/configuration-options/)\n\n- [PyUp](https://docs.pyup.io/docs) (Python)\n\nOut-of-date dependencies make a project vulnerable to known flaws and prone to attacks.\n\nThese tools automate the process of updating dependencies by scanning for\n\noutdated or insecure requirements, and opening a pull request to update them if\n\nfound.\n\n\n\nThis check can determine only whether the dependency update tool is enabled; it\n\ndoes not ensure that the tool is run or that the tool's pull requests are\n\nmerged.\n\n\n\nNote: A project that fulfills this criterion with other tools may still receive\n\na low score on this test. There are many ways to implement dependency updates,\n\nand it is challenging for an automated tool like Scorecard to detect them all. A\n\nlow score is therefore not a definitive indication that the project is at risk.\n\n"
+2026-02-10T14:40:04.5517865Z                      },
+2026-02-10T14:40:04.5518465Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5518966Z                         "level": "error"
+2026-02-10T14:40:04.5519430Z                      },
+2026-02-10T14:40:04.5519778Z                      "properties": {
+2026-02-10T14:40:04.5520136Z                         "precision": "high",
+2026-02-10T14:40:04.5520632Z                         "problem.severity": "error",
+2026-02-10T14:40:04.5520973Z                         "security-severity": "7.0",
+2026-02-10T14:40:04.5521411Z                         "tags": [
+2026-02-10T14:40:04.5521732Z                            "supply-chain",
+2026-02-10T14:40:04.5522037Z                            "security",
+2026-02-10T14:40:04.5522321Z                            "dependencies"
+2026-02-10T14:40:04.5522616Z                         ]
+2026-02-10T14:40:04.5522865Z                      }
+2026-02-10T14:40:04.5523104Z                   },
+2026-02-10T14:40:04.5523342Z                   {
+2026-02-10T14:40:04.5523626Z                      "id": "DangerousWorkflowID",
+2026-02-10T14:40:04.5523978Z                      "name": "Dangerous-Workflow",
+2026-02-10T14:40:04.5524859Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#dangerous-workflow",
+2026-02-10T14:40:04.5525503Z                      "shortDescription": {
+2026-02-10T14:40:04.5525848Z                         "text": "Dangerous-Workflow"
+2026-02-10T14:40:04.5526187Z                      },
+2026-02-10T14:40:04.5526464Z                      "fullDescription": {
+2026-02-10T14:40:04.5526957Z                         "text": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+2026-02-10T14:40:04.5527428Z                      },
+2026-02-10T14:40:04.5527683Z                      "help": {
+2026-02-10T14:40:04.5528129Z                         "text": "Determines if the project's GitHub Action workflows avoid dangerous patterns.",
+2026-02-10T14:40:04.5536312Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Avoid the dangerous workflow patterns. See this [post](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) for information on avoiding untrusted code checkouts. See this [document](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#understanding-the-risk-of-script-injections) for information on avoiding and mitigating the risk of script injections.\n\n\n\n**Severity**: Critical\n\n\n\n**Details**:\n\nRisk: `Critical`  (vulnerable to repository compromise)\n\n\n\nThis check determines whether the project's GitHub Action workflows has dangerous\n\ncode patterns. Some examples of these patterns are untrusted code checkouts,\n\nlogging github context and secrets, or use of potentially untrusted inputs in scripts.\n\nThe following patterns are checked:\n\n\n\nUntrusted Code Checkout: This is the misuse of potentially dangerous triggers.\n\nThis checks if a `pull_request_target` or `workflow_run` workflow trigger was used in conjunction\n\nwith an explicit pull request checkout. Workflows triggered with `pull_request_target` / `workflow_run`\n\nhave write permission to the target repository and access to target repository\n\nsecrets. With the PR checkout, PR authors may compromise the repository, for\n\nexample, by using build scripts controlled by the author of the PR or reading\n\ntoken in memory. This check does not detect whether untrusted code checkouts are\n\nused safely, for example, only on pull request that have been assigned a label.\n\n\n\nScript Injection with Untrusted Context Variables: This pattern detects whether a\n\nworkflow's inline script may execute untrusted input from attackers. This occurs when\n\nan attacker adds malicious commands and scripts to a context. When a workflow runs,\n\nthese strings may be interpreted as code that is executed on the runner. Attackers\n\ncan add their own content to certain github context variables that are considered\n\nuntrusted, for example, `github.event.issue.title`. These values should not flow\n\ndirectly into executable code.\n\n\n\nThe highest score is awarded when all workflows avoid the dangerous code patterns.\n\n"
+2026-02-10T14:40:04.5545305Z                      },
+2026-02-10T14:40:04.5545618Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5545923Z                         "level": "error"
+2026-02-10T14:40:04.5546266Z                      },
+2026-02-10T14:40:04.5546506Z                      "properties": {
+2026-02-10T14:40:04.5546831Z                         "precision": "high",
+2026-02-10T14:40:04.5547263Z                         "problem.severity": "error",
+2026-02-10T14:40:04.5547628Z                         "security-severity": "9.0",
+2026-02-10T14:40:04.5548047Z                         "tags": [
+2026-02-10T14:40:04.5548346Z                            "supply-chain",
+2026-02-10T14:40:04.5548698Z                            "security",
+2026-02-10T14:40:04.5548989Z                            "infrastructure"
+2026-02-10T14:40:04.5549292Z                         ]
+2026-02-10T14:40:04.5549592Z                      }
+2026-02-10T14:40:04.5549827Z                   },
+2026-02-10T14:40:04.5550064Z                   {
+2026-02-10T14:40:04.5550370Z                      "id": "TokenPermissionsID",
+2026-02-10T14:40:04.5550657Z                      "name": "Token-Permissions",
+2026-02-10T14:40:04.5551354Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#token-permissions",
+2026-02-10T14:40:04.5552088Z                      "shortDescription": {
+2026-02-10T14:40:04.5552406Z                         "text": "Token-Permissions"
+2026-02-10T14:40:04.5552768Z                      },
+2026-02-10T14:40:04.5553012Z                      "fullDescription": {
+2026-02-10T14:40:04.5553565Z                         "text": "Determines if the project's workflows follow the principle of least privilege."
+2026-02-10T14:40:04.5554201Z                      },
+2026-02-10T14:40:04.5554709Z                      "help": {
+2026-02-10T14:40:04.5555257Z                         "text": "Determines if the project's workflows follow the principle of least privilege.",
+2026-02-10T14:40:04.5571094Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Set top-level permissions as `read-all` or `contents: read` as described in GitHub's [documentation](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#permissions).\n\n- Set any required write permissions at the job-level. Only set the permissions required for that job; do not set `permissions: write-all` at the job level.\n\n- To help determine the permissions needed for your workflows, you may use [StepSecurity's online tool](https://app.stepsecurity.io/secureworkflow/) by ticking the \"Restrict permissions for GITHUB_TOKEN\". You may also tick the \"Pin actions to a full length commit SHA\" to fix issues found by the Pinned-dependencies check.\n\n\n\n**Severity**: High\n\n\n\n**Details**:\n\nRisk: `High` (vulnerable to malicious code additions)\n\n\n\nThis check determines whether the project's automated workflows tokens follow the\n\nprinciple of least privilege. This is important because attackers may use a\n\ncompromised token with write access to, for example, push malicious code into the\n\nproject.\n\n\n\nIt is currently limited to repositories hosted on GitHub, and does not support\n\nother source hosting repositories (i.e., Forges).\n\n\n\nThe highest score is awarded when the permissions definitions in each workflow's\n\nyaml file are set as read-only at the\n\n[top level](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#permissions)\n\nand the required write permissions are declared at the\n\n[run-level](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idpermissions).\n\nOne point is reduced from the score if all jobs have their permissions defined but the top level permissions are not defined.\n\nThis configuration is secure, but there is a chance that when a new job is added to the workflow, its job permissions could be\n\nleft undefined because of human error.\n\n\n\nThough a project's score won't be penalized, the check's details will include\n\nwarnings for more sensitive run-level permissions, listed below:\n\n\n\n* `actions` - May allow an attacker to steal GitHub secrets by approving to run an action that needs approval.\n\n* `checks` - May allow an attacker to remove pre-submit checks and introduce a bug.\n\n* `contents` - Allows an attacker to commit unreviewed code. However, points are not reduced if the job utilizes a recognized packaging action or command.\n\n* `deployments` - May allow an attacker to charge repo owner by triggering VM runs, and tiny chance an attacker can trigger a remote service with code they own if server accepts code/location variables unsanitized.\n\n* `packages` - Allows an attacker to publish packages. However, points are not reduced if the job utilizes a recognized packaging action or command.\n\n* `security-events` - May allow an attacker to read vulnerability reports before a patch is available. However, points are not reduced if the job utilizes a recognized action for uploading SARIF results.\n\n* `statuses` - May allow an attacker to change the result of pre-submit checks and get a PR merged.\n\n\n\nThis compromise makes it clear the maintainer has done what's possible to use those permissions safety,\n\nbut allows users to identify that the permissions are used.\n\n\n\nThe check cannot detect if the \"read-only\" GitHub permission setting is\n\nenabled, as there is no API available.\n\n"
+2026-02-10T14:40:04.5587033Z                      },
+2026-02-10T14:40:04.5587433Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5587895Z                         "level": "error"
+2026-02-10T14:40:04.5588312Z                      },
+2026-02-10T14:40:04.5588673Z                      "properties": {
+2026-02-10T14:40:04.5589313Z                         "precision": "high",
+2026-02-10T14:40:04.5589812Z                         "problem.severity": "error",
+2026-02-10T14:40:04.5590322Z                         "security-severity": "7.0",
+2026-02-10T14:40:04.5590784Z                         "tags": [
+2026-02-10T14:40:04.5591198Z                            "supply-chain",
+2026-02-10T14:40:04.5591631Z                            "security",
+2026-02-10T14:40:04.5592055Z                            "infrastructure"
+2026-02-10T14:40:04.5592483Z                         ]
+2026-02-10T14:40:04.5592841Z                      }
+2026-02-10T14:40:04.5593172Z                   },
+2026-02-10T14:40:04.5593505Z                   {
+2026-02-10T14:40:04.5593878Z                      "id": "BinaryArtifactsID",
+2026-02-10T14:40:04.5594529Z                      "name": "Binary-Artifacts",
+2026-02-10T14:40:04.5595594Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#binary-artifacts",
+2026-02-10T14:40:04.5596940Z                      "shortDescription": {
+2026-02-10T14:40:04.5597472Z                         "text": "Binary-Artifacts"
+2026-02-10T14:40:04.5597936Z                      },
+2026-02-10T14:40:04.5598340Z                      "fullDescription": {
+2026-02-10T14:40:04.5599178Z                         "text": "Determines if the project has generated executable (binary) artifacts in the source repository."
+2026-02-10T14:40:04.5600091Z                      },
+2026-02-10T14:40:04.5600495Z                      "help": {
+2026-02-10T14:40:04.5601317Z                         "text": "Determines if the project has generated executable (binary) artifacts in the source repository.",
+2026-02-10T14:40:04.5616562Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Remove the generated executable artifacts from the repository.\n\n- Build from source.\n\n\n\n**Severity**: High\n\n\n\n**Details**:\n\nRisk: `High` (non-reviewable code)\n\n\n\nThis check determines whether the project has generated executable (binary)\n\nartifacts in the source repository.\n\n\n\nIncluding generated executables in the source repository increases user risk.\n\nMany programming language systems can generate executables from source code\n\n(e.g., C/C++ generated machine code, Java `.class` files, Python `.pyc` files,\n\nand minified JavaScript). Users will often directly use executables if they are\n\nincluded in the source repository, leading to many dangerous behaviors.\n\n\n\nProblems with generated executable (binary) artifacts:\n\n\n\n  - Binary artifacts cannot be reviewed, allowing possible obsolete or\n\n    maliciously subverted executables. Reviews generally review source code, not\n\n    executables, since it's difficult to audit executables to ensure that they\n\n    correspond to the source code. Over time the included executables might not\n\n    correspond to the source code.\n\n  - Generated executables allow the executable generation process to atrophy,\n\n    which can lead to an inability to create working executables. These problems\n\n    can be countered with verified reproducible builds, but it's easier to\n\n    implement verified reproducible builds when executables are not included in\n\n    the source repository (since the executable generation process is less\n\n    likely to have atrophied).\n\n\n\nAllowed by Scorecard:\n\n\n\n  - Files in the source repository that are simultaneously reviewable source\n\n    code and executables, since these are reviewable. (Some interpretive\n\n    systems, such as many operating system shells, don't have a mechanism for\n\n    storing generated executables that are different from the source file.)\n\n  - Source code in the source repository generated by other tools (e.g., by\n\n    bison, yacc, flex, and lex). There are potential downsides to generated\n\n    source code, but generated source code tends to be much easier to review and\n\n    thus presents a lower risk. Generated source code is also often difficult\n\n    for external tools to detect.\n\n  - Generated documentation in source repositories. Generated documentation is\n\n    intended for use by humans (not computers) who can evaluate the context.\n\n    Thus, generated documentation doesn't pose the same level of risk.\n\n"
+2026-02-10T14:40:04.5632196Z                      },
+2026-02-10T14:40:04.5632465Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5632831Z                         "level": "error"
+2026-02-10T14:40:04.5633237Z                      },
+2026-02-10T14:40:04.5633487Z                      "properties": {
+2026-02-10T14:40:04.5633922Z                         "precision": "high",
+2026-02-10T14:40:04.5634303Z                         "problem.severity": "error",
+2026-02-10T14:40:04.5635142Z                         "security-severity": "7.0",
+2026-02-10T14:40:04.5635576Z                         "tags": [
+2026-02-10T14:40:04.5636007Z                            "supply-chain",
+2026-02-10T14:40:04.5636462Z                            "security",
+2026-02-10T14:40:04.5636913Z                            "dependencies"
+2026-02-10T14:40:04.5637256Z                         ]
+2026-02-10T14:40:04.5637591Z                      }
+2026-02-10T14:40:04.5637915Z                   },
+2026-02-10T14:40:04.5638216Z                   {
+2026-02-10T14:40:04.5638581Z                      "id": "PinnedDependenciesID",
+2026-02-10T14:40:04.5638948Z                      "name": "Pinned-Dependencies",
+2026-02-10T14:40:04.5639715Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#pinned-dependencies",
+2026-02-10T14:40:04.5640539Z                      "shortDescription": {
+2026-02-10T14:40:04.5640930Z                         "text": "Pinned-Dependencies"
+2026-02-10T14:40:04.5641244Z                      },
+2026-02-10T14:40:04.5641535Z                      "fullDescription": {
+2026-02-10T14:40:04.5642191Z                         "text": "Determines if the project has declared and pinned the dependencies of its build process."
+2026-02-10T14:40:04.5642800Z                      },
+2026-02-10T14:40:04.5643272Z                      "help": {
+2026-02-10T14:40:04.5643843Z                         "text": "Determines if the project has declared and pinned the dependencies of its build process.",
+2026-02-10T14:40:04.5660850Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- If your project is producing an application, declare all your dependencies with specific versions in your package format file (e.g. `package.json` for npm, `requirements.txt` for python, `packages.config` for nuget). For C/C++, check in the code from a trusted source and add a `README` on the specific version used (and the archive SHA hashes).\n\n- If your project is producing an application and the package manager supports lock files (e.g. `package-lock.json` for npm), make sure to check these in the source code as well. These files maintain signatures for the entire dependency tree and saves from future exploitation in case the package is compromised.\n\n- For Dockerfiles used in building and releasing your project, pin dependencies by hash. See [Dockerfile](https://github.com/ossf/scorecard/blob/main/cron/internal/worker/Dockerfile) for example. If you are using a manifest list to support builds across multiple architectures, you can pin to the manifest list hash instead of a single image hash. You can use a tool like [crane](https://github.com/google/go-containerregistry/blob/main/cmd/crane/README.md) to obtain the hash of the manifest list like in this [example](https://github.com/ossf/scorecard/issues/1773#issuecomment-1076699039).\n\n- For GitHub workflows used in building and releasing your project, pin dependencies by hash. See [main.yaml](https://github.com/ossf/scorecard/blob/f55b86d6627cc3717e3a0395e03305e81b9a09be/.github/workflows/main.yml#L27) for example. To determine the permissions needed for your workflows, you may use [StepSecurity's online tool](https://app.stepsecurity.io/secureworkflow/) by ticking the \"Pin actions to a full length commit SHA\". You may also tick the \"Restrict permissions for GITHUB_TOKEN\" to fix issues found by the Token-Permissions check.\n\n- To help update your dependencies after pinning them, use tools such as those listed for the dependency update tool check.\n\n\n\n**Severity**: Medium\n\n\n\n**Details**:\n\nRisk: `Medium` (possible compromised dependencies)\n\n\n\nThis check tries to determine if the project pins dependencies used during its build and release process.\n\nA \"pinned dependency\" is a dependency that is explicitly set to a specific hash instead of\n\nallowing a mutable version or range of versions. It\n\nis currently limited to repositories hosted on GitHub, and does not support\n\nother source hosting repositories (i.e., Forges).\n\n\n\nThe check works by looking for unpinned dependencies in Dockerfiles, shell scripts, and GitHub workflows\n\nwhich are used during the build and release process of a project.\n\nSpecial considerations for Go modules treat full semantic versions as pinned\n\ndue to how the Go tool verifies downloaded content against the hashes when anyone first downloaded the module.\n\n\n\nPinned dependencies reduce several security risks:\n\n\n\n  - They ensure that checking and deployment are all done with the same\n\n    software, reducing deployment risks, simplifying debugging, and enabling\n\n    reproducibility.\n\n  - They can help mitigate compromised dependencies from undermining the\n\n    security of the project (in the case where you've evaluated the pinned\n\n    dependency, you are confident it's not compromised, and a later version is\n\n    released that is compromised).\n\n  - They are one way to [counter dependency confusion (aka substitution) attacks](https://azure.microsoft.com/en-us/resources/3-ways-to-mitigate-risk-using-private-package-feeds/),\n\n    in which an application uses multiple feeds to acquire software packages (a\n\n    \"hybrid configuration\"), and attackers fool the user into using a malicious\n\n    package via a feed that was not expected for that package.\n\n\n\nHowever, pinning dependencies can inhibit software updates, either because of a\n\nsecurity vulnerability or because the pinned version is compromised. Mitigate\n\nthis risk by:\n\n\n\n  - using automated tools to notify applications when their dependencies are\n\n    outdated;\n\n  - quickly updating applications that do pin dependencies.\n\n\n\nFor projects hosted on GitHub, you can learn more about\n\ndependencies using the [GitHub dependency graph](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph).\n\n"
+2026-02-10T14:40:04.5678021Z                      },
+2026-02-10T14:40:04.5678328Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5678708Z                         "level": "error"
+2026-02-10T14:40:04.5678946Z                      },
+2026-02-10T14:40:04.5679184Z                      "properties": {
+2026-02-10T14:40:04.5679544Z                         "precision": "high",
+2026-02-10T14:40:04.5679891Z                         "problem.severity": "warning",
+2026-02-10T14:40:04.5680297Z                         "security-severity": "4.0",
+2026-02-10T14:40:04.5680601Z                         "tags": [
+2026-02-10T14:40:04.5680902Z                            "supply-chain",
+2026-02-10T14:40:04.5681341Z                            "security",
+2026-02-10T14:40:04.5681803Z                            "dependencies"
+2026-02-10T14:40:04.5682250Z                         ]
+2026-02-10T14:40:04.5682614Z                      }
+2026-02-10T14:40:04.5682931Z                   }
+2026-02-10T14:40:04.5683239Z                ]
+2026-02-10T14:40:04.5683543Z             }
+2026-02-10T14:40:04.5683862Z          },
+2026-02-10T14:40:04.5684189Z          "results": [
+2026-02-10T14:40:04.5684697Z             {
+2026-02-10T14:40:04.5685045Z                "ruleId": "LicenseID",
+2026-02-10T14:40:04.5685493Z                "ruleIndex": 0,
+2026-02-10T14:40:04.5685924Z                "message": {
+2026-02-10T14:40:04.5686945Z                   "text": "score is 0: license file not detected:\nWarn: project does not have a license file\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5687590Z                },
+2026-02-10T14:40:04.5687831Z                "locations": [
+2026-02-10T14:40:04.5688086Z                   {
+2026-02-10T14:40:04.5688349Z                      "physicalLocation": {
+2026-02-10T14:40:04.5688664Z                         "region": {
+2026-02-10T14:40:04.5688954Z                            "startLine": 1
+2026-02-10T14:40:04.5689239Z                         },
+2026-02-10T14:40:04.5689525Z                         "artifactLocation": {
+2026-02-10T14:40:04.5689888Z                            "uri": "no file associated with this alert",
+2026-02-10T14:40:04.5690367Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5690772Z                         }
+2026-02-10T14:40:04.5691032Z                      }
+2026-02-10T14:40:04.5691383Z                   }
+2026-02-10T14:40:04.5691673Z                ]
+2026-02-10T14:40:04.5691921Z             },
+2026-02-10T14:40:04.5692151Z             {
+2026-02-10T14:40:04.5692441Z                "ruleId": "DependencyUpdateToolID",
+2026-02-10T14:40:04.5692810Z                "ruleIndex": 1,
+2026-02-10T14:40:04.5693057Z                "message": {
+2026-02-10T14:40:04.5693727Z                   "text": "score is 0: no update tool detected:\nWarn: no dependency update tool configurations found\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5694569Z                },
+2026-02-10T14:40:04.5694786Z                "locations": [
+2026-02-10T14:40:04.5695005Z                   {
+2026-02-10T14:40:04.5695216Z                      "physicalLocation": {
+2026-02-10T14:40:04.5695470Z                         "region": {
+2026-02-10T14:40:04.5695711Z                            "startLine": 1
+2026-02-10T14:40:04.5695947Z                         },
+2026-02-10T14:40:04.5696190Z                         "artifactLocation": {
+2026-02-10T14:40:04.5696490Z                            "uri": "no file associated with this alert",
+2026-02-10T14:40:04.5696995Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5697314Z                         }
+2026-02-10T14:40:04.5697622Z                      }
+2026-02-10T14:40:04.5697904Z                   }
+2026-02-10T14:40:04.5698137Z                ]
+2026-02-10T14:40:04.5698468Z             },
+2026-02-10T14:40:04.5698768Z             {
+2026-02-10T14:40:04.5699145Z                "ruleId": "TokenPermissionsID",
+2026-02-10T14:40:04.5699539Z                "ruleIndex": 3,
+2026-02-10T14:40:04.5699907Z                "message": {
+2026-02-10T14:40:04.5702908Z                   "text": "score is 0: no topLevel permission defined\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./ci.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead.\nClick Remediation section below for further remediation help"
+2026-02-10T14:40:04.5705803Z                },
+2026-02-10T14:40:04.5706131Z                "locations": [
+2026-02-10T14:40:04.5706468Z                   {
+2026-02-10T14:40:04.5706850Z                      "physicalLocation": {
+2026-02-10T14:40:04.5707366Z                         "region": {
+2026-02-10T14:40:04.5707657Z                            "startLine": 1,
+2026-02-10T14:40:04.5707999Z                            "endLine": 1
+2026-02-10T14:40:04.5708241Z                         },
+2026-02-10T14:40:04.5708581Z                         "artifactLocation": {
+2026-02-10T14:40:04.5709094Z                            "uri": ".github/workflows/ci.yml",
+2026-02-10T14:40:04.5709674Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5710187Z                         }
+2026-02-10T14:40:04.5710853Z                      },
+2026-02-10T14:40:04.5711241Z                      "message": {
+2026-02-10T14:40:04.5713027Z                         "text": "no topLevel permission defined\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./ci.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead."
+2026-02-10T14:40:04.5714841Z                      }
+2026-02-10T14:40:04.5715175Z                   }
+2026-02-10T14:40:04.5715514Z                ]
+2026-02-10T14:40:04.5715857Z             },
+2026-02-10T14:40:04.5716159Z             {
+2026-02-10T14:40:04.5716500Z                "ruleId": "TokenPermissionsID",
+2026-02-10T14:40:04.5716834Z                "ruleIndex": 3,
+2026-02-10T14:40:04.5717136Z                "message": {
+2026-02-10T14:40:04.5719395Z                   "text": "score is 0: topLevel 'checks' permission set to 'write'\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./omoc-mvu-quality-gates-ssot.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead.\nClick Remediation section below for further remediation help"
+2026-02-10T14:40:04.5721671Z                },
+2026-02-10T14:40:04.5721959Z                "locations": [
+2026-02-10T14:40:04.5722209Z                   {
+2026-02-10T14:40:04.5722466Z                      "physicalLocation": {
+2026-02-10T14:40:04.5722824Z                         "region": {
+2026-02-10T14:40:04.5723107Z                            "startLine": 21,
+2026-02-10T14:40:04.5723414Z                            "endLine": 21,
+2026-02-10T14:40:04.5723764Z                            "snippet": {
+2026-02-10T14:40:04.5724053Z                               "text": "write"
+2026-02-10T14:40:04.5724749Z                            }
+2026-02-10T14:40:04.5725017Z                         },
+2026-02-10T14:40:04.5725338Z                         "artifactLocation": {
+2026-02-10T14:40:04.5725721Z                            "uri": ".github/workflows/omoc-mvu-quality-gates-ssot.yml",
+2026-02-10T14:40:04.5726136Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5726451Z                         }
+2026-02-10T14:40:04.5726701Z                      },
+2026-02-10T14:40:04.5727012Z                      "message": {
+2026-02-10T14:40:04.5728931Z                         "text": "topLevel 'checks' permission set to 'write'\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./omoc-mvu-quality-gates-ssot.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead."
+2026-02-10T14:40:04.5730937Z                      }
+2026-02-10T14:40:04.5751186Z                   }
+2026-02-10T14:40:04.5751525Z                ]
+2026-02-10T14:40:04.5751835Z             },
+2026-02-10T14:40:04.5752116Z             {
+2026-02-10T14:40:04.5752458Z                "ruleId": "TokenPermissionsID",
+2026-02-10T14:40:04.5752893Z                "ruleIndex": 3,
+2026-02-10T14:40:04.5753291Z                "message": {
+2026-02-10T14:40:04.5756793Z                   "text": "score is 0: topLevel 'deployments' permission set to 'write'\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./omoc-mvu-quality-gates-ssot.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead.\nClick Remediation section below for further remediation help"
+2026-02-10T14:40:04.5760650Z                },
+2026-02-10T14:40:04.5761038Z                "locations": [
+2026-02-10T14:40:04.5761445Z                   {
+2026-02-10T14:40:04.5761828Z                      "physicalLocation": {
+2026-02-10T14:40:04.5762309Z                         "region": {
+2026-02-10T14:40:04.5762753Z                            "startLine": 22,
+2026-02-10T14:40:04.5763243Z                            "endLine": 22,
+2026-02-10T14:40:04.5763704Z                            "snippet": {
+2026-02-10T14:40:04.5764172Z                               "text": "write"
+2026-02-10T14:40:04.5764780Z                            }
+2026-02-10T14:40:04.5765183Z                         },
+2026-02-10T14:40:04.5765595Z                         "artifactLocation": {
+2026-02-10T14:40:04.5766228Z                            "uri": ".github/workflows/omoc-mvu-quality-gates-ssot.yml",
+2026-02-10T14:40:04.5766925Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5767408Z                         }
+2026-02-10T14:40:04.5767785Z                      },
+2026-02-10T14:40:04.5768160Z                      "message": {
+2026-02-10T14:40:04.5771304Z                         "text": "topLevel 'deployments' permission set to 'write'\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./omoc-mvu-quality-gates-ssot.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead."
+2026-02-10T14:40:04.5774638Z                      }
+2026-02-10T14:40:04.5775020Z                   }
+2026-02-10T14:40:04.5775366Z                ]
+2026-02-10T14:40:04.5775697Z             },
+2026-02-10T14:40:04.5776045Z             {
+2026-02-10T14:40:04.5776424Z                "ruleId": "TokenPermissionsID",
+2026-02-10T14:40:04.5777124Z                "ruleIndex": 3,
+2026-02-10T14:40:04.5777539Z                "message": {
+2026-02-10T14:40:04.5780914Z                   "text": "score is 0: no topLevel permission defined\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./skills_supplychain.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead.\nClick Remediation section below for further remediation help"
+2026-02-10T14:40:04.5784516Z                },
+2026-02-10T14:40:04.5784898Z                "locations": [
+2026-02-10T14:40:04.5785291Z                   {
+2026-02-10T14:40:04.5785545Z                      "physicalLocation": {
+2026-02-10T14:40:04.5785883Z                         "region": {
+2026-02-10T14:40:04.5786185Z                            "startLine": 1,
+2026-02-10T14:40:04.5786488Z                            "endLine": 1
+2026-02-10T14:40:04.5786783Z                         },
+2026-02-10T14:40:04.5787071Z                         "artifactLocation": {
+2026-02-10T14:40:04.5787463Z                            "uri": ".github/workflows/skills_supplychain.yml",
+2026-02-10T14:40:04.5787857Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5788157Z                         }
+2026-02-10T14:40:04.5788455Z                      },
+2026-02-10T14:40:04.5788707Z                      "message": {
+2026-02-10T14:40:04.5790403Z                         "text": "no topLevel permission defined\nRemediation tip: Visit [https://app.stepsecurity.io/secureworkflow](https://app.stepsecurity.io/secureworkflow/file://./skills_supplychain.yml/unknown?enable=permissions).\nTick the 'Restrict permissions for GITHUB_TOKEN'\nUntick other options\nNOTE: If you want to resolve multiple issues at once, you can visit [https://app.stepsecurity.io/securerepo](https://app.stepsecurity.io/securerepo) instead."
+2026-02-10T14:40:04.5792245Z                      }
+2026-02-10T14:40:04.5792485Z                   }
+2026-02-10T14:40:04.5792713Z                ]
+2026-02-10T14:40:04.5792926Z             },
+2026-02-10T14:40:04.5793145Z             {
+2026-02-10T14:40:04.5793411Z                "ruleId": "PinnedDependenciesID",
+2026-02-10T14:40:04.5793747Z                "ruleIndex": 5,
+2026-02-10T14:40:04.5794015Z                "message": {
+2026-02-10T14:40:04.5794697Z                   "text": "score is 3: npmCommand not pinned by hash\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5795193Z                },
+2026-02-10T14:40:04.5795438Z                "locations": [
+2026-02-10T14:40:04.5795711Z                   {
+2026-02-10T14:40:04.5795982Z                      "physicalLocation": {
+2026-02-10T14:40:04.5796291Z                         "region": {
+2026-02-10T14:40:04.5796614Z                            "startLine": 66,
+2026-02-10T14:40:04.5796926Z                            "endLine": 66,
+2026-02-10T14:40:04.5797227Z                            "snippet": {
+2026-02-10T14:40:04.5797590Z                               "text": "npm install -g markdown-link-check"
+2026-02-10T14:40:04.5797949Z                            }
+2026-02-10T14:40:04.5798210Z                         },
+2026-02-10T14:40:04.5798472Z                         "artifactLocation": {
+2026-02-10T14:40:04.5798809Z                            "uri": ".github/workflows/ci.yml",
+2026-02-10T14:40:04.5799162Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5799467Z                         }
+2026-02-10T14:40:04.5799713Z                      },
+2026-02-10T14:40:04.5799946Z                      "message": {
+2026-02-10T14:40:04.5800275Z                         "text": "npmCommand not pinned by hash"
+2026-02-10T14:40:04.5800598Z                      }
+2026-02-10T14:40:04.5800833Z                   }
+2026-02-10T14:40:04.5801064Z                ]
+2026-02-10T14:40:04.5801411Z             },
+2026-02-10T14:40:04.5801641Z             {
+2026-02-10T14:40:04.5801892Z                "ruleId": "PinnedDependenciesID",
+2026-02-10T14:40:04.5802228Z                "ruleIndex": 5,
+2026-02-10T14:40:04.5802463Z                "message": {
+2026-02-10T14:40:04.5802938Z                   "text": "score is 3: pipCommand not pinned by hash\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5803431Z                },
+2026-02-10T14:40:04.5803663Z                "locations": [
+2026-02-10T14:40:04.5803910Z                   {
+2026-02-10T14:40:04.5804203Z                      "physicalLocation": {
+2026-02-10T14:40:04.5804653Z                         "region": {
+2026-02-10T14:40:04.5804944Z                            "startLine": 47,
+2026-02-10T14:40:04.5805248Z                            "endLine": 47,
+2026-02-10T14:40:04.5805550Z                            "snippet": {
+2026-02-10T14:40:04.5806016Z                               "text": "python3 -m pip install --user --upgrade pip setuptools wheel --no-input"
+2026-02-10T14:40:04.5806482Z                            }
+2026-02-10T14:40:04.5806739Z                         },
+2026-02-10T14:40:04.5807008Z                         "artifactLocation": {
+2026-02-10T14:40:04.5807371Z                            "uri": ".github/workflows/skills_supplychain.yml",
+2026-02-10T14:40:04.5807759Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5808068Z                         }
+2026-02-10T14:40:04.5808330Z                      },
+2026-02-10T14:40:04.5808582Z                      "message": {
+2026-02-10T14:40:04.5808910Z                         "text": "pipCommand not pinned by hash"
+2026-02-10T14:40:04.5809234Z                      }
+2026-02-10T14:40:04.5809482Z                   }
+2026-02-10T14:40:04.5809702Z                ]
+2026-02-10T14:40:04.5809935Z             },
+2026-02-10T14:40:04.5810147Z             {
+2026-02-10T14:40:04.5810537Z                "ruleId": "PinnedDependenciesID",
+2026-02-10T14:40:04.5810859Z                "ruleIndex": 5,
+2026-02-10T14:40:04.5811135Z                "message": {
+2026-02-10T14:40:04.5811621Z                   "text": "score is 3: pipCommand not pinned by hash\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5812197Z                },
+2026-02-10T14:40:04.5812478Z                "locations": [
+2026-02-10T14:40:04.5812732Z                   {
+2026-02-10T14:40:04.5812996Z                      "physicalLocation": {
+2026-02-10T14:40:04.5813299Z                         "region": {
+2026-02-10T14:40:04.5813584Z                            "startLine": 48,
+2026-02-10T14:40:04.5813889Z                            "endLine": 48,
+2026-02-10T14:40:04.5814183Z                            "snippet": {
+2026-02-10T14:40:04.5814879Z                               "text": "python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check"
+2026-02-10T14:40:04.5815395Z                            }
+2026-02-10T14:40:04.5815666Z                         },
+2026-02-10T14:40:04.5815939Z                         "artifactLocation": {
+2026-02-10T14:40:04.5816312Z                            "uri": ".github/workflows/skills_supplychain.yml",
+2026-02-10T14:40:04.5816693Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5817007Z                         }
+2026-02-10T14:40:04.5817258Z                      },
+2026-02-10T14:40:04.5817502Z                      "message": {
+2026-02-10T14:40:04.5817829Z                         "text": "pipCommand not pinned by hash"
+2026-02-10T14:40:04.5818158Z                      }
+2026-02-10T14:40:04.5818392Z                   }
+2026-02-10T14:40:04.5818620Z                ]
+2026-02-10T14:40:04.5818829Z             },
+2026-02-10T14:40:04.5819040Z             {
+2026-02-10T14:40:04.5819276Z                "ruleId": "PinnedDependenciesID",
+2026-02-10T14:40:04.5819598Z                "ruleIndex": 5,
+2026-02-10T14:40:04.5819875Z                "message": {
+2026-02-10T14:40:04.5820358Z                   "text": "score is 3: pipCommand not pinned by hash\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5820997Z                },
+2026-02-10T14:40:04.5821240Z                "locations": [
+2026-02-10T14:40:04.5821493Z                   {
+2026-02-10T14:40:04.5821753Z                      "physicalLocation": {
+2026-02-10T14:40:04.5822052Z                         "region": {
+2026-02-10T14:40:04.5822350Z                            "startLine": 127,
+2026-02-10T14:40:04.5822651Z                            "endLine": 127,
+2026-02-10T14:40:04.5822946Z                            "snippet": {
+2026-02-10T14:40:04.5823407Z                               "text": "python3 -m pip install --user --upgrade pip setuptools wheel --no-input"
+2026-02-10T14:40:04.5823861Z                            }
+2026-02-10T14:40:04.5824119Z                         },
+2026-02-10T14:40:04.5824538Z                         "artifactLocation": {
+2026-02-10T14:40:04.5825158Z                            "uri": ".github/workflows/skills_supplychain.yml",
+2026-02-10T14:40:04.5825697Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5826037Z                         }
+2026-02-10T14:40:04.5826287Z                      },
+2026-02-10T14:40:04.5826688Z                      "message": {
+2026-02-10T14:40:04.5827042Z                         "text": "pipCommand not pinned by hash"
+2026-02-10T14:40:04.5827403Z                      }
+2026-02-10T14:40:04.5827716Z                   }
+2026-02-10T14:40:04.5828031Z                ]
+2026-02-10T14:40:04.5828413Z             },
+2026-02-10T14:40:04.5828793Z             {
+2026-02-10T14:40:04.5829145Z                "ruleId": "PinnedDependenciesID",
+2026-02-10T14:40:04.5829626Z                "ruleIndex": 5,
+2026-02-10T14:40:04.5830044Z                "message": {
+2026-02-10T14:40:04.5830852Z                   "text": "score is 3: pipCommand not pinned by hash\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5831881Z                },
+2026-02-10T14:40:04.5832209Z                "locations": [
+2026-02-10T14:40:04.5832596Z                   {
+2026-02-10T14:40:04.5832970Z                      "physicalLocation": {
+2026-02-10T14:40:04.5833466Z                         "region": {
+2026-02-10T14:40:04.5833901Z                            "startLine": 128,
+2026-02-10T14:40:04.5834334Z                            "endLine": 128,
+2026-02-10T14:40:04.5834939Z                            "snippet": {
+2026-02-10T14:40:04.5835554Z                               "text": "python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check"
+2026-02-10T14:40:04.5836093Z                            }
+2026-02-10T14:40:04.5836351Z                         },
+2026-02-10T14:40:04.5836628Z                         "artifactLocation": {
+2026-02-10T14:40:04.5837002Z                            "uri": ".github/workflows/skills_supplychain.yml",
+2026-02-10T14:40:04.5837396Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5837712Z                         }
+2026-02-10T14:40:04.5837963Z                      },
+2026-02-10T14:40:04.5838212Z                      "message": {
+2026-02-10T14:40:04.5838535Z                         "text": "pipCommand not pinned by hash"
+2026-02-10T14:40:04.5838856Z                      }
+2026-02-10T14:40:04.5839087Z                   }
+2026-02-10T14:40:04.5839321Z                ]
+2026-02-10T14:40:04.5839560Z             }
+2026-02-10T14:40:04.5839779Z          ]
+2026-02-10T14:40:04.5839987Z       },
+2026-02-10T14:40:04.5840196Z       {
+2026-02-10T14:40:04.5840423Z          "automationDetails": {
+2026-02-10T14:40:04.5840912Z             "id": "supply-chain/online-scm/c22063e786c11f9dd714d777a687ff7c4599b600-10 Feb 26 14:40 +0000"
+2026-02-10T14:40:04.5841404Z          },
+2026-02-10T14:40:04.5841628Z          "tool": {
+2026-02-10T14:40:04.5841862Z             "driver": {
+2026-02-10T14:40:04.5842114Z                "name": "Scorecard",
+2026-02-10T14:40:04.5842487Z                "informationUri": "https://github.com/ossf/scorecard",
+2026-02-10T14:40:04.5842887Z                "semanticVersion": "v5.3.0",
+2026-02-10T14:40:04.5843365Z                "rules": [
+2026-02-10T14:40:04.5843613Z                   {
+2026-02-10T14:40:04.5843876Z                      "id": "VulnerabilitiesID",
+2026-02-10T14:40:04.5844202Z                      "name": "Vulnerabilities",
+2026-02-10T14:40:04.5845022Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#vulnerabilities",
+2026-02-10T14:40:04.5845650Z                      "shortDescription": {
+2026-02-10T14:40:04.5845982Z                         "text": "Vulnerabilities"
+2026-02-10T14:40:04.5846299Z                      },
+2026-02-10T14:40:04.5846560Z                      "fullDescription": {
+2026-02-10T14:40:04.5847010Z                         "text": "Determines if the project has open, known unfixed vulnerabilities."
+2026-02-10T14:40:04.5847439Z                      },
+2026-02-10T14:40:04.5847695Z                      "help": {
+2026-02-10T14:40:04.5848105Z                         "text": "Determines if the project has open, known unfixed vulnerabilities.",
+2026-02-10T14:40:04.5852168Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Fix the vulnerabilities in your own code base. The details of each vulnerability can be found on \u003chttps://osv.dev\u003e.\n\n- If the vulnerability is in a dependency, update the dependency to a non-vulnerable version. If no update is available, consider whether to remove the dependency.\n\n- If you believe the vulnerability does not affect your project, the  vulnerability can be ignored.  To ignore, create an `osv-scanner.toml` file next to the dependency manifest (e.g. package-lock.json) and specify the ID to ignore and reason. Details on the structure of `osv-scanner.toml` can be found on  [OSV-Scanner repository](https://github.com/google/osv-scanner#ignore-vulnerabilities-by-id).\n\n\n\n**Severity**: High\n\n\n\n**Details**:\n\nRisk: `High`  (known vulnerabilities)\n\n\n\nThis check determines whether the project has open, unfixed vulnerabilities \n\nin its own codebase or its dependencies using the [OSV (Open Source Vulnerabilities)](https://osv.dev/) service.\n\nAn open vulnerability is readily exploited by attackers and should be fixed as soon as\n\npossible.\n\n"
+2026-02-10T14:40:04.5856465Z                      },
+2026-02-10T14:40:04.5856743Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5857062Z                         "level": "error"
+2026-02-10T14:40:04.5857338Z                      },
+2026-02-10T14:40:04.5857595Z                      "properties": {
+2026-02-10T14:40:04.5857904Z                         "precision": "high",
+2026-02-10T14:40:04.5858239Z                         "problem.severity": "error",
+2026-02-10T14:40:04.5858585Z                         "security-severity": "7.0",
+2026-02-10T14:40:04.5858896Z                         "tags": [
+2026-02-10T14:40:04.5859182Z                            "supply-chain",
+2026-02-10T14:40:04.5859489Z                            "security",
+2026-02-10T14:40:04.5859799Z                            "vulnerabilities"
+2026-02-10T14:40:04.5859895Z                         ]
+2026-02-10T14:40:04.5859983Z                      }
+2026-02-10T14:40:04.5860076Z                   },
+2026-02-10T14:40:04.5860159Z                   {
+2026-02-10T14:40:04.5860269Z                      "id": "PackagingID",
+2026-02-10T14:40:04.5860367Z                      "name": "Packaging",
+2026-02-10T14:40:04.5860760Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#packaging",
+2026-02-10T14:40:04.5860862Z                      "shortDescription": {
+2026-02-10T14:40:04.5860974Z                         "text": "Packaging"
+2026-02-10T14:40:04.5861082Z                      },
+2026-02-10T14:40:04.5861195Z                      "fullDescription": {
+2026-02-10T14:40:04.5861618Z                         "text": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+2026-02-10T14:40:04.5861853Z                      },
+2026-02-10T14:40:04.5861961Z                      "help": {
+2026-02-10T14:40:04.5862385Z                         "text": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall.",
+2026-02-10T14:40:04.5870225Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Publish your project as a downloadable package, e.g., if hosted on GitHub, use [GitHub's mechanisms for publishing a package](https://docs.github.com/en/packages/learn-github-packages/publishing-a-package).\n\n- If hosted on GitHub, use a GitHub action to release your package to language-specific hubs.\n\n\n\n**Severity**: Medium\n\n\n\n**Details**:\n\nRisk: `Medium` (users possibly missing security updates)\n\n\n\nThis check tries to determine if the project is published as a package. It is\n\ncurrently limited to repositories hosted on GitHub, and does not support other\n\nsource hosting repositories (i.e., Forges).\n\n\n\nPackages give users of a project an easy way to download, install, update, and\n\nuninstall the software by a package manager. In particular, they make it easy\n\nfor users to receive security patches as updates.\n\n\n\nThe check currently looks for\n\n[GitHub packaging workflows](https://docs.github.com/en/packages/learn-github-packages/publishing-a-package)\n\nand language-specific GitHub Actions that upload the package to a corresponding\n\nhub, e.g., [Npm](https://www.npmjs.com/). We plan to add better support to query\n\npackage manager hubs directly in the future, e.g., for\n\n[Npm](https://www.npmjs.com/), [PyPi](https://pypi.org/).\n\n\n\nYou can create a package in several ways:\n\n\n\n  - Many program language ecosystems have a generally-used packaging format\n\n    supported by a language-level package manager tool and public package\n\n    repository.\n\n  - Many operating system platforms also have at least one package format,\n\n    tool, and public repository (in some cases the source repository generates\n\n    system-independent source packages, which are then used by others to\n\n    generate system executable packages).\n\n  - Using container images.\n\n\n\nNote: A project that fulfills this criterion with other tools may still receive\n\na low score on this test. There are many ways to package software, and it is\n\nchallenging for an automated tool like Scorecard to detect them all. A low\n\nscore is therefore not a definitive indication that the project is at risk. If\n\nScorecard fails to detect the way you publish a package and you think we should\n\nsupport your use case, please let us know by [opening an\n\nissue](https://github.com/ossf/scorecard/issues/new/choose).\n\n"
+2026-02-10T14:40:04.5870457Z                      },
+2026-02-10T14:40:04.5870586Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5870701Z                         "level": "error"
+2026-02-10T14:40:04.5870799Z                      },
+2026-02-10T14:40:04.5870910Z                      "properties": {
+2026-02-10T14:40:04.5871035Z                         "precision": "high",
+2026-02-10T14:40:04.5871169Z                         "problem.severity": "warning",
+2026-02-10T14:40:04.5871302Z                         "security-severity": "4.0",
+2026-02-10T14:40:04.5871405Z                         "tags": [
+2026-02-10T14:40:04.5871526Z                            "supply-chain",
+2026-02-10T14:40:04.5871633Z                            "security",
+2026-02-10T14:40:04.5871738Z                            "releases"
+2026-02-10T14:40:04.5871842Z                         ]
+2026-02-10T14:40:04.5871957Z                      }
+2026-02-10T14:40:04.5872061Z                   },
+2026-02-10T14:40:04.5872150Z                   {
+2026-02-10T14:40:04.5872279Z                      "id": "SecurityPolicyID",
+2026-02-10T14:40:04.5872406Z                      "name": "Security-Policy",
+2026-02-10T14:40:04.5872846Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#security-policy",
+2026-02-10T14:40:04.5873086Z                      "shortDescription": {
+2026-02-10T14:40:04.5873218Z                         "text": "Security-Policy"
+2026-02-10T14:40:04.5873308Z                      },
+2026-02-10T14:40:04.5873408Z                      "fullDescription": {
+2026-02-10T14:40:04.5873638Z                         "text": "Determines if the project has published a security policy."
+2026-02-10T14:40:04.5873746Z                      },
+2026-02-10T14:40:04.5873857Z                      "help": {
+2026-02-10T14:40:04.5874087Z                         "text": "Determines if the project has published a security policy.",
+2026-02-10T14:40:04.5882194Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Place a security policy file `SECURITY.md` in the root directory of your repository. This makes it easily discoverable by a vulnerability reporter.\n\n- The file should contain information on what constitutes a vulnerability and a way to report it securely (e.g. issue tracker with private issue support, encrypted email with a published public key). Follow the [coordinated vulnerability disclosure guidelines](https://github.com/ossf/oss-vulnerability-guide/blob/main/maintainer-guide.md) to respond to vulnerability disclosures.\n\n- For GitHub, see more information [here](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository).\n\n\n\n**Severity**: Medium\n\n\n\n**Details**:\n\nRisk: `Medium` (possible insecure reporting of vulnerabilities)\n\n\n\nThis check tries to determine if the project has published a security policy. It\n\nworks by looking for a file named `SECURITY.md` (case-insensitive) in a few\n\nwell-known directories.\n\n\n\nA security policy (typically a `SECURITY.md` file) can give users information\n\nabout what constitutes a vulnerability and how to report one securely so that\n\ninformation about a bug is not publicly visible.\n\n\n\nThis check examines the contents of the security policy file awarding points\n\nfor those policies that express vulnerability process(es), disclosure timelines,\n\nand have links (e.g., URL(s) and email(s)) to support the users.\n\n\n\nLinking Requirements (one or more) (6/10 points):\n\n  - A valid form of an email address to contact for vulnerabilities\n\n  - A valid form of a http/https address to support vulnerability reporting\n\n\n\nFree Form Text (3/10 points):\n\n  - Free form text is present in the security policy file which is beyond\n\n    simply having a http/https address and/or email in the file\n\n  - The string length of any such links in the policy file do not count\n\n    towards detecting free form text\n\n\n\nSecurity Policy Specific Text (1/10 points):\n\n  - Specific text providing basic or general information about vulnerability\n\n    and disclosure practices, expectations, and/or timelines\n\n  - Text should include a total of 2 or more hits which match (case-insensitive)\n\n    `vuln` and as in \"Vulnerability\" or \"vulnerabilities\";\n\n    `disclos` as \"Disclosure\" or \"disclose\";\n\n    and numbers which convey expectations of times, e.g., 30 days or 90 days\n\n"
+2026-02-10T14:40:04.5882456Z                      },
+2026-02-10T14:40:04.5882593Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5882706Z                         "level": "error"
+2026-02-10T14:40:04.5882802Z                      },
+2026-02-10T14:40:04.5882917Z                      "properties": {
+2026-02-10T14:40:04.5883034Z                         "precision": "high",
+2026-02-10T14:40:04.5883167Z                         "problem.severity": "warning",
+2026-02-10T14:40:04.5883292Z                         "security-severity": "4.0",
+2026-02-10T14:40:04.5883402Z                         "tags": [
+2026-02-10T14:40:04.5883515Z                            "supply-chain",
+2026-02-10T14:40:04.5883621Z                            "security",
+2026-02-10T14:40:04.5883734Z                            "policy"
+2026-02-10T14:40:04.5883941Z                         ]
+2026-02-10T14:40:04.5884034Z                      }
+2026-02-10T14:40:04.5884126Z                   },
+2026-02-10T14:40:04.5884233Z                   {
+2026-02-10T14:40:04.5884341Z                      "id": "SASTID",
+2026-02-10T14:40:04.5884615Z                      "name": "SAST",
+2026-02-10T14:40:04.5885026Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#sast",
+2026-02-10T14:40:04.5885143Z                      "shortDescription": {
+2026-02-10T14:40:04.5885239Z                         "text": "SAST"
+2026-02-10T14:40:04.5885341Z                      },
+2026-02-10T14:40:04.5885458Z                      "fullDescription": {
+2026-02-10T14:40:04.5885652Z                         "text": "Determines if the project uses static code analysis."
+2026-02-10T14:40:04.5885754Z                      },
+2026-02-10T14:40:04.5885872Z                      "help": {
+2026-02-10T14:40:04.5886071Z                         "text": "Determines if the project uses static code analysis.",
+2026-02-10T14:40:04.5890817Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Run CodeQL checks in your CI/CD by following the instructions [here](https://github.com/github/codeql-action#usage).\n\n\n\n**Severity**: Medium\n\n\n\n**Details**:\n\nRisk: `Medium` (possible unknown bugs)\n\n\n\nThis check tries to determine if the project uses Static Application Security\n\nTesting (SAST), also known as [static code analysis](https://owasp.org/www-community/controls/Static_Code_Analysis).\n\nIt is currently limited to repositories hosted on GitHub, and does not support\n\nother source hosting repositories (i.e., Forges).\n\n\n\nSAST is testing run on source code before the application is run. Using SAST\n\ntools can prevent known classes of bugs from being inadvertently introduced in the\n\ncodebase.\n\n\n\nThe checks currently looks for known GitHub apps such as\n\n[CodeQL](https://codeql.github.com/) (github-code-scanning) or\n\n[SonarCloud](https://sonarcloud.io/) in the recent (~30) merged PRs, or the use\n\nof \"github/codeql-action\" in a GitHub workflow. It also checks for the deprecated\n\n[LGTM](https://lgtm.com/) service until its forthcoming shutdown.\n\n\n\nNote: A project that fulfills this criterion with other tools may still receive\n\na low score on this test. There are many ways to implement SAST, and it is\n\nchallenging for an automated tool like Scorecard to detect them all. A low score\n\nis therefore not a definitive indication that the project is at risk.\n\n"
+2026-02-10T14:40:04.5891045Z                      },
+2026-02-10T14:40:04.5891181Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5891294Z                         "level": "error"
+2026-02-10T14:40:04.5891387Z                      },
+2026-02-10T14:40:04.5891492Z                      "properties": {
+2026-02-10T14:40:04.5891618Z                         "precision": "high",
+2026-02-10T14:40:04.5891749Z                         "problem.severity": "warning",
+2026-02-10T14:40:04.5891880Z                         "security-severity": "4.0",
+2026-02-10T14:40:04.5891993Z                         "tags": [
+2026-02-10T14:40:04.5892111Z                            "supply-chain",
+2026-02-10T14:40:04.5892216Z                            "security",
+2026-02-10T14:40:04.5892332Z                            "testing"
+2026-02-10T14:40:04.5892437Z                         ]
+2026-02-10T14:40:04.5892520Z                      }
+2026-02-10T14:40:04.5892610Z                   },
+2026-02-10T14:40:04.5892706Z                   {
+2026-02-10T14:40:04.5892819Z                      "id": "FuzzingID",
+2026-02-10T14:40:04.5892924Z                      "name": "Fuzzing",
+2026-02-10T14:40:04.5893328Z                      "helpUri": "https://github.com/ossf/scorecard/blob/c22063e786c11f9dd714d777a687ff7c4599b600/docs/checks.md#fuzzing",
+2026-02-10T14:40:04.5893445Z                      "shortDescription": {
+2026-02-10T14:40:04.5893557Z                         "text": "Fuzzing"
+2026-02-10T14:40:04.5893766Z                      },
+2026-02-10T14:40:04.5893890Z                      "fullDescription": {
+2026-02-10T14:40:04.5894058Z                         "text": "Determines if the project uses fuzzing."
+2026-02-10T14:40:04.5894151Z                      },
+2026-02-10T14:40:04.5894253Z                      "help": {
+2026-02-10T14:40:04.5894625Z                         "text": "Determines if the project uses fuzzing.",
+2026-02-10T14:40:04.5900835Z                         "markdown": "**Remediation (click \"Show more\" below)**:\n\n- Integrate the project with OSS-Fuzz by following the instructions [here](https://google.github.io/oss-fuzz/).\n\n\n\n**Severity**: Medium\n\n\n\n**Details**:\n\nRisk: `Medium` (possible vulnerabilities in code)\n\n\n\nThis check tries to determine if the project uses\n\n[fuzzing](https://owasp.org/www-community/Fuzzing) by checking:\n\n1. if the repository name is included in the [OSS-Fuzz](https://github.com/google/oss-fuzz) project list;\n\n2. if [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/) is deployed in the repository;\n\n3. if there are user-defined language-specified fuzzing functions in the repository.\n\n   - currently only supports [Go fuzzing](https://go.dev/doc/fuzz/),\n\n   - a limited set of property-based testing libraries for Haskell including [QuickCheck](https://hackage.haskell.org/package/QuickCheck), [Hedgehog](https://hedgehog.qa/), [validity](https://hackage.haskell.org/package/validity) or [SmallCheck](https://hackage.haskell.org/package/smallcheck),\n\n   - a limited set of property-based testing libraries for JavaScript and TypeScript including [fast-check](https://fast-check.dev/).\n\n   - a limited set of property-based testing libraries for Erlang, including proper and quickcheck.\n\n\n\nFuzzing, or fuzz testing, is the practice of feeding unexpected or random data\n\ninto a program to expose bugs. Regular fuzzing is important to detect\n\nvulnerabilities that may be exploited by others, especially since attackers can\n\nalso use fuzzing to find the same flaws.\n\n\n\nNote: A project that fulfills this criterion with other tools may still receive\n\na low score on this test. There are many ways to implement fuzzing, and it is\n\nchallenging for an automated tool like Scorecard to detect them all. A low score\n\nis therefore not a definitive indication that the project is at risk.\n\n"
+2026-02-10T14:40:04.5901080Z                      },
+2026-02-10T14:40:04.5901219Z                      "defaultConfiguration": {
+2026-02-10T14:40:04.5901328Z                         "level": "error"
+2026-02-10T14:40:04.5901424Z                      },
+2026-02-10T14:40:04.5901550Z                      "properties": {
+2026-02-10T14:40:04.5901669Z                         "precision": "high",
+2026-02-10T14:40:04.5901805Z                         "problem.severity": "warning",
+2026-02-10T14:40:04.5901931Z                         "security-severity": "4.0",
+2026-02-10T14:40:04.5902042Z                         "tags": [
+2026-02-10T14:40:04.5902162Z                            "supply-chain",
+2026-02-10T14:40:04.5902276Z                            "security",
+2026-02-10T14:40:04.5902391Z                            "testing"
+2026-02-10T14:40:04.5902498Z                         ]
+2026-02-10T14:40:04.5902601Z                      }
+2026-02-10T14:40:04.5902691Z                   }
+2026-02-10T14:40:04.5902794Z                ]
+2026-02-10T14:40:04.5902881Z             }
+2026-02-10T14:40:04.5902981Z          },
+2026-02-10T14:40:04.5903081Z          "results": [
+2026-02-10T14:40:04.5903177Z             {
+2026-02-10T14:40:04.5903300Z                "ruleId": "SecurityPolicyID",
+2026-02-10T14:40:04.5903415Z                "ruleIndex": 2,
+2026-02-10T14:40:04.5903521Z                "message": {
+2026-02-10T14:40:04.5904490Z                   "text": "score is 0: security policy file not detected:\nWarn: no security policy file detected\nWarn: no security file to analyze\nWarn: no security file to analyze\nWarn: no security file to analyze\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5904790Z                },
+2026-02-10T14:40:04.5904949Z                "locations": [
+2026-02-10T14:40:04.5905085Z                   {
+2026-02-10T14:40:04.5905251Z                      "physicalLocation": {
+2026-02-10T14:40:04.5905399Z                         "region": {
+2026-02-10T14:40:04.5905548Z                            "startLine": 1
+2026-02-10T14:40:04.5905682Z                         },
+2026-02-10T14:40:04.5905851Z                         "artifactLocation": {
+2026-02-10T14:40:04.5906088Z                            "uri": "no file associated with this alert",
+2026-02-10T14:40:04.5906273Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5906479Z                         }
+2026-02-10T14:40:04.5906624Z                      }
+2026-02-10T14:40:04.5906762Z                   }
+2026-02-10T14:40:04.5906901Z                ]
+2026-02-10T14:40:04.5907043Z             },
+2026-02-10T14:40:04.5907183Z             {
+2026-02-10T14:40:04.5907354Z                "ruleId": "SASTID",
+2026-02-10T14:40:04.5907504Z                "ruleIndex": 3,
+2026-02-10T14:40:04.5907654Z                "message": {
+2026-02-10T14:40:04.5908411Z                   "text": "score is 0: no SAST tool detected:\nWarn: no pull requests merged into dev branch\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5908554Z                },
+2026-02-10T14:40:04.5908716Z                "locations": [
+2026-02-10T14:40:04.5908852Z                   {
+2026-02-10T14:40:04.5909031Z                      "physicalLocation": {
+2026-02-10T14:40:04.5909185Z                         "region": {
+2026-02-10T14:40:04.5909351Z                            "startLine": 1
+2026-02-10T14:40:04.5909495Z                         },
+2026-02-10T14:40:04.5909671Z                         "artifactLocation": {
+2026-02-10T14:40:04.5909911Z                            "uri": "no file associated with this alert",
+2026-02-10T14:40:04.5910298Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5910453Z                         }
+2026-02-10T14:40:04.5910597Z                      }
+2026-02-10T14:40:04.5910749Z                   }
+2026-02-10T14:40:04.5910884Z                ]
+2026-02-10T14:40:04.5911012Z             },
+2026-02-10T14:40:04.5911148Z             {
+2026-02-10T14:40:04.5911314Z                "ruleId": "FuzzingID",
+2026-02-10T14:40:04.5911462Z                "ruleIndex": 4,
+2026-02-10T14:40:04.5911604Z                "message": {
+2026-02-10T14:40:04.5912330Z                   "text": "score is 0: project is not fuzzed:\nWarn: no fuzzer integrations found\nClick Remediation section below to solve this issue"
+2026-02-10T14:40:04.5912478Z                },
+2026-02-10T14:40:04.5912633Z                "locations": [
+2026-02-10T14:40:04.5912775Z                   {
+2026-02-10T14:40:04.5912952Z                      "physicalLocation": {
+2026-02-10T14:40:04.5913108Z                         "region": {
+2026-02-10T14:40:04.5913282Z                            "startLine": 1
+2026-02-10T14:40:04.5913444Z                         },
+2026-02-10T14:40:04.5913624Z                         "artifactLocation": {
+2026-02-10T14:40:04.5913873Z                            "uri": "no file associated with this alert",
+2026-02-10T14:40:04.5914065Z                            "uriBaseId": "%SRCROOT%"
+2026-02-10T14:40:04.5914209Z                         }
+2026-02-10T14:40:04.5914343Z                      }
+2026-02-10T14:40:04.5914663Z                   }
+2026-02-10T14:40:04.5914801Z                ]
+2026-02-10T14:40:04.5914938Z             }
+2026-02-10T14:40:04.5915073Z          ]
+2026-02-10T14:40:04.5915219Z       }
+2026-02-10T14:40:04.5915321Z    ]
+2026-02-10T14:40:04.5915408Z }

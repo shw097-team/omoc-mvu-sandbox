@@ -1,0 +1,15 @@
+total 56
+drwxrwxrwx+  2 codespace codespace 4096 Feb 10 14:36 .
+drwxrwxrwx+ 14 codespace codespace 4096 Feb 10 14:36 ..
+-rw-rw-rw-   1 codespace codespace  177 Feb 10 14:36 job_63118633867_logs.zip
+-rw-rw-rw-   1 codespace codespace   12 Feb 10 14:36 job_63118633867_no_zip
+-rw-rw-rw-   1 codespace codespace  722 Feb 10 14:36 job_63118633867_unzip_test.txt
+-rw-rw-rw-   1 codespace codespace  177 Feb 10 14:36 job_63118634385_logs.zip
+-rw-rw-rw-   1 codespace codespace   12 Feb 10 14:36 job_63118634385_no_zip
+-rw-rw-rw-   1 codespace codespace  722 Feb 10 14:36 job_63118634385_unzip_test.txt
+-rw-rw-rw-   1 codespace codespace  177 Feb 10 14:36 job_63118643160_logs.zip
+-rw-rw-rw-   1 codespace codespace   12 Feb 10 14:36 job_63118643160_no_zip
+-rw-rw-rw-   1 codespace codespace  722 Feb 10 14:36 job_63118643160_unzip_test.txt
+-rw-rw-rw-   1 codespace codespace  588 Feb 10 14:36 jobs.jq.txt
+-rw-rw-rw-   1 codespace codespace 5914 Feb 10 14:36 jobs.json
+-rw-rw-rw-   1 codespace codespace    0 Feb 10 14:36 ls.txt

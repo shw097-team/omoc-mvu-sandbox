@@ -1,0 +1,5 @@
+﻿2026-02-10T14:40:01.6131927Z Evaluate and set job outputs
+2026-02-10T14:40:01.6139847Z Set output 'needs_upgrade_gate'
+2026-02-10T14:40:01.6142745Z Set output 'target_environment'
+2026-02-10T14:40:01.6144746Z Set output 'dispatch_profile'
+2026-02-10T14:40:01.6146704Z Cleaning up orphan processes
