@@ -12,53 +12,34 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
-      
+
       - name: Install pinact CLI
         run: |
           set -euo pipefail
-          # Install latest stable pinact release from GitHub releases if available
+          # Install pinact from PyPI as a reliable CI fallback; prefer GitHub release binary when available
           if command -v pinact >/dev/null 2>&1; then
             echo "pinact already installed"
           else
-            REPO="pinact/pinact"
-            LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
+            REPO_OWNER="suzuki-shunsuke"
+            REPO_NAME="pinact"
+            LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
             if [ -n "$LATEST_URL" ]; then
               TMP=$(mktemp -d)
-              curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz"
-              tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
-              if [ -f "$TMP/pinact" ]; then
-                sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact
+              curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz" || true
+              if [ -f "$TMP/pinact.tgz" ]; then
+                tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
+                if [ -f "$TMP/pinact" ]; then
+                  sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact || true
+                fi
               fi
               rm -rf "$TMP"
-            else
-              echo "No pinned release found for pinact; attempting pip install as fallback"
-              pip3 install --no-input --upgrade pinact || true
+            fi
+            if ! command -v pinact >/dev/null 2>&1; then
+              echo "Falling back to pip install pinact"
+              pip3 install --no-input --upgrade pinact
             fi
           fi
-        - name: Install pinact CLI
-          run: |
-            set -euo pipefail
-            # Install latest stable pinact release from GitHub releases if available
-            if command -v pinact >/dev/null 2>&1; then
-              echo "pinact already installed"
-            else
-              # Try to fetch latest release tarball and install to /usr/local/bin
-              REPO="pinact/pinact"
-              LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
-              if [ -n "$LATEST_URL" ]; then
-                TMP=$(mktemp -d)
-                curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz"
-                tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
-                # Attempt common binary name
-                if [ -f "$TMP/pinact" ]; then
-                  sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact
-                fi
-                rm -rf "$TMP"
-              else
-                echo "No pinned release found for pinact; attempting pip install as fallback"
-                pip3 install --no-input --upgrade pinact || true
-              fi
-            fi
+
       - name: Run pinact
         run: |
           set -e
@@ -66,7 +47,7 @@ jobs:
           if command -v pinact >/dev/null 2>&1; then
             pinact run --check 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
           else
-            echo "pinact not installed in runner; writing mock output and failing to enforce pinning in CI. See test_track.md for pinning steps." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
             exit 1
           fi
 
@@ -80,22 +61,28 @@ jobs:
       - name: Install zizmor CLI
         run: |
           set -euo pipefail
+          # Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary
           if command -v zizmor >/dev/null 2>&1; then
             echo "zizmor already installed"
           else
-            REPO="zizmor/zizmor"
-            LATEST_URL=$(gh api repos/$REPO/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
+            # Try GitHub releases first
+            REPO_OWNER="zizmorcore"
+            REPO_NAME="zizmor"
+            LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
             if [ -n "$LATEST_URL" ]; then
               TMP=$(mktemp -d)
-              curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz"
-              tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true
-              if [ -f "$TMP/zizmor" ]; then
-                sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor
+              curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz" || true
+              if [ -f "$TMP/zizmor.tgz" ]; then
+                tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true
+                if [ -f "$TMP/zizmor" ]; then
+                  sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor || true
+                fi
               fi
               rm -rf "$TMP"
-            else
-              echo "No release asset found for zizmor; attempting pip install as fallback"
-              pip3 install --no-input --upgrade zizmor || true
+            fi
+            if ! command -v zizmor >/dev/null 2>&1; then
+              echo "Falling back to pip install zizmor"
+              pip3 install --no-input --upgrade zizmor
             fi
           fi
 
@@ -106,7 +93,7 @@ jobs:
           if command -v zizmor >/dev/null 2>&1; then
             zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
           else
-            echo "zizmor not installed in runner; writing mock output and failing. See test_track.md for install instructions." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+            echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
             exit 1
           fi
 
