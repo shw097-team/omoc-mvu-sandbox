@@ -1,0 +1,16 @@
+摘要: 本次 Stage A (Step1 修補) 無需修改現有 evidence_index.md，因為 repository 中已存在 Phase 3.6 的 append-only 佔位。以下為本次機械檢查的描述與動作紀錄：
+
+- UTC (確認): 20260210T053239Z
+- 檢查項目:
+  - evidence/_acceptance/20260210T053239Z/phase36_skills_supplychain/plan.md: 已存在 (不需新增)
+  - evidence_index.md: 已包含 Phase 3.6 佔位 (append-only)
+
+- 變更摘要:
+  - 無實際 patch (no-op)。為了符合證據需求，新增驗證檔案至 evidence/_acceptance/20260210T053239Z/phase36_skills_supplychain/logs/ 以記錄修補行為與驗證輸出。
+
+- 相關 anchors (依 RUNBOOK/SSOT/WI 要求引用):
+  - RUNBOOK Phase 3.6: [ANCHOR:OMOCMVU-RB-SKILLS-SUPPLYCHAIN]
+  - Reference: docs/reference/Skills_Supply_Chain.md -> 若缺則使用 _ssot/omoc-mvu-pack.md [ANCHOR:OMOCMVU-REF-SKILLS-SC-TOOLING] [ANCHOR:OMOCMVU-REF-SKILLS-SC-FLOW] [ANCHOR:OMOCMVU-REF-SKILLS-SC-ACCEPTANCE] [ANCHOR:OMOCMVU-REF-SKILLS-SC-LAYOUT]
+  - WI: docs/wi/WI_OMOC-MVU_Acceptance_Checklist.md [ANCHOR:OMOCMVU-WI-SKILLS-SUPPLYCHAIN]
+
+紀錄由 Sisyphus 自動產生，狀態: NOOP (無檔案變更)。

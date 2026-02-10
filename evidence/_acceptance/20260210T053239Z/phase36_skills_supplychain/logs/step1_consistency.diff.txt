@@ -1,0 +1,8 @@
+摘要: Step1 證據一致性檢查差異記錄
+
+- UTC (固定): 20260210T053239Z
+- evidence_index.md: 已包含 Phase 3.6 placeholder（append-only）
+- plan.md: 已存在並包含 required checks: skills-supplychain / pinact|zizmor|scorecard
+- logs: 新增本差異與驗證記錄以滿足 A4 要求
+
+說明: 本檔為機器可讀的差異說明，描述此次 Step1 檢查結果與動作。無實際 patch（no-op），僅新增檔案作為證據存留。

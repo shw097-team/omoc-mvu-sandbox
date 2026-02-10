@@ -1,0 +1,14 @@
+# Minimal .skilz/registry.yaml for Phase 3.6 Skills Supply Chain
+# 這是最小模板：每個 skill 必須包含 id、source（git URL）、git_sha（40-hex）、version_or_tag、description
+# 變更需透過 PR
+skills:
+  - skill_id: example.skill/hello
+    source: https://github.com/example/hello-skill.git
+    git_sha: 0123456789abcdef0123456789abcdef01234567
+    version_or_tag: v0.1.0
+    description: "範例 skill，示範 registry 條目格式。變更需 PR。"
+
+# 管理註記
+metadata:
+  changed_via: "PR required"
+  generated_by: "manual-template"
