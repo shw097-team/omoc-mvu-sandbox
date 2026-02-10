@@ -67,7 +67,22 @@ jobs:
             fi
           else
             echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            exit 1
+            # Attempt fallback: try running via python -m if package installed in user site
+            export PATH="$HOME/.local/bin:$PATH"
+            echo "PATH_AFTER_INSTALL=$PATH" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            python3 -m pip show pinact 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout || true
+            if python3 -c "import importlib,sys; importlib.import_module('pinact'); sys.exit(0)" 2>/dev/null; then
+              echo "python -m pinact available; running via python -m pinact" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              python3 -m pinact run --check -v 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              rc=${PIPESTATUS[0]}
+              if [ "$rc" -ne 0 ]; then
+                echo "python -m pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+                exit $rc
+              fi
+            else
+              echo "pinact not available via python -m; failing now" | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              exit 1
+            fi
           fi
 
   zizmor:
