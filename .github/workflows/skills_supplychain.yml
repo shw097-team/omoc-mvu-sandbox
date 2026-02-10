@@ -45,7 +45,8 @@ jobs:
             if ! command -v pinact >/dev/null 2>&1; then
               echo "Falling back to pip install pinact (user install)"
               python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
-              python3 -m pip install --user --upgrade pinact --no-cache-dir --disable-pip-version-check || true
+              # Install directly from GitHub as PyPI package may not exist
+              python3 -m pip install --user --upgrade "git+https://github.com/suzuki-shunsuke/pinact.git" --no-cache-dir --disable-pip-version-check || true
             fi
           fi
 
@@ -125,7 +126,8 @@ jobs:
             if ! command -v zizmor >/dev/null 2>&1; then
               echo "Falling back to pip install zizmor (user install)"
               python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
-              python3 -m pip install --user --upgrade zizmor --no-cache-dir --disable-pip-version-check || true
+              # Install directly from GitHub if PyPI distribution is unavailable
+              python3 -m pip install --user --upgrade "git+https://github.com/zizmorcore/zizmor.git" --no-cache-dir --disable-pip-version-check || true
             fi
           fi
 
