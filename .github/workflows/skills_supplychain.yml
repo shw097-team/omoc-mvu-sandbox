@@ -9,7 +9,7 @@ on:
 
 jobs:
   pinact:
-    name: pinact
+    name: "skills-supplychain / pinact"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,7 +28,7 @@ jobs:
           fi
 
   zizmor:
-    name: zizmor
+    name: "skills-supplychain / zizmor"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -45,7 +45,7 @@ jobs:
           fi
 
   scorecard:
-    name: scorecard
+    name: "skills-supplychain / scorecard"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
