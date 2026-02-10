@@ -1,0 +1,26 @@
+﻿2026-02-10T15:06:00.7351374Z ##[group]Run set -euo pipefail
+2026-02-10T15:06:00.7352538Z [36;1mset -euo pipefail[0m
+2026-02-10T15:06:00.7353481Z [36;1mset -x[0m
+2026-02-10T15:06:00.7354986Z [36;1m# Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary[0m
+2026-02-10T15:06:00.7356944Z [36;1mif command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T15:06:00.7358451Z [36;1m  echo "zizmor already installed"[0m
+2026-02-10T15:06:00.7359570Z [36;1melse[0m
+2026-02-10T15:06:00.7360383Z [36;1m  # Try GitHub releases first[0m
+2026-02-10T15:06:00.7361480Z [36;1m  REPO_OWNER="zizmorcore"[0m
+2026-02-10T15:06:00.7362536Z [36;1m  REPO_NAME="zizmor"[0m
+2026-02-10T15:06:00.7364893Z [36;1m  LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)[0m
+2026-02-10T15:06:00.7367455Z [36;1m  if [ -n "$LATEST_URL" ]; then[0m
+2026-02-10T15:06:00.7368710Z [36;1m    TMP=$(mktemp -d)[0m
+2026-02-10T15:06:00.7369954Z [36;1m    curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz" || true[0m
+2026-02-10T15:06:00.7371451Z [36;1m    if [ -f "$TMP/zizmor.tgz" ]; then[0m
+2026-02-10T15:06:00.7372806Z [36;1m      tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true[0m
+2026-02-10T15:06:00.7374143Z [36;1m      if [ -f "$TMP/zizmor" ]; then[0m
+2026-02-10T15:06:00.7375718Z [36;1m        sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor || true[0m
+2026-02-10T15:06:00.7377240Z [36;1m      fi[0m
+2026-02-10T15:06:00.7378005Z [36;1m    fi[0m
+2026-02-10T15:06:00.7378906Z [36;1m    rm -rf "$TMP"[0m
+2026-02-10T15:06:00.7379815Z [36;1m  fi[0m
+2026-02-10T15:06:00.7416929Z shell: /usr/bin/bash -e {0}
+2026-02-10T15:06:00.7417928Z ##[endgroup]
+2026-02-10T15:06:00.7498146Z /home/runner/work/_temp/a6f50ae2-ae52-4da1-988b-1d39d150d79e.sh: line 22: syntax error: unexpected end of file
+2026-02-10T15:06:00.7516949Z ##[error]Process completed with exit code 2.

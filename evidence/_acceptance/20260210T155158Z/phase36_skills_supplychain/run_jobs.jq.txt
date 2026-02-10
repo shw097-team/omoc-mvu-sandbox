@@ -1,0 +1,21 @@
+{
+  "name": "skills-supplychain / zizmor",
+  "status": "completed",
+  "conclusion": "failure",
+  "id": 63123037100,
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037100"
+}
+{
+  "name": "skills-supplychain / scorecard",
+  "status": "completed",
+  "conclusion": "success",
+  "id": 63123037148,
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037148"
+}
+{
+  "name": "skills-supplychain / pinact",
+  "status": "completed",
+  "conclusion": "failure",
+  "id": 63123037338,
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037338"
+}

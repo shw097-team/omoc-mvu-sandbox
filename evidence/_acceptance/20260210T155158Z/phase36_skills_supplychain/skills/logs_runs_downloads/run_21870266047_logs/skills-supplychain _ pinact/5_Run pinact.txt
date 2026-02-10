@@ -1,0 +1,54 @@
+﻿2026-02-10T15:06:09.8465867Z ##[group]Run set -e
+2026-02-10T15:06:09.8466138Z [36;1mset -e[0m
+2026-02-10T15:06:09.8466308Z [36;1mset -x[0m
+2026-02-10T15:06:09.8466565Z [36;1mmkdir -p evidence/_acceptance/20260210T053239Z/skills/[0m
+2026-02-10T15:06:09.8467020Z [36;1mecho "PATH=""$PATH""" > evidence/_acceptance/20260210T053239Z/skills/pinact.env[0m
+2026-02-10T15:06:09.8467466Z [36;1mif command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T15:06:09.8467777Z [36;1m  # Run with verbose output for diagnostics[0m
+2026-02-10T15:06:09.8468219Z [36;1m  pinact run --check -v 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8468662Z [36;1m  rc=${PIPESTATUS[0]}[0m
+2026-02-10T15:06:09.8468886Z [36;1m  if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T15:06:09.8469298Z [36;1m    echo "pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8469728Z [36;1m    exit $rc[0m
+2026-02-10T15:06:09.8469914Z [36;1m  fi[0m
+2026-02-10T15:06:09.8470076Z [36;1melse[0m
+2026-02-10T15:06:09.8470683Z [36;1m  echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8471478Z [36;1m  # Attempt fallback: try running via python -m if package installed in user site[0m
+2026-02-10T15:06:09.8471901Z [36;1m  export PATH="$HOME/.local/bin:$PATH"[0m
+2026-02-10T15:06:09.8472484Z [36;1m  echo "PATH_AFTER_INSTALL=$PATH" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8473297Z [36;1m  python3 -m pip show pinact 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout || true[0m
+2026-02-10T15:06:09.8473988Z [36;1m  if python3 -c "import importlib,sys; importlib.import_module('pinact'); sys.exit(0)" 2>/dev/null; then[0m
+2026-02-10T15:06:09.8474741Z [36;1m    echo "python -m pinact available; running via python -m pinact" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8475486Z [36;1m    python3 -m pinact run --check -v 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8475944Z [36;1m    rc=${PIPESTATUS[0]}[0m
+2026-02-10T15:06:09.8476176Z [36;1m    if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T15:06:09.8476621Z [36;1m      echo "python -m pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8477066Z [36;1m      exit $rc[0m
+2026-02-10T15:06:09.8477259Z [36;1m    fi[0m
+2026-02-10T15:06:09.8477432Z [36;1m  else[0m
+2026-02-10T15:06:09.8477876Z [36;1m    echo "pinact not available via python -m; failing now" | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout[0m
+2026-02-10T15:06:09.8478385Z [36;1m    exit 1[0m
+2026-02-10T15:06:09.8478555Z [36;1m  fi[0m
+2026-02-10T15:06:09.8478715Z [36;1mfi[0m
+2026-02-10T15:06:09.8509954Z shell: /usr/bin/bash -e {0}
+2026-02-10T15:06:09.8510175Z env:
+2026-02-10T15:06:09.8510632Z   GITHUB_TOKEN: ***
+2026-02-10T15:06:09.8510827Z ##[endgroup]
+2026-02-10T15:06:09.8560515Z + mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+2026-02-10T15:06:09.8574567Z + echo PATH=/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T15:06:09.8575941Z + command -v pinact
+2026-02-10T15:06:09.8578522Z + echo 'pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation.'
+2026-02-10T15:06:09.8580279Z + tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T15:06:09.8588600Z pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation.
+2026-02-10T15:06:09.8592277Z + export PATH=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T15:06:09.8595256Z + PATH=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T15:06:09.8598649Z + echo PATH_AFTER_INSTALL=/home/runner/.local/bin:/home/runner/.local/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-02-10T15:06:09.8599962Z + python3 -m pip show pinact
+2026-02-10T15:06:09.8600298Z + tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T15:06:10.0216218Z WARNING: Package(s) not found: pinact
+2026-02-10T15:06:10.0433276Z + python3 -c 'import importlib,sys; importlib.import_module('\''pinact'\''); sys.exit(0)'
+2026-02-10T15:06:10.1656017Z + echo 'pinact not available via python -m; failing now'
+2026-02-10T15:06:10.1657355Z + tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+2026-02-10T15:06:10.1667719Z pinact not available via python -m; failing now
+2026-02-10T15:06:10.1669490Z + exit 1
+2026-02-10T15:06:10.1681959Z ##[error]Process completed with exit code 1.

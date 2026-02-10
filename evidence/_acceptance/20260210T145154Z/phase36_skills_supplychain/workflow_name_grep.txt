@@ -1,0 +1,6 @@
+5:  pull_request: {}
+6:  merge_group: {}
+---- job.name exact strings ----
+10:    name: skills-supplychain / pinact
+90:    name: skills-supplychain / zizmor
+154:    name: skills-supplychain / scorecard

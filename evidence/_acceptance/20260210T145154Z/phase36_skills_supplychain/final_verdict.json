@@ -1,0 +1,10 @@
+{
+  "pr": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/pull/23",
+  "head_sha": "01f80167bc843cbe7294e1d63a2e8621972aa27f",
+  "checks": {
+    "pinact": "failure",
+    "zizmor": "failure",
+    "scorecard": "success"
+  },
+  "evidence_dir": null
+}

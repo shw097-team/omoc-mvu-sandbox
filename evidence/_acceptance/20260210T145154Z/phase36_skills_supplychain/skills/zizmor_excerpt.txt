@@ -1,0 +1,201 @@
+zizmor stdout excerpt:
+﻿2026-02-10T14:40:10.4984240Z ##[group]Run set -e
+2026-02-10T14:40:10.4984538Z [36;1mset -e[0m
+2026-02-10T14:40:10.4984745Z [36;1mset -x[0m
+2026-02-10T14:40:10.4985012Z [36;1mmkdir -p evidence/_acceptance/20260210T053239Z/skills/[0m
+2026-02-10T14:40:10.4985384Z [36;1mif command -v zizmor >/dev/null 2>&1; then[0m
+2026-02-10T14:40:10.4985868Z [36;1m  zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4986315Z [36;1m  rc=${PIPESTATUS[0]}[0m
+2026-02-10T14:40:10.4986543Z [36;1m  if [ "$rc" -ne 0 ]; then[0m
+2026-02-10T14:40:10.4986949Z [36;1m    echo "zizmor exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4987387Z [36;1m    exit $rc[0m
+2026-02-10T14:40:10.4987580Z [36;1m  fi[0m
+2026-02-10T14:40:10.4987738Z [36;1melse[0m
+2026-02-10T14:40:10.4988310Z [36;1m  echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout[0m
+2026-02-10T14:40:10.4988993Z [36;1m  exit 1[0m
+2026-02-10T14:40:10.4989162Z [36;1mfi[0m
+2026-02-10T14:40:10.5023964Z shell: /usr/bin/bash -e {0}
+2026-02-10T14:40:10.5024208Z env:
+2026-02-10T14:40:10.5024801Z   GITHUB_TOKEN: ***
+2026-02-10T14:40:10.5024999Z ##[endgroup]
+2026-02-10T14:40:10.5076544Z + mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+2026-02-10T14:40:10.5089559Z + command -v zizmor
+2026-02-10T14:40:10.5092375Z + zizmor .github/workflows
+2026-02-10T14:40:10.5094357Z + tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+2026-02-10T14:40:10.5117658Z 🌈 zizmor v1.22.0
+2026-02-10T14:40:10.5477548Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/ci.yml
+2026-02-10T14:40:10.5494530Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/omoc-mvu-quality-gates-ssot.yml
+2026-02-10T14:40:10.5510531Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/skills_supplychain.yml
+2026-02-10T14:40:10.5513590Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5514731Z   [1m[94m--> [0m.github/workflows/ci.yml:16:9
+2026-02-10T14:40:10.5515326Z    [1m[94m|[0m
+2026-02-10T14:40:10.5516196Z [1m[94m16[0m [1m[94m|[0m       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5517675Z    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5518636Z    [1m[94m|[0m
+2026-02-10T14:40:10.5519228Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5520362Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5521578Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5522585Z 
+2026-02-10T14:40:10.5523299Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5524855Z   [1m[94m--> [0m.github/workflows/ci.yml:62:9
+2026-02-10T14:40:10.5525403Z    [1m[94m|[0m
+2026-02-10T14:40:10.5526120Z [1m[94m62[0m [1m[94m|[0m       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5527318Z    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5528092Z    [1m[94m|[0m
+2026-02-10T14:40:10.5528557Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5529267Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5530230Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5530634Z 
+2026-02-10T14:40:10.5530916Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5531652Z   [1m[94m--> [0m.github/workflows/ci.yml:1:1
+2026-02-10T14:40:10.5532179Z    [1m[94m|[0m
+2026-02-10T14:40:10.5532468Z [1m[94m 1[0m [1m[94m|[0m [1m[33m/[0m name: OMOC-MVU CI
+2026-02-10T14:40:10.5532807Z [1m[94m 2[0m [1m[94m|[0m [1m[33m|[0m
+2026-02-10T14:40:10.5533100Z [1m[94m 3[0m [1m[94m|[0m [1m[33m|[0m on:
+2026-02-10T14:40:10.5533420Z [1m[94m 4[0m [1m[94m|[0m [1m[33m|[0m   push:
+2026-02-10T14:40:10.5533708Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5534010Z [1m[94m68[0m [1m[94m|[0m [1m[33m|[0m         run: |
+2026-02-10T14:40:10.5534579Z [1m[94m69[0m [1m[94m|[0m [1m[33m|[0m           find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:10.5535495Z    [1m[94m|[0m [1m[33m|_________________________________________________________________________________^[0m [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5536071Z    [1m[94m|[0m
+2026-02-10T14:40:10.5536335Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5536948Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5537359Z 
+2026-02-10T14:40:10.5537619Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5538045Z   [1m[94m--> [0m.github/workflows/ci.yml:11:3
+2026-02-10T14:40:10.5538322Z    [1m[94m|[0m
+2026-02-10T14:40:10.5538595Z [1m[94m11[0m [1m[94m|[0m [1m[33m/[0m   ssot-validation:
+2026-02-10T14:40:10.5539003Z [1m[94m12[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5539445Z [1m[94m13[0m [1m[94m|[0m [1m[33m|[0m     name: Validate SSOT Structure
+2026-02-10T14:40:10.5539795Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5540241Z [1m[94m54[0m [1m[94m|[0m [1m[33m|[0m             echo "⚠ No evidence directory (OK for initial commits)"
+2026-02-10T14:40:10.5540732Z [1m[94m55[0m [1m[94m|[0m [1m[33m|[0m           fi
+2026-02-10T14:40:10.5541313Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m^[0m
+2026-02-10T14:40:10.5541657Z    [1m[94m|[0m [1m[33m|[0m            [1m[33m|[0m
+2026-02-10T14:40:10.5542241Z    [1m[94m|[0m [1m[33m|____________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5542724Z    [1m[94m|[0m              [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5543370Z    [1m[94m|[0m
+2026-02-10T14:40:10.5543818Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5544869Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5545815Z 
+2026-02-10T14:40:10.5546065Z + rc=14
+2026-02-10T14:40:10.5546388Z + '[' 14 -ne 0 ']'
+2026-02-10T14:40:10.5546694Z + echo 'zizmor exited with 14'
+2026-02-10T14:40:10.5547049Z + exit 14
+2026-02-10T14:40:10.5547869Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5548707Z   [1m[94m--> [0m.github/workflows/ci.yml:57:3
+2026-02-10T14:40:10.5549035Z    [1m[94m|[0m
+2026-02-10T14:40:10.5549311Z [1m[94m57[0m [1m[94m|[0m [1m[33m/[0m   link-check:
+2026-02-10T14:40:10.5549726Z [1m[94m58[0m [1m[94m|[0m [1m[33m|[0m     runs-on: ubuntu-latest
+2026-02-10T14:40:10.5550176Z [1m[94m59[0m [1m[94m|[0m [1m[33m|[0m     name: Check Documentation Links
+2026-02-10T14:40:10.5550536Z [1m[94m...[0m  [1m[33m|[0m
+2026-02-10T14:40:10.5550833Z [1m[94m68[0m [1m[94m|[0m [1m[33m|[0m         run: |
+2026-02-10T14:40:10.5551395Z [1m[94m69[0m [1m[94m|[0m [1m[33m|[0m           find docs -name '*.md' -exec markdown-link-check --quiet {} \; || true
+2026-02-10T14:40:10.5552274Z    [1m[94m|[0m [1m[33m|[0m                                                                                 [1m[33m^[0m
+2026-02-10T14:40:10.5552836Z    [1m[94m|[0m [1m[33m|[0m                                                                                 [1m[33m|[0m
+2026-02-10T14:40:10.5553676Z    [1m[94m|[0m [1m[33m|_________________________________________________________________________________[0m[1m[94mthis job[0m
+2026-02-10T14:40:10.5554416Z    [1m[94m|[0m                                                                                   [1m[33mdefault permissions used due to no permissions: block[0m
+2026-02-10T14:40:10.5554889Z    [1m[94m|[0m
+2026-02-10T14:40:10.5555155Z    [1m[94m= [0m[1mnote[0m: audit confidence → Medium
+2026-02-10T14:40:10.5555747Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5556181Z 
+2026-02-10T14:40:10.5556501Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5557067Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:37:9
+2026-02-10T14:40:10.5557420Z    [1m[94m|[0m
+2026-02-10T14:40:10.5557689Z [1m[94m37[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5557997Z    [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5558491Z [1m[94m38[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5559250Z    [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5559756Z    [1m[94m|[0m
+2026-02-10T14:40:10.5560004Z    [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5560363Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5560907Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5561264Z 
+2026-02-10T14:40:10.5561574Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5562359Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:134:9
+2026-02-10T14:40:10.5562723Z     [1m[94m|[0m
+2026-02-10T14:40:10.5562989Z [1m[94m134[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5563294Z     [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5563787Z [1m[94m135[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5564558Z     [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5565063Z     [1m[94m|[0m
+2026-02-10T14:40:10.5565319Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5565821Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5566360Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5566719Z 
+2026-02-10T14:40:10.5567049Z [1m[33mwarning[artipacked][0m[1m: credential persistence through GitHub Actions artifacts[0m
+2026-02-10T14:40:10.5567610Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:177:9
+2026-02-10T14:40:10.5567963Z     [1m[94m|[0m
+2026-02-10T14:40:10.5568212Z [1m[94m177[0m [1m[94m|[0m         - name: Checkout
+2026-02-10T14:40:10.5568521Z     [1m[94m|[0m [1m[33m _________^[0m
+2026-02-10T14:40:10.5569018Z [1m[94m178[0m [1m[94m|[0m [1m[33m|[0m         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-02-10T14:40:10.5569781Z     [1m[94m|[0m [1m[33m|_______________________________________________________________________^[0m [1m[33mdoes not set persist-credentials: false[0m
+2026-02-10T14:40:10.5570295Z     [1m[94m|[0m
+2026-02-10T14:40:10.5570539Z     [1m[94m= [0m[1mnote[0m: audit confidence → Low
+2026-02-10T14:40:10.5570893Z     [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5571412Z     [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#artipacked[39m
+2026-02-10T14:40:10.5572130Z 
+2026-02-10T14:40:10.5572407Z [1m[33mwarning[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5572925Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:21:3
+2026-02-10T14:40:10.5573270Z    [1m[94m|[0m
+2026-02-10T14:40:10.5573508Z [1m[94m21[0m [1m[94m|[0m   checks: write
+2026-02-10T14:40:10.5573979Z    [1m[94m|[0m   [1m[33m^^^^^^^^^^^^^[0m [1m[33mchecks: write is overly broad at the workflow level[0m
+2026-02-10T14:40:10.5574386Z    [1m[94m|[0m
+2026-02-10T14:40:10.5574648Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5575243Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5575651Z 
+2026-02-10T14:40:10.5575893Z [1m[91merror[excessive-permissions][0m[1m: overly broad permissions[0m
+2026-02-10T14:40:10.5576403Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:22:3
+2026-02-10T14:40:10.5576745Z    [1m[94m|[0m
+2026-02-10T14:40:10.5576989Z [1m[94m22[0m [1m[94m|[0m   deployments: write
+2026-02-10T14:40:10.5577504Z    [1m[94m|[0m   [1m[91m^^^^^^^^^^^^^^^^^^[0m [1m[91mdeployments: write is overly broad at the workflow level[0m
+2026-02-10T14:40:10.5577933Z    [1m[94m|[0m
+2026-02-10T14:40:10.5578177Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5578770Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#excessive-permissions[39m
+2026-02-10T14:40:10.5579161Z 
+2026-02-10T14:40:10.5579440Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5579978Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:47:32
+2026-02-10T14:40:10.5580331Z    [1m[94m|[0m
+2026-02-10T14:40:10.5580547Z [1m[94m42[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5580904Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5581205Z [1m[94m...[0m
+2026-02-10T14:40:10.5581641Z [1m[94m47[0m [1m[94m|[0m             echo "HEAD_SHA=${{ github.event.merge_group.head_sha }}" >> $GITHUB_OUTPUT
+2026-02-10T14:40:10.5582519Z    [1m[94m|[0m                                [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5582964Z    [1m[94m|[0m
+2026-02-10T14:40:10.5583214Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5583565Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5584288Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5584685Z 
+2026-02-10T14:40:10.5584957Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5585488Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:65:28
+2026-02-10T14:40:10.5585843Z    [1m[94m|[0m
+2026-02-10T14:40:10.5586063Z [1m[94m63[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5586406Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5586951Z [1m[94m64[0m [1m[94m|[0m           # Read workflow_dispatch inputs (if any) and echo to logs for traceability
+2026-02-10T14:40:10.5587614Z [1m[94m65[0m [1m[94m|[0m           FORCE_NEEDS='${{ github.event.inputs.force_needs_upgrade_gate }}'
+2026-02-10T14:40:10.5588310Z    [1m[94m|[0m                            [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5588773Z    [1m[94m|[0m
+2026-02-10T14:40:10.5589029Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5589379Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5589947Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5590459Z 
+2026-02-10T14:40:10.5590734Z [1m[91merror[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5591268Z   [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:66:29
+2026-02-10T14:40:10.5591616Z    [1m[94m|[0m
+2026-02-10T14:40:10.5592133Z [1m[94m63[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5592574Z    [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5592879Z [1m[94m...[0m
+2026-02-10T14:40:10.5593293Z [1m[94m66[0m [1m[94m|[0m           FORCE_TARGET='${{ github.event.inputs.force_target_environment }}'
+2026-02-10T14:40:10.5594009Z    [1m[94m|[0m                             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mmay expand into attacker-controllable code[0m
+2026-02-10T14:40:10.5594463Z    [1m[94m|[0m
+2026-02-10T14:40:10.5594714Z    [1m[94m= [0m[1mnote[0m: audit confidence → High
+2026-02-10T14:40:10.5595076Z    [1m[94m= [0m[1mnote[0m: this finding has an auto-fix
+2026-02-10T14:40:10.5595650Z    [1m[94m= [0m[1mhelp[0m: audit documentation → [32mhttps://docs.zizmor.sh/audits/#template-injection[39m
+2026-02-10T14:40:10.5596035Z 
+2026-02-10T14:40:10.5596307Z [1m[94minfo[template-injection][0m[1m: code injection via template expansion[0m
+2026-02-10T14:40:10.5596844Z    [1m[94m--> [0m.github/workflows/omoc-mvu-quality-gates-ssot.yml:141:41
+2026-02-10T14:40:10.5597195Z     [1m[94m|[0m
+2026-02-10T14:40:10.5597429Z [1m[94m138[0m [1m[94m|[0m         run: |
+2026-02-10T14:40:10.5597781Z     [1m[94m|[0m         [1m[94m---[0m [1m[94mthis run block[0m
+2026-02-10T14:40:10.5598091Z [1m[94m...[0m
+2026-02-10T14:40:10.5598536Z [1m[94m141[0m [1m[94m|[0m           echo "target_environment: ${{ needs.router.outputs.target_environment }}"

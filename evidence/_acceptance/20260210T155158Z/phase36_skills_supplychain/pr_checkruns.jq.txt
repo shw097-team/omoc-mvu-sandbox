@@ -1,0 +1,70 @@
+{
+  "name": "omoc-mvu / upgrade-gate",
+  "status": "completed",
+  "conclusion": "skipped",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123066133",
+  "app": "github-actions"
+}
+{
+  "name": "omoc-mvu / quality-gates",
+  "status": "completed",
+  "conclusion": "skipped",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123066119",
+  "app": "github-actions"
+}
+{
+  "name": "Check Documentation Links",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266072/job/63123037750",
+  "app": "github-actions"
+}
+{
+  "name": "router",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123037686",
+  "app": "github-actions"
+}
+{
+  "name": "Validate SSOT Structure",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266072/job/63123037527",
+  "app": "github-actions"
+}
+{
+  "name": "skills-supplychain / pinact",
+  "status": "completed",
+  "conclusion": "failure",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037338",
+  "app": "github-actions"
+}
+{
+  "name": "skills-supplychain / scorecard",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037148",
+  "app": "github-actions"
+}
+{
+  "name": "skills-supplychain / zizmor",
+  "status": "completed",
+  "conclusion": "failure",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037100",
+  "app": "github-actions"
+}
+{
+  "name": "Validate SSOT Structure",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870263748/job/63123029104",
+  "app": "github-actions"
+}
+{
+  "name": "Check Documentation Links",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870263748/job/63123029027",
+  "app": "github-actions"
+}

@@ -1,0 +1,10 @@
+omoc-mvu / upgrade-gate	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123066133	github-actions
+omoc-mvu / quality-gates	completed	skipped	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123066119	github-actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266072/job/63123037750	github-actions
+router	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266057/job/63123037686	github-actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266072/job/63123037527	github-actions
+skills-supplychain / pinact	completed	failure	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037338	github-actions
+skills-supplychain / scorecard	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037148	github-actions
+skills-supplychain / zizmor	completed	failure	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870266047/job/63123037100	github-actions
+Validate SSOT Structure	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870263748/job/63123029104	github-actions
+Check Documentation Links	completed	success	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21870263748/job/63123029027	github-actions

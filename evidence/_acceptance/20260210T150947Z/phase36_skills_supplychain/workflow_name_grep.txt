@@ -1,0 +1,5 @@
+5:  pull_request: {}
+6:  merge_group: {}
+10:    name: skills-supplychain / pinact
+107:    name: skills-supplychain / zizmor
+186:    name: skills-supplychain / scorecard

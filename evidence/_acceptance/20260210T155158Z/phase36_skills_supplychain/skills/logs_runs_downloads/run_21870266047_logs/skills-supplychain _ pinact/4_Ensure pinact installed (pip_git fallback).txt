@@ -1,0 +1,28 @@
+﻿2026-02-10T15:06:07.5019124Z ##[group]Run set -euo pipefail
+2026-02-10T15:06:07.5019447Z [36;1mset -euo pipefail[0m
+2026-02-10T15:06:07.5019668Z [36;1mset -x[0m
+2026-02-10T15:06:07.5019933Z [36;1m# Ensure local user bin on PATH for pip --user installs[0m
+2026-02-10T15:06:07.5020309Z [36;1mecho "$HOME/.local/bin" >> "$GITHUB_PATH" || true[0m
+2026-02-10T15:06:07.5020627Z [36;1mpython3 -m pip --version || true[0m
+2026-02-10T15:06:07.5020956Z [36;1m# First try PyPI, then fallback to installing from GitHub[0m
+2026-02-10T15:06:07.5021390Z [36;1mpython3 -m pip install --user --upgrade pinact --no-cache-dir || true[0m
+2026-02-10T15:06:07.5021799Z [36;1mif ! command -v pinact >/dev/null 2>&1; then[0m
+2026-02-10T15:06:07.5022647Z [36;1m  python3 -m pip install --user --upgrade "git+https://github.com/suzuki-shunsuke/pinact.git" --no-cache-dir || true[0m
+2026-02-10T15:06:07.5023189Z [36;1mfi[0m
+2026-02-10T15:06:07.5058967Z shell: /usr/bin/bash -e {0}
+2026-02-10T15:06:07.5059220Z ##[endgroup]
+2026-02-10T15:06:07.5116344Z + echo /home/runner/.local/bin
+2026-02-10T15:06:07.5116835Z + python3 -m pip --version
+2026-02-10T15:06:07.7001841Z pip 26.0.1 from /home/runner/.local/lib/python3.12/site-packages/pip (python 3.12)
+2026-02-10T15:06:07.7235903Z + python3 -m pip install --user --upgrade pinact --no-cache-dir
+2026-02-10T15:06:08.1451825Z ERROR: Could not find a version that satisfies the requirement pinact (from versions: none)
+2026-02-10T15:06:08.1474026Z ERROR: No matching distribution found for pinact
+2026-02-10T15:06:08.1830054Z + true
+2026-02-10T15:06:08.1830435Z + command -v pinact
+2026-02-10T15:06:08.1831138Z + python3 -m pip install --user --upgrade git+https://github.com/suzuki-shunsuke/pinact.git --no-cache-dir
+2026-02-10T15:06:08.5081121Z Collecting git+https://github.com/suzuki-shunsuke/pinact.git
+2026-02-10T15:06:08.5087080Z   Cloning https://github.com/suzuki-shunsuke/pinact.git to /tmp/pip-req-build-xv92yef0
+2026-02-10T15:06:08.5107412Z   Running command git clone --filter=blob:none --quiet https://github.com/suzuki-shunsuke/pinact.git /tmp/pip-req-build-xv92yef0
+2026-02-10T15:06:09.8001496Z   Resolved https://github.com/suzuki-shunsuke/pinact.git to commit e7979d2bf662d8afbd20f5753f675e3d67283900
+2026-02-10T15:06:09.8039268Z ERROR: git+https://github.com/suzuki-shunsuke/pinact.git does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found.
+2026-02-10T15:06:09.8419974Z + true

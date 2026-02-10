@@ -97,6 +97,7 @@ jobs:
           echo "$rc" > "$EVIDENCE_DIR/skills/pinact.rc"
 
       - name: Upload pinact evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: skills-pinact-evidence-${{ github.run_id }}
@@ -199,6 +200,7 @@ jobs:
           echo "$rc" > "$EVIDENCE_DIR/skills/zizmor.rc"
 
       - name: Upload zizmor evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: skills-zizmor-evidence-${{ github.run_id }}
@@ -227,12 +229,13 @@ jobs:
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
         continue-on-error: true
         with:
-          results_file: $EVIDENCE_DIR/skills/scorecard/results.sarif
+          results_file: ${{ env.EVIDENCE_DIR }}/skills/scorecard/results.sarif
           results_format: sarif
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload scorecard SARIF
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: skills-scorecard-sarif-${{ github.run_id }}

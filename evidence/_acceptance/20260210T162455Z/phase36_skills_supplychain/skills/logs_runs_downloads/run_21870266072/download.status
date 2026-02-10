@@ -1,0 +1,2 @@
+gh run download failed for 21870266072, attempting logs_url via API
+GH_TOKEN not set; cannot curl download logs for run 21870266072
