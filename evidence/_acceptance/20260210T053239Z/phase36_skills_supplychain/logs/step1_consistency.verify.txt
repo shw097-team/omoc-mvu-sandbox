@@ -1,0 +1,12 @@
+驗證輸出 (grep 命中):
+
+1) evidence_index.md 搜尋 "20260210T053239Z"
+/workspaces/omoc-mvu-sandbox/evidence_index.md:3:- [20260210T053239Z] Phase 3.6 - skills_supplychain: evidence/_acceptance/20260210T053239Z/phase36_skills_supplychain/ (placeholder)
+
+2) evidence_index.md 搜尋 "phase36"
+/workspaces/omoc-mvu-sandbox/evidence_index.md:3:- [20260210T053239Z] Phase 3.6 - skills_supplychain: evidence/_acceptance/20260210T053239Z/phase36_skills_supplychain/ (placeholder)
+
+3) plan.md 必要 checks 命中 (lines):
+/workspaces/omoc-mvu-sandbox/evidence/_acceptance/20260210T053239Z/phase36_skills_supplychain/plan.md:7:- skills-supplychain / pinact|zizmor|scorecard
+
+驗證結論: Phase 3.6 placeholder 在 evidence_index.md 中可見（line 3），plan.md 與 logs 存在且包含 required checks。符合 Phase A 的驗收條件。

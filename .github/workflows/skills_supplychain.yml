@@ -1,0 +1,56 @@
+name: skills-supplychain
+
+on:
+  pull_request: {}
+  merge_group: {}
+
+jobs:
+  pinact:
+    name: pinact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Run pinact
+        run: |
+          set -e
+          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+          # 嘗試執行 pinact run --check；此 workflow 在離線環境以 mock 文件回寫為主
+          if command -v pinact >/dev/null 2>&1; then
+            pinact run --check 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+          else
+            echo "pinact not installed in runner; writing mock output and failing to enforce pinning in CI. See test_track.md for pinning steps." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            # 保持 fail-closed 行為：若無法執行實際 pinact 檢查，CI 應視為 FAIL
+            exit 1
+          fi
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Run zizmor
+        run: |
+          set -e
+          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+          if command -v zizmor >/dev/null 2>&1; then
+            zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+          else
+            echo "zizmor not installed in runner; writing mock output and failing. See test_track.md for install instructions." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+            exit 1
+          fi
+
+  scorecard:
+    name: scorecard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Run scorecard (ossf/scorecard-action)
+        uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
+        with:
+          results_file: evidence/_acceptance/20260210T053239Z/skills/scorecard/results.sarif
+          results_format: sarif
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

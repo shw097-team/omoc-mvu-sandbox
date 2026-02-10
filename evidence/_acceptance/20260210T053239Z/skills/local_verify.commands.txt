@@ -1,0 +1,14 @@
+#!/bin/sh
+# 本檔列出可在本地執行的驗證命令（不會自動執行），供審核者複驗
+
+# 1) 檢查 evidence_index 是否包含 Phase 3.6
+grep -n "20260210T053239Z" evidence_index.md
+
+# 2) pinact 檢查
+pinact run --check | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+
+# 3) zizmor 掃描
+zizmor .github/workflows | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+
+# 4) scorecard (若 GH Actions 可用)
+# 使用 ossf/scorecard-action 或 local scorecard CLI

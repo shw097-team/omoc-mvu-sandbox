@@ -1,0 +1,8 @@
+# Minimal .skilz-manifest.yaml schema placeholder
+# 此檔案由 Skilz-CLI 生成，列出已安裝的 skills 與其來源
+schema_version: 1
+generated_at: 2026-02-10T05:32:39Z
+installed:
+  - skill_id: example.skill/hello
+    git_sha: 0123456789abcdef0123456789abcdef01234567
+    installed_at: 2026-02-10T05:32:39Z
