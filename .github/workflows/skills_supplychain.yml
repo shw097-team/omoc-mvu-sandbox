@@ -13,6 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
 
+      - name: Prepare evidence dir
+        run: |
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}-${{ github.run_id }}/phase36_skills_supplychain" >> $GITHUB_ENV
+
       - name: Install pinact CLI
         run: |
           set -euo pipefail
@@ -73,35 +78,43 @@ jobs:
         run: |
           set -e
           set -x
-          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
-          echo "PATH=""$PATH""" > evidence/_acceptance/20260210T053239Z/skills/pinact.env
+          mkdir -p "$EVIDENCE_DIR/skills/"
+          echo "PATH=\"$PATH\"" > "$EVIDENCE_DIR/skills/pinact.env"
           if command -v pinact >/dev/null 2>&1; then
             # Run with verbose output for diagnostics
-            pinact run --check -v 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            pinact run --check -v 2>&1 | tee "$EVIDENCE_DIR/skills/pinact.stdout"
             rc=${PIPESTATUS[0]}
             if [ "$rc" -ne 0 ]; then
-              echo "pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              echo "pinact exited with $rc" >> "$EVIDENCE_DIR/skills/pinact.stdout"
               exit $rc
             fi
           else
-            echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+            echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee "$EVIDENCE_DIR/skills/pinact.stdout"
             # Attempt fallback: try running via python -m if package installed in user site
             export PATH="$HOME/.local/bin:$PATH"
-            echo "PATH_AFTER_INSTALL=$PATH" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            python3 -m pip show pinact 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout || true
+            echo "PATH_AFTER_INSTALL=$PATH" >> "$EVIDENCE_DIR/skills/pinact.stdout"
+            python3 -m pip show pinact 2>&1 | tee -a "$EVIDENCE_DIR/skills/pinact.stdout" || true
             if python3 -c "import importlib,sys; importlib.import_module('pinact'); sys.exit(0)" 2>/dev/null; then
-              echo "python -m pinact available; running via python -m pinact" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-              python3 -m pinact run --check -v 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              echo "python -m pinact available; running via python -m pinact" >> "$EVIDENCE_DIR/skills/pinact.stdout"
+              python3 -m pinact run --check -v 2>&1 | tee -a "$EVIDENCE_DIR/skills/pinact.stdout"
               rc=${PIPESTATUS[0]}
               if [ "$rc" -ne 0 ]; then
-                echo "python -m pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+                echo "python -m pinact exited with $rc" >> "$EVIDENCE_DIR/skills/pinact.stdout"
                 exit $rc
               fi
             else
-              echo "pinact not available via python -m; failing now" | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
+              echo "pinact not available via python -m; failing now" | tee -a "$EVIDENCE_DIR/skills/pinact.stdout"
               exit 1
             fi
           fi
+
+      - name: Upload pinact evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: skills-pinact-evidence-${{ github.run_id }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}/skills/pinact.stdout
+            ${{ env.EVIDENCE_DIR }}/skills/pinact.env
 
   zizmor:
     name: skills-supplychain / zizmor
@@ -109,6 +122,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+
+      - name: Prepare evidence dir
+        run: |
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}-${{ github.run_id }}/phase36_skills_supplychain" >> $GITHUB_ENV
 
       - name: Install zizmor CLI
         run: |
@@ -169,18 +187,25 @@ jobs:
         run: |
           set -e
           set -x
-          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
+          mkdir -p "$EVIDENCE_DIR/skills/"
           if command -v zizmor >/dev/null 2>&1; then
-            zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+            zizmor .github/workflows 2>&1 | tee "$EVIDENCE_DIR/skills/zizmor.stdout"
             rc=${PIPESTATUS[0]}
             if [ "$rc" -ne 0 ]; then
-              echo "zizmor exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+              echo "zizmor exited with $rc" >> "$EVIDENCE_DIR/skills/zizmor.stdout"
               exit $rc
             fi
           else
-            echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
+            echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee "$EVIDENCE_DIR/skills/zizmor.stdout"
             exit 1
           fi
+
+      - name: Upload zizmor evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: skills-zizmor-evidence-${{ github.run_id }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}/skills/zizmor.stdout
 
   scorecard:
     name: skills-supplychain / scorecard
@@ -189,10 +214,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
+      - name: Prepare evidence dir
+        run: |
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}-${{ github.run_id }}/phase36_skills_supplychain" >> $GITHUB_ENV
+
       - name: Run scorecard (ossf/scorecard-action)
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
         with:
-          results_file: evidence/_acceptance/20260210T053239Z/skills/scorecard/results.sarif
+          results_file: $EVIDENCE_DIR/skills/scorecard/results.sarif
           results_format: sarif
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload scorecard SARIF
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: skills-scorecard-sarif-${{ github.run_id }}
+          path: ${{ env.EVIDENCE_DIR }}/skills/scorecard/results.sarif
