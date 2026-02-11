@@ -3,10 +3,15 @@
 evidence/**
 
 # Allow acceptance outputs and templates to be tracked when produced intentionally
+# But ignore committed acceptance snapshots by default; we will rely on artifacts
 !evidence/_acceptance/
-!evidence/_acceptance/**
+evidence/_acceptance/*
 !evidence/_templates/
 !evidence/_templates/**
+
+# Local files generated during evidence collection
+/.env_evidence
+TEST_TRACK.md
 
 # Common noise
 node_modules/
