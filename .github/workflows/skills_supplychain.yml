@@ -2,8 +2,7 @@
 name: skills-supplychain
 
 # Minimal permissions and triggers to ensure required checks always run.
-permissions:
-  contents: read
+permissions: read-all
 
 on:
   pull_request: {}
@@ -32,6 +31,15 @@ jobs:
         uses: suzuki-shunsuke/pinact-action@28aeb220eb3252ad0d4422dd5d9368e925acbd8d # v1.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup aqua (pinned)
+        uses: aquaproj/aqua-installer@11dd79b4e498d471a9385aa9fb7f62bb5f52a73c
+
+      - name: Install aqua packages from aqua.yaml
+        run: |
+          set -euo pipefail
+          # Install packages declared in aqua.yaml (pinact).
+          aqua install -a
 
       # (aqua exec will be used for pinact invocation)
 

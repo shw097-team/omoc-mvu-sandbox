@@ -1,5 +1,8 @@
 name: cleanup-remove-evidence-snapshots
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
 
