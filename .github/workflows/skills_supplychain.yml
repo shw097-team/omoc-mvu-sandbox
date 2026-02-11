@@ -4,8 +4,6 @@ name: skills-supplychain
 # Minimal permissions and triggers to ensure required checks always run.
 permissions:
   contents: read
-  id-token: write
-  security-events: write
 
 on:
   pull_request: {}
