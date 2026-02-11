@@ -1,0 +1,3 @@
+skills-supplychain / pinact: MISSING
+skills-supplychain / zizmor: MISSING
+skills-supplychain / scorecard: MISSING
