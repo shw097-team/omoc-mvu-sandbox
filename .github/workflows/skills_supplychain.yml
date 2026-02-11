@@ -1,9 +1,16 @@
 # repair-attempt-1 2026-02-10T07:06:06Z
 name: skills-supplychain
 
+# Minimal permissions and triggers to ensure required checks always run.
+permissions:
+  contents: read
+  security-events: write
+
 on:
   pull_request: {}
   merge_group: {}
+  # Allow manual emergency triggers for diagnostics (fail-closed: does not bypass required checks)
+  workflow_dispatch: {}
 
 jobs:
   pinact:
