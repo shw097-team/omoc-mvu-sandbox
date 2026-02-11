@@ -82,6 +82,22 @@
 - 若 GitHub 平台在 merge_group 對 upload-sarif 有不可回避的限制，則用「可降級」方案保證 gate 以掃描結果為主；上傳失敗不阻斷合併流程，但 evidence 完整保留，供人工後續上傳/驗證。
 - 不在本次 plan 中建議修改 org-level token 或 repo settings（違反最小變更與權限原則）。
 
+10) Pre-approval required fixes (Address Momus feedback)
+- 為了讓 Momus 能夠通過本 plan，必須在 commit 變更到 workflow 前先接受下列三項修正：
+  1) docs/reference/Skills_Supply_Chain.md 檔案確認性：目前 repository 中 **若缺此檔**，則本 plan 會在該檔新增 2~5 行 TEST_TRACK 註記以滿足 SSOT 交接引用（限最小註記，內容僅列 anchor 與本次修補摘要）。若該檔存在則不修改。此行為為 SSOT 要求下之例外（參見 RUNBOOK anchor: [ANCHOR:OMOCMVU-RB-SKILLS-SUPPLYCHAIN]）。
+  2) required checks 名稱修正：目前 workflow 中 job 的 `name:` 寫為 `skills-supplychain / pinact` 等，會造成 UI 上的 check-run 名稱與 SSOT 所期待之 `skills-supplychain / pinact` 可能不一致。修法（最小修改）：將 job 顯示名稱改為 `pinact` / `zizmor` / `scorecard`（保持 workflow name 為 `skills-supplychain`），以確保 check-run 顯示為 `skills-supplychain / pinact` 等。
+  3) EVIDENCE_UTC 單一來源實作：為避免每個 job 各自呼叫 date -u 而導致 evidence 路徑漂移，採取最小可驗證方案：新增單一 pre-job `prepare-evidence`（runs-on: ubuntu-latest，必須在 parallel jobs 之前執行），該 job 用 `date -u +%Y%m%dT%H%M%SZ` 產生 EVIDENCE_UTC 並以 job outputs 暴露給其他 job（其他 job 不再計算 UTC，而以 needs.prepare-evidence.outputs.EVIDENCE_UTC 建立 EVIDENCE_DIR）。該改動能最小且可回溯地解決 drift 問題，且不改變原有三 job 的核心行為。
+
+-- 實作順序（pre-approval）:
+  a) 若 docs/reference/Skills_Supply_Chain.md 不存在，新增最小註記檔案片段（2 行）並 commit（commit message: "docs(ref): add TEST_TRACK note for Phase3.6 plan"）
+  b) 更新 .sisyphus/plans/phase36_skills_supplychain_mg_fix.md（本檔）以載明已新增的 TEST_TRACK 行（若有新增）
+  c) 更新 .github/workflows/skills_supplychain.yml：
+     - 新增 prepare-evidence job，輸出 EVIDENCE_UTC
+     - 修改三個 job 的 name 字段為 pinact / zizmor / scorecard
+     - 讓三個 job 以 needs.prepare-evidence.outputs.EVIDENCE_UTC 建立 EVIDENCE_DIR
+  d) commit 並回送 Momus 重新審查（只審本 plan）
+
+
 10) Minimal repro / local check snippet（給 Reviewer 在 Codespaces 或 act 上執行）
 - 這段 shell 只用於驗證 evidence 路徑不會因 date -u 差異漂移，請在 Codespaces / local shell 執行（<=10 行）：
 ```sh
