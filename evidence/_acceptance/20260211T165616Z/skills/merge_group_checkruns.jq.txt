@@ -1,0 +1,12 @@
+Validate SSOT Structure	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910351749/job/63262161381	c992c02bbf039314777ffe40e026181493f1029c
+Check Documentation Links	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910351749/job/63262161194	c992c02bbf039314777ffe40e026181493f1029c
+omoc-mvu / quality-gates	skipped	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330736/job/63262102317	c992c02bbf039314777ffe40e026181493f1029c
+omoc-mvu / upgrade-gate	skipped	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330736/job/63262102281	c992c02bbf039314777ffe40e026181493f1029c
+skills-supplychain / scorecard	failure	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330861/job/63262081630	c992c02bbf039314777ffe40e026181493f1029c
+skills-supplychain / zizmor	failure	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330861/job/63262081030	c992c02bbf039314777ffe40e026181493f1029c
+skills-supplychain / pinact	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330861/job/63262081029	c992c02bbf039314777ffe40e026181493f1029c
+Check Documentation Links	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330767/job/63262080677	c992c02bbf039314777ffe40e026181493f1029c
+router	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330736/job/63262080522	c992c02bbf039314777ffe40e026181493f1029c
+Validate SSOT Structure	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910330767/job/63262080393	c992c02bbf039314777ffe40e026181493f1029c
+Validate SSOT Structure	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910329953/job/63262077833	c992c02bbf039314777ffe40e026181493f1029c
+Check Documentation Links	success	completed	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910329953/job/63262077673	c992c02bbf039314777ffe40e026181493f1029c
