@@ -2,7 +2,10 @@
 name: skills-supplychain
 
 # Minimal permissions and triggers to ensure required checks always run.
-permissions: read-all
+permissions:
+  contents: read
+  id-token: write
+  security-events: write
 
 on:
   pull_request: {}
@@ -34,6 +37,8 @@ jobs:
 
       - name: Setup aqua (pinned)
         uses: aquaproj/aqua-installer@11dd79b4e498d471a9385aa9fb7f62bb5f52a73c
+        with:
+          aqua_version: v2.56.6
 
       - name: Install aqua packages from aqua.yaml
         run: |
