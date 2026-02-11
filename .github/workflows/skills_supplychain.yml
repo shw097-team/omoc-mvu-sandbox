@@ -33,6 +33,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # (aqua exec will be used for pinact invocation)
+
       - name: Run pinact
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,8 +44,10 @@ jobs:
           set -x
           mkdir -p "$EVIDENCE_DIR"
           echo "PATH=$PATH" > "$EVIDENCE_DIR/pinact.env"
-          # Use the installed CLI (the action above should provide a runnable 'pinact')
-          pinact run --check -v 2>&1 | tee "$EVIDENCE_DIR/pinact.stdout"
+          # Do NOT assume the action populated PATH with a runnable 'pinact'.
+          # Enforce running the aqua-managed, pinned pinact via aqua exec.
+          # CI gate: validation-only (do not auto-fix) -> use --check --diff
+          aqua exec -- pinact run --check --diff -v 2>&1 | tee "$EVIDENCE_DIR/pinact.stdout"
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
             echo "pinact exited with $rc" >> "$EVIDENCE_DIR/pinact.stdout"
@@ -100,6 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
       security-events: write
     steps:
       - name: Checkout
