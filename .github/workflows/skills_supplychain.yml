@@ -12,8 +12,19 @@ on:
   workflow_dispatch: {}
 
 jobs:
+  prepare-evidence:
+    runs-on: ubuntu-latest
+    outputs:
+      EVIDENCE_UTC: ${{ steps.evidence.outputs.EVIDENCE_UTC }}
+    steps:
+      - name: Set EVIDENCE_UTC
+        id: evidence
+        run: |
+          echo "EVIDENCE_UTC=$(date -u +%Y%m%dT%H%M%SZ)" >> "$GITHUB_OUTPUT"
+
   pinact:
-    name: skills-supplychain / pinact
+    name: pinact
+    needs: prepare-evidence
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,8 +36,7 @@ jobs:
       - name: Set EVIDENCE_DIR (pinact)
         id: evidence
         run: |
-          UTC=$(date -u +%Y%m%dT%H%M%SZ)
-          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
+          echo "EVIDENCE_DIR=evidence/_acceptance/${{ needs.prepare-evidence.outputs.EVIDENCE_UTC }}/skills/" >> $GITHUB_OUTPUT
 
       - name: Setup pinact CLI (pinned action)
         uses: suzuki-shunsuke/pinact-action@28aeb220eb3252ad0d4422dd5d9368e925acbd8d # v1.3.0
@@ -69,12 +79,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: skills-pinact-evidence
+          name: skills-pinact-evidence-${{ needs.prepare-evidence.outputs.EVIDENCE_UTC }}
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   zizmor:
-    name: skills-supplychain / zizmor
+    name: zizmor
+    needs: prepare-evidence
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -85,8 +99,7 @@ jobs:
       - name: Set EVIDENCE_DIR (zizmor)
         id: evidence
         run: |
-          UTC=$(date -u +%Y%m%dT%H%M%SZ)
-          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
+          echo "EVIDENCE_DIR=evidence/_acceptance/${{ needs.prepare-evidence.outputs.EVIDENCE_UTC }}/skills/" >> $GITHUB_OUTPUT
 
       - name: Run zizmor (pinned action)
         uses: zizmorcore/zizmor-action@0dce2577a4760a2749d8cfb7a84b7d5585ebcb7d
@@ -99,26 +112,39 @@ jobs:
         if: always()
         run: |
           EVIDENCE_DIR=${{ steps.evidence.outputs.EVIDENCE_DIR }}
-          mkdir -p "$EVIDENCE_DIR"
-          # Action logs are available in the job; provide a minimal artifact indicating the action ran.
+          mkdir -p "$EVIDENCE_DIR" "$EVIDENCE_DIR/zizmor"
           echo "zizmor action executed; consult job logs for full details." > "$EVIDENCE_DIR/zizmor.stdout"
+          # If zizmor produced SARIF, move it under evidence
+          if [ -f "/github/workspace/.github/workflows/zizmor.sarif" ]; then
+            mv /github/workspace/.github/workflows/zizmor.sarif "$EVIDENCE_DIR/zizmor/results.sarif"
+          fi
 
       - name: Upload zizmor evidence (always)
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: skills-zizmor-evidence
+          name: skills-zizmor-evidence-${{ needs.prepare-evidence.outputs.EVIDENCE_UTC }}
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   scorecard:
-    name: skills-supplychain / scorecard
+    name: scorecard
+    needs: prepare-evidence
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
       security-events: write
     steps:
-      - name: Checkout
+      - name: Checkout (merge_group -> default branch)
+        if: github.event_name == 'merge_group'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Checkout (non-merge_group)
+        if: github.event_name != 'merge_group'
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
@@ -127,12 +153,21 @@ jobs:
       - name: Set EVIDENCE_DIR (scorecard)
         id: evidence
         run: |
-          UTC=$(date -u +%Y%m%dT%H%M%SZ)
-          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
+          echo "EVIDENCE_DIR=evidence/_acceptance/${{ needs.prepare-evidence.outputs.EVIDENCE_UTC }}/skills/" >> $GITHUB_OUTPUT
 
       - name: Prepare evidence dirs
         run: |
           mkdir -p "${{ steps.evidence.outputs.EVIDENCE_DIR }}" "${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard"
+
+      - name: Check SARIF exists
+        id: sarif_check
+        run: |
+          SARIF_PATH="${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif"
+          if [ -f "$SARIF_PATH" ]; then
+            echo "sarif_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sarif_exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run scorecard (pinned action)
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
@@ -142,23 +177,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload SARIF to GitHub (optional/pinned)
+      - name: Upload SARIF to GitHub (if exists)
         id: uploadsarif
-        if: always()
+        if: always() && steps.sarif_check.outputs.sarif_exists == 'true'
         uses: github/codeql-action/upload-sarif@77591e2c4a43bf190ac768983419eb058187e62f
         with:
           sarif_file: ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
         continue-on-error: true
 
       - name: If SARIF upload failed, write TEST_TRACK note
-        if: always() && steps.uploadsarif.outcome != 'success'
+        if: always() && (steps.uploadsarif.outcome != 'success' || steps.sarif_check.outputs.sarif_exists != 'true')
         run: |
           cat > "${{ steps.evidence.outputs.EVIDENCE_DIR }}/TEST_TRACK" <<'EOF'
-          SARIF upload via github/codeql-action/upload-sarif failed (possible repo permissions or repo type restriction).
-          To re-run locally:
-            1) Install scorecard locally (see ossf/scorecard doc) and produce SARIF at the path used in the job.
-            2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
-          EOF
+SARIF upload via github/codeql-action/upload-sarif failed or SARIF missing (possible repo permissions or platform restriction).
+If SARIF missing: ensure scorecard produced ${ { steps.evidence.outputs.EVIDENCE_DIR } }/scorecard/results.sarif
+To re-run locally:
+  1) Install scorecard locally and produce SARIF at the path used in the job.
+  2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
+EOF
 
       - name: Upload scorecard evidence (always)
         if: always()
