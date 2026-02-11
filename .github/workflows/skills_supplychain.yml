@@ -11,188 +11,125 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
-      - name: Install pinact CLI
+      - name: Set EVIDENCE_DIR (pinact)
+        id: evidence
         run: |
-          set -euo pipefail
-          set -x
-          # Install pinact from PyPI as a reliable CI fallback; prefer GitHub release binary when available
-          if command -v pinact >/dev/null 2>&1; then
-            echo "pinact already installed"
-          else
-            REPO_OWNER="suzuki-shunsuke"
-            REPO_NAME="pinact"
-            LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
-            if [ -n "$LATEST_URL" ]; then
-              TMP=$(mktemp -d)
-              curl -fsSL "$LATEST_URL" -o "$TMP/pinact.tgz" || true
-              if [ -f "$TMP/pinact.tgz" ]; then
-                tar -xzf "$TMP/pinact.tgz" -C "$TMP" || true
-                if [ -f "$TMP/pinact" ]; then
-                  sudo install -m0755 "$TMP/pinact" /usr/local/bin/pinact || true
-                fi
-              fi
-              rm -rf "$TMP"
-            fi
-            # Ensure python3 and pip exist; install if possible
-            if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then
-              sudo apt-get update -y || true
-              sudo apt-get install -y python3 python3-pip || true
-            fi
-            # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
-            echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
-            # Diagnostic: show pip version, try to list available pinact package versions and dump environment for debugging
-            python3 -m pip --version || true
-            python3 -m pip index versions pinact || true
-            env | sort > /tmp/pinact_env.txt || true
-            if ! command -v pinact >/dev/null 2>&1; then
-              echo "Falling back to pip install pinact (user install)"
-              python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
-              # Install directly from GitHub as PyPI package may not exist
-              python3 -m pip install --user --upgrade "git+https://github.com/suzuki-shunsuke/pinact.git" --no-cache-dir --disable-pip-version-check || true
-            fi
-          fi
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
 
-      - name: Ensure pinact installed (pip/git fallback)
-        run: |
-          set -euo pipefail
-          set -x
-          # Ensure local user bin on PATH for pip --user installs
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
-          python3 -m pip --version || true
-          # First try PyPI, then fallback to installing from GitHub
-          python3 -m pip install --user --upgrade pinact --no-cache-dir || true
-          if ! command -v pinact >/dev/null 2>&1; then
-            python3 -m pip install --user --upgrade "git+https://github.com/suzuki-shunsuke/pinact.git" --no-cache-dir || true
-          fi
+      - name: Setup pinact CLI (pinned action)
+        uses: suzuki-shunsuke/pinact-action@28aeb220987db25166ee3e2e3ba9ad369c59ea0b
+        with: {}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run pinact
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVIDENCE_DIR: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
         run: |
-          set -e
+          set -euo pipefail
           set -x
-          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
-          echo "PATH=""$PATH""" > evidence/_acceptance/20260210T053239Z/skills/pinact.env
-          if command -v pinact >/dev/null 2>&1; then
-            # Run with verbose output for diagnostics
-            pinact run --check -v 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            rc=${PIPESTATUS[0]}
-            if [ "$rc" -ne 0 ]; then
-              echo "pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-              exit $rc
-            fi
-          else
-            echo "pinact not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            # Attempt fallback: try running via python -m if package installed in user site
-            export PATH="$HOME/.local/bin:$PATH"
-            echo "PATH_AFTER_INSTALL=$PATH" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-            python3 -m pip show pinact 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout || true
-            if python3 -c "import importlib,sys; importlib.import_module('pinact'); sys.exit(0)" 2>/dev/null; then
-              echo "python -m pinact available; running via python -m pinact" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-              python3 -m pinact run --check -v 2>&1 | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-              rc=${PIPESTATUS[0]}
-              if [ "$rc" -ne 0 ]; then
-                echo "python -m pinact exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-                exit $rc
-              fi
-            else
-              echo "pinact not available via python -m; failing now" | tee -a evidence/_acceptance/20260210T053239Z/skills/pinact.stdout
-              exit 1
-            fi
+          mkdir -p "$EVIDENCE_DIR"
+          echo "PATH=$PATH" > "$EVIDENCE_DIR/pinact.env"
+          # Use the installed CLI (the action above should provide a runnable 'pinact')
+          pinact run --check -v 2>&1 | tee "$EVIDENCE_DIR/pinact.stdout"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "pinact exited with $rc" >> "$EVIDENCE_DIR/pinact.stdout"
+            exit $rc
           fi
+
+      - name: Upload pinact evidence (always)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: skills-pinact-evidence
+          path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   zizmor:
     name: skills-supplychain / zizmor
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
-      - name: Install zizmor CLI
+      - name: Set EVIDENCE_DIR (zizmor)
+        id: evidence
         run: |
-          set -euo pipefail
-          set -x
-          # Prefer installing via PyPI (zizmor is published on PyPI) or GitHub release binary
-          if command -v zizmor >/dev/null 2>&1; then
-            echo "zizmor already installed"
-          else
-            # Try GitHub releases first
-            REPO_OWNER="zizmorcore"
-            REPO_NAME="zizmor"
-            LATEST_URL=$(gh api repos/${REPO_OWNER}/${REPO_NAME}/releases/latest --jq '.assets[]?.browser_download_url' 2>/dev/null | head -n1 || true)
-            if [ -n "$LATEST_URL" ]; then
-              TMP=$(mktemp -d)
-              curl -fsSL "$LATEST_URL" -o "$TMP/zizmor.tgz" || true
-              if [ -f "$TMP/zizmor.tgz" ]; then
-                tar -xzf "$TMP/zizmor.tgz" -C "$TMP" || true
-                if [ -f "$TMP/zizmor" ]; then
-                  sudo install -m0755 "$TMP/zizmor" /usr/local/bin/zizmor || true
-                fi
-              fi
-              rm -rf "$TMP"
-            fi
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
 
-      - name: Ensure zizmor installed (pip/git fallback)
-        run: |
-          set -euo pipefail
-          set -x
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
-          python3 -m pip --version || true
-          python3 -m pip install --user --upgrade zizmor --no-cache-dir || true
-          if ! command -v zizmor >/dev/null 2>&1; then
-            python3 -m pip install --user --upgrade "git+https://github.com/zizmorcore/zizmor.git" --no-cache-dir || true
-          fi
-            # Ensure python3 and pip exist; install if possible
-            if ! command -v python3 >/dev/null 2>&1 || ! command -v pip3 >/dev/null 2>&1; then
-              sudo apt-get update -y || true
-              sudo apt-get install -y python3 python3-pip || true
-            fi
-            # Ensure local user bin is on PATH for subsequent steps BEFORE pip installs
-            echo "$HOME/.local/bin" >> "$GITHUB_PATH" || true
-            # Diagnostic: show pip version, try to list available zizmor package versions and dump environment for debugging
-            python3 -m pip --version || true
-            python3 -m pip index versions zizmor || true
-            env | sort > /tmp/zizmor_env.txt || true
-            if ! command -v zizmor >/dev/null 2>&1; then
-              echo "Falling back to pip install zizmor (user install)"
-              python3 -m pip install --user --upgrade pip setuptools wheel --no-input || true
-              # Install directly from GitHub if PyPI distribution is unavailable
-              python3 -m pip install --user --upgrade "git+https://github.com/zizmorcore/zizmor.git" --no-cache-dir --disable-pip-version-check || true
-            fi
-          fi
-
-      - name: Run zizmor
+      - name: Run zizmor (pinned action)
+        uses: zizmorcore/zizmor-action@0dce2577a4760a2749d8cfb7a84b7d5585ebcb7d
+        with:
+          path: .github/workflows
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect zizmor evidence (always)
+        if: always()
         run: |
-          set -e
-          set -x
-          mkdir -p evidence/_acceptance/20260210T053239Z/skills/
-          if command -v zizmor >/dev/null 2>&1; then
-            zizmor .github/workflows 2>&1 | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
-            rc=${PIPESTATUS[0]}
-            if [ "$rc" -ne 0 ]; then
-              echo "zizmor exited with $rc" >> evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
-              exit $rc
-            fi
-          else
-            echo "zizmor not installed in runner; failing (fail-closed). See TEST_TRACK for remediation." | tee evidence/_acceptance/20260210T053239Z/skills/zizmor.stdout
-            exit 1
-          fi
+          EVIDENCE_DIR=${{ steps.evidence.outputs.EVIDENCE_DIR }}
+          mkdir -p "$EVIDENCE_DIR"
+          # Action logs are available in the job; provide a minimal artifact indicating the action ran.
+          echo "zizmor action executed; consult job logs for full details." > "$EVIDENCE_DIR/zizmor.stdout"
+
+      - name: Upload zizmor evidence (always)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: skills-zizmor-evidence
+          path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   scorecard:
     name: skills-supplychain / scorecard
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
-      - name: Run scorecard (ossf/scorecard-action)
+      - name: Set EVIDENCE_DIR (scorecard)
+        id: evidence
+        run: |
+          UTC=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "EVIDENCE_DIR=evidence/_acceptance/${UTC}/skills/" >> $GITHUB_OUTPUT
+
+      - name: Prepare evidence dirs
+        run: |
+          mkdir -p "${{ steps.evidence.outputs.EVIDENCE_DIR }}" "${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard"
+
+      - name: Run scorecard (pinned action)
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
         with:
-          results_file: evidence/_acceptance/20260210T053239Z/skills/scorecard/results.sarif
+          results_file: ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
           results_format: sarif
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload SARIF to GitHub (optional/pinned)
+        id: uploadsarif
+        if: always()
+        uses: github/codeql-action/upload-sarif@77591e2c4a43bf190ac768983419eb058187e62f
+        with:
+          sarif_file: ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
+        continue-on-error: true
+
+      - name: If SARIF upload failed, write TEST_TRACK note
+        if: always() && steps.uploadsarif.outcome != 'success'
+        run: |
+          cat > "${{ steps.evidence.outputs.EVIDENCE_DIR }}/TEST_TRACK" <<'EOF'
+          SARIF upload via github/codeql-action/upload-sarif failed (possible repo permissions or repo type restriction).
+          To re-run locally:
+            1) Install scorecard locally (see ossf/scorecard doc) and produce SARIF at the path used in the job.
+            2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
+          EOF
+
+      - name: Upload scorecard evidence (always)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: skills-scorecard-evidence
+          path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
