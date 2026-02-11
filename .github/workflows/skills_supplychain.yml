@@ -159,16 +159,6 @@ jobs:
         run: |
           mkdir -p "${{ steps.evidence.outputs.EVIDENCE_DIR }}" "${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard"
 
-      - name: Check SARIF exists
-        id: sarif_check
-        run: |
-          SARIF_PATH="${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif"
-          if [ -f "$SARIF_PATH" ]; then
-            echo "sarif_exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "sarif_exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Run scorecard (pinned action)
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
         with:
@@ -177,9 +167,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload SARIF to GitHub (if exists)
+      - name: Assert SARIF exists and is non-empty
+        id: assert_sarif
+        run: |
+          SCORECARD_SARIF="${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif"
+          if [ -s "$SCORECARD_SARIF" ]; then
+            echo "sarif_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sarif_ok=false" >> "$GITHUB_OUTPUT"
+            echo "MISSING SARIF at $SCORECARD_SARIF"
+            echo "----- evidence ls -----"
+            ls -R "${{ steps.evidence.outputs.EVIDENCE_DIR }}" || true
+            exit 1
+          fi
+
+      - name: Upload SARIF to GitHub (only non-merge_group)
         id: uploadsarif
-        if: always() && steps.sarif_check.outputs.sarif_exists == 'true'
+        if: github.event_name != 'merge_group' && steps.assert_sarif.outputs.sarif_ok == 'true'
         uses: github/codeql-action/upload-sarif@77591e2c4a43bf190ac768983419eb058187e62f
         with:
           sarif_file: ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
