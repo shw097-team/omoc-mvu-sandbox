@@ -1,0 +1,12 @@
+Scorecard	pass	4s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/runs/63261874873	
+zizmor	pass	4s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/runs/63261855046	
+omoc-mvu / quality-gates	skipping	0	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257649/job/63261825720	
+omoc-mvu / upgrade-gate	skipping	0	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257649/job/63261825820	
+Check Documentation Links	pass	19s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910252649/job/63261789000	
+Check Documentation Links	pass	19s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257698/job/63261807992	
+Validate SSOT Structure	pass	5s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910252649/job/63261788932	
+Validate SSOT Structure	pass	6s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257698/job/63261807618	
+router	pass	4s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257649/job/63261807579	
+skills-supplychain / pinact	pass	10s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257679/job/63261807682	
+skills-supplychain / scorecard	pass	35s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257679/job/63261807574	
+skills-supplychain / zizmor	pass	28s	https://github.com/Spartoi-development-team/omoc-mvu-sandbox/actions/runs/21910257679/job/63261807704	
