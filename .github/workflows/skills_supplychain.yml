@@ -193,12 +193,12 @@ jobs:
         if: always() && (steps.uploadsarif.outcome != 'success' || steps.sarif_check.outputs.sarif_exists != 'true')
         run: |
           cat > "${{ steps.evidence.outputs.EVIDENCE_DIR }}/TEST_TRACK" <<'EOF'
-SARIF upload via github/codeql-action/upload-sarif failed or SARIF missing (possible repo permissions or platform restriction).
-If SARIF missing: ensure scorecard produced ${ { steps.evidence.outputs.EVIDENCE_DIR } }/scorecard/results.sarif
-To re-run locally:
-  1) Install scorecard locally and produce SARIF at the path used in the job.
-  2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
-EOF
+          SARIF upload via github/codeql-action/upload-sarif failed or SARIF missing (possible repo permissions or platform restriction).
+          If SARIF missing: ensure scorecard produced ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
+          To re-run locally:
+          1) Install scorecard locally and produce SARIF at the path used in the job.
+          2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
+          EOF
 
       - name: Upload scorecard evidence (always)
         if: always()
