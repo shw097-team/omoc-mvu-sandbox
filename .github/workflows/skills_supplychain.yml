@@ -23,7 +23,7 @@ jobs:
           echo "EVIDENCE_UTC=$(date -u +%Y%m%dT%H%M%SZ)" >> "$GITHUB_OUTPUT"
 
   pinact:
-    name: pinact
+    name: skills-supplychain / pinact
     needs: prepare-evidence
     runs-on: ubuntu-latest
     steps:
@@ -83,7 +83,7 @@ jobs:
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   zizmor:
-    name: zizmor
+    name: skills-supplychain / zizmor
     needs: prepare-evidence
     runs-on: ubuntu-latest
     permissions:
@@ -127,7 +127,7 @@ jobs:
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   scorecard:
-    name: scorecard
+    name: skills-supplychain / scorecard
     needs: prepare-evidence
     runs-on: ubuntu-latest
     permissions:
