@@ -16,3 +16,6 @@ TEST_TRACK.md
 # Common noise
 node_modules/
 .DS_Store
+
+# local evidence (merge_group / acceptance artifacts)
+evidence_mg/
