@@ -1,0 +1,12 @@
+*** Begin Patch
+*** Update File: .github/workflows/skills_supplychain.yml
+@@
+-# Minimal permissions and triggers to ensure required checks always run.
+-permissions:
+-  contents: read
+-  id-token: write
+-  security-events: write
++# Minimal permissions and triggers to ensure required checks always run.
++permissions:
++  contents: read
+*** End Patch

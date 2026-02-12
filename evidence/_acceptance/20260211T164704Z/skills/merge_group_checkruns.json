@@ -1,0 +1,1 @@
+{"note":"merge_group not triggered automatically in this environment; use UI to enqueue PR into merge queue and collect checks via gh api"}
