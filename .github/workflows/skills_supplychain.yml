@@ -23,7 +23,7 @@ jobs:
           echo "EVIDENCE_UTC=$(date -u +%Y%m%dT%H%M%SZ)" >> "$GITHUB_OUTPUT"
 
   pinact:
-    name: pinact
+    name: skills-supplychain / pinact
     needs: prepare-evidence
     runs-on: ubuntu-latest
     steps:
@@ -83,7 +83,7 @@ jobs:
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   zizmor:
-    name: zizmor
+    name: skills-supplychain / zizmor
     needs: prepare-evidence
     runs-on: ubuntu-latest
     permissions:
@@ -127,7 +127,7 @@ jobs:
           path: ${{ steps.evidence.outputs.EVIDENCE_DIR }}
 
   scorecard:
-    name: scorecard
+    name: skills-supplychain / scorecard
     needs: prepare-evidence
     runs-on: ubuntu-latest
     permissions:
@@ -159,15 +159,65 @@ jobs:
         run: |
           mkdir -p "${{ steps.evidence.outputs.EVIDENCE_DIR }}" "${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard"
 
-      - name: Run scorecard (pinned action)
+      - name: Merge-group stub: scorecard not supported
+        id: mg_stub
+        if: github.event_name == 'merge_group'
+        run: |
+          set -euo pipefail
+          EVIDENCE_DIR=${{ steps.evidence.outputs.EVIDENCE_DIR }}
+          mkdir -p "$EVIDENCE_DIR"
+          cat > "$EVIDENCE_DIR/scorecard.merge_group.NOT_SUPPORTED.md" <<'EOF'
+          Scorecard is not supported on merge_group (merge queue) refs.
+          Observed limitation: "only default branch is supported" / "not supported with merge_group event".
+          This stub records that the real scorecard action is skipped for merge_group and exits success so the merge queue can proceed.
+          EOF
+          # Append to TEST_TRACK.md per repo evidence conventions
+          if [ -f "$EVIDENCE_DIR/TEST_TRACK.md" ]; then
+            echo "- scorecard: merge_group not supported; wrote scorecard.merge_group.NOT_SUPPORTED.md" >> "$EVIDENCE_DIR/TEST_TRACK.md"
+          else
+            cat > "$EVIDENCE_DIR/TEST_TRACK.md" <<'TT'
+          scorecard: merge_group not supported. Wrote scorecard.merge_group.NOT_SUPPORTED.md
+          TT
+          fi
+          echo "STUB_OK=true" >> "$GITHUB_OUTPUT"
+          echo "merge_group stub complete" > "$EVIDENCE_DIR/scorecard.merge_group.stub"
+          exit 0
+
+      - name: Run scorecard (real)
+        id: scorecard_run
+        if: github.event_name != 'merge_group'
         uses: ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a
+        continue-on-error: ${{ github.event_name == 'merge_group' }}
         with:
           results_file: ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
           results_format: sarif
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Merge-group stub: scorecard not supported
+        if: github.event_name == 'merge_group'
+        run: |
+          set -euo pipefail
+          EVIDENCE_DIR=${{ steps.evidence.outputs.EVIDENCE_DIR }}
+          mkdir -p "$EVIDENCE_DIR"
+          cat > "$EVIDENCE_DIR/scorecard.merge_group.NOT_SUPPORTED.md" <<'EOF'
+          Scorecard is not supported on merge_group (merge queue) refs.
+          Observed limitation: "only default branch is supported" / "not supported with merge_group event".
+          This stub records that the real scorecard action is skipped for merge_group and exits success so the merge queue can proceed.
+          EOF
+          # Append to TEST_TRACK.md per repo evidence conventions
+          if [ -f "$EVIDENCE_DIR/TEST_TRACK.md" ]; then
+            echo "- scorecard: merge_group not supported; wrote scorecard.merge_group.NOT_SUPPORTED.md" >> "$EVIDENCE_DIR/TEST_TRACK.md"
+          else
+            cat > "$EVIDENCE_DIR/TEST_TRACK.md" <<'TT'
+          scorecard: merge_group not supported. Wrote scorecard.merge_group.NOT_SUPPORTED.md
+          TT
+          fi
+          echo "merge_group stub complete" > "$EVIDENCE_DIR/scorecard.merge_group.stub"
+          exit 0
+
       - name: Assert SARIF exists and is non-empty
+        if: github.event_name != 'merge_group'
         id: assert_sarif
         run: |
           SCORECARD_SARIF="${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif"
@@ -190,15 +240,15 @@ jobs:
         continue-on-error: true
 
       - name: If SARIF upload failed, write TEST_TRACK note
-        if: always() && (steps.uploadsarif.outcome != 'success' || steps.sarif_check.outputs.sarif_exists != 'true')
+        if: github.event_name != 'merge_group' && (always() && (steps.uploadsarif.outcome != 'success' || steps.sarif_check.outputs.sarif_exists != 'true'))
         run: |
           cat > "${{ steps.evidence.outputs.EVIDENCE_DIR }}/TEST_TRACK" <<'EOF'
-SARIF upload via github/codeql-action/upload-sarif failed or SARIF missing (possible repo permissions or platform restriction).
-If SARIF missing: ensure scorecard produced ${ { steps.evidence.outputs.EVIDENCE_DIR } }/scorecard/results.sarif
-To re-run locally:
-  1) Install scorecard locally and produce SARIF at the path used in the job.
-  2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
-EOF
+          SARIF upload via github/codeql-action/upload-sarif failed or SARIF missing (possible repo permissions or platform restriction).
+          If SARIF missing: ensure scorecard produced ${{ steps.evidence.outputs.EVIDENCE_DIR }}/scorecard/results.sarif
+          To re-run locally:
+          1) Install scorecard locally and produce SARIF at the path used in the job.
+          2) Use the GitHub CLI to upload SARIF manually: gh api --method POST /repos/:owner/:repo/code-scanning/sarifs -F file=@path/to/results.sarif -F commit_sha=$(git rev-parse HEAD)
+          EOF
 
       - name: Upload scorecard evidence (always)
         if: always()
